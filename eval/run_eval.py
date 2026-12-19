@@ -143,7 +143,7 @@ async def naive_arm(item: dict, repos_dir: Path, env_root: Path, llm: LLMClient,
         repo, files, head_tree, probe_tree, python = setup_work(item, repos_dir, env_root, work, timeout)
         src_paths = [fd.path for fd in files if fd.is_source]
         diff = repo.git("diff", "--no-color", "-U3", item["base_sha"], item["head_sha"], "--", *src_paths)[:20000]
-        payload, llm = await llm.complete_json(NAIVE_SYSTEM, NAIVE_USER.format(title=item["title"][:200], body="(none)", diff=diff), purpose="naive", max_tokens=4000)
+        payload, _call = await llm.complete_json(NAIVE_SYSTEM, NAIVE_USER.format(title=item["title"][:200], body="(none)", diff=diff), purpose="naive", max_tokens=12000)
         tests = []
         if isinstance(payload, dict) and isinstance(payload.get("tests"), list):
             tests = [t for t in payload["tests"] if isinstance(t, dict) and t.get("code")]

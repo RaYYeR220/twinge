@@ -183,7 +183,7 @@ async def write_missing_tests(
             rationale=m.rationale or m.bug_class,
             existing_tests=existing_excerpt[:3500],
         )
-        payload, res = await llm.complete_json(WRITE_TEST_SYSTEM, user, purpose="write_test", max_tokens=3500)
+        payload, res = await llm.complete_json(WRITE_TEST_SYSTEM, user, purpose="write_test", max_tokens=8000)
         stats["llm_calls"] += 1
         if not res.ok or not isinstance(payload, dict) or not payload.get("code"):
             if log:
@@ -241,7 +241,7 @@ async def write_missing_tests(
                 mutant_status="failed (good)" if killed else "passed (bad: the mutant was not caught)",
                 output=out[-2000:],
             )
-            rpayload, rres = await llm.complete_json(REPAIR_SYSTEM, ruser, purpose="repair_test", max_tokens=3500)
+            rpayload, rres = await llm.complete_json(REPAIR_SYSTEM, ruser, purpose="repair_test", max_tokens=8000)
             stats["llm_calls"] += 1
             if not rres.ok or not isinstance(rpayload, dict) or not rpayload.get("code"):
                 break

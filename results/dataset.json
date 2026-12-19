@@ -1,0 +1,1019 @@
+{
+ "filter": "merged PRs, Python/pytest, execution-selected: PR's own test passes on head and fails on old code with assertion; <=12 added/modified test functions and <=5 changed source files",
+ "count": 84,
+ "items": [
+  {
+   "repo": "andialbrecht/sqlparse",
+   "pr": 332,
+   "title": "Fix get_real_name for names with more than two dotted parts",
+   "base_sha": "df8e28495a87954a9d52de70c33ef7225c53b28f",
+   "head_sha": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+   "distinguishing_tests": [
+    "tests/test_parse.py::test_get_real_name_multi_part_dotted"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "arrow-py/arrow",
+   "pr": 1218,
+   "title": "Add week, weeks to timeframes in class ThaiLocale",
+   "base_sha": "0fe5f065718e5af3ab47903d1bec82d87d202a63",
+   "head_sha": "d8bf13d4441300fff017d2fe33d4eae032e37768",
+   "distinguishing_tests": [
+    "tests/test_locales.py::TestThaiLocale::test_format_timeframe",
+    "tests/test_locales.py::TestThaiLocale::test_weekday"
+   ],
+   "n_deltas": 3
+  },
+  {
+   "repo": "arrow-py/arrow",
+   "pr": 1234,
+   "title": "Added weeks to afrikaans locale",
+   "base_sha": "9da15b8fd2159c3b5c74ed6c505c22a6ec062332",
+   "head_sha": "b247ad073d4c350270528edb5afff8e7f4f7d9e4",
+   "distinguishing_tests": [
+    "tests/test_locales.py::TestAfrikaansLocale::test_timeframes"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 675,
+   "title": "Make sure locals_max_{length,string} work as expected in case they are None",
+   "base_sha": "e51f34705d0e6c6551ca0915eded697dc99f0e57",
+   "head_sha": "6f822dc6caba09bf9b0f712c8cd8eed552dd9e48",
+   "distinguishing_tests": [
+    "tests/test_tracebacks.py::test_exception_dict_transformer_locals_max_accept_none_argument"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 684,
+   "title": "Include notes when logging exceptions",
+   "base_sha": "d8f4e6ea099a327469e5cd3b015209cb13062335",
+   "head_sha": "c2de5c347dfb607ee11f6de56b8bbba0e43b7df9",
+   "distinguishing_tests": [
+    "tests/test_tracebacks.py::test_simple_exception_with_notes",
+    "tests/test_tracebacks.py::test_json_traceback",
+    "tests/test_tracebacks.py::test_json_traceback_with_notes",
+    "tests/test_tracebacks.py::test_json_traceback_locals_max_string"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 720,
+   "title": "tracebacks: Handle ExceptionGroup",
+   "base_sha": "de3dfc8dce7c31c73064db5fdee7322f2b5f112b",
+   "head_sha": "f07c1367e790c3de161e1248e5c98e911f8377b4",
+   "distinguishing_tests": [
+    "tests/test_tracebacks.py::test_exception_groups",
+    "tests/test_tracebacks.py::test_json_traceback",
+    "tests/test_tracebacks.py::test_json_traceback_with_notes",
+    "tests/test_tracebacks.py::test_json_traceback_locals_max_string",
+    "tests/test_tracebacks.py::test_json_exception_groups"
+   ],
+   "n_deltas": 5
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 724,
+   "title": "fix ExceptionPrettyPrinter custom formatter support",
+   "base_sha": "d887c003526ba15c3909bf909c712cb11b31656a",
+   "head_sha": "de3dfc8dce7c31c73064db5fdee7322f2b5f112b",
+   "distinguishing_tests": [
+    "tests/processors/test_processors.py::TestExceptionPrettyPrinter::test_uses_exception_formatter"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 728,
+   "title": "Add processors param to capture_logs()",
+   "base_sha": "0cbe543192fc48a8afc82dc60db1db17fab39dab",
+   "head_sha": "70ca975d1c8169229cda2198aed289f929a6e735",
+   "distinguishing_tests": [
+    "tests/test_testing.py::TestCaptureLogs::test_uses_processors_arg_and_restores_on_success"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 741,
+   "title": "refactor: extract styles configuration to separate method",
+   "base_sha": "83d7cdc337fe84ae9bce354747d3bc66bcff58cd",
+   "head_sha": "9d4022c796eaaf1637648519db5ee6a84169e152",
+   "distinguishing_tests": [
+    "tests/test_dev.py::TestConsoleRenderer::test_returns_colorful_styles_when_colors_true",
+    "tests/test_dev.py::TestConsoleRenderer::test_returns_plain_styles_when_colors_false",
+    "tests/test_dev.py::TestConsoleRenderer::test_initializes_colorama_on_windows_with_force_colors"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 747,
+   "title": "MaybeTimeStamper: Fix custom keys always being overwritten",
+   "base_sha": "99bd5a909079c7e8966c2be74db9149b4f17d54c",
+   "head_sha": "c44431c544095e61163598372737c1c76a91790f",
+   "distinguishing_tests": [
+    "tests/processors/test_renderers.py::TestMaybeTimeStamper::test_overwrite_custom_key"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 748,
+   "title": "Add support for dict-based interpolation in native loggers",
+   "base_sha": "fa231cffcbbade5d593aeaa43a2375b6a7325429",
+   "head_sha": "5204bc33ef26b68afbb3de97c8cf1728b994bdbf",
+   "distinguishing_tests": [
+    "tests/test_native.py::TestNativeFilteringLogger::test_log_interp_dict",
+    "tests/test_native.py::TestNativeFilteringLogger::test_alog_interp_dict",
+    "tests/test_native.py::TestNativeFilteringLogger::test_exception_dict_args",
+    "tests/test_native.py::TestNativeFilteringLogger::test_aexception_dict_args"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 749,
+   "title": "Improve ConsoleRenderer ergonomics",
+   "base_sha": "11e08722d6052350e1ee631f542c2dd8af6e6fe7",
+   "head_sha": "d517cde8ad7b22e9015e2144134ad805b024f1d4",
+   "distinguishing_tests": [
+    "tests/test_dev.py::TestConsoleRenderer::test_exception_formatter_property",
+    "tests/test_dev.py::TestGetActiveConsoleRenderer::test_ok",
+    "tests/test_dev.py::TestGetActiveConsoleRenderer::test_no_console_renderer",
+    "tests/test_dev.py::TestGetActiveConsoleRenderer::test_multiple_console_renderers"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 756,
+   "title": "Allow setting sort_keys on current ConsoleRenderer",
+   "base_sha": "17f4023cfbe7e283be2265d361c1e5ba5c13585d",
+   "head_sha": "7935efe2df58148e7601d065f0a001c2866b35aa",
+   "distinguishing_tests": [
+    "tests/test_dev.py::TestConsoleRenderer::test_sort_keys_property"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 757,
+   "title": "dev: allow columns to be got and set",
+   "base_sha": "509902ceb22bfeb6ee3e3085a8ccdb2859deaad3",
+   "head_sha": "b0081ac705cebb8c6c50e17a450fa28627eb079f",
+   "distinguishing_tests": [
+    "tests/test_dev.py::TestConsoleRenderer::test_columns_property"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 759,
+   "title": "dev: add colors and force_colors properties",
+   "base_sha": "bf51b4a2a5f98d1c9a7289b5ceb55b6c01fcdb7a",
+   "head_sha": "1e51f5f6a272bd7c049731fef1a23992e18932db",
+   "distinguishing_tests": [
+    "tests/test_dev.py::TestConsoleRendererColorsProperty::test_reset",
+    "tests/test_dev.py::TestConsoleRendererColorsProperty::test_toggle_colors_updates_styles_and_levels",
+    "tests/test_dev.py::TestConsoleRendererColorsProperty::test_toggle_resets_custom_level_styles",
+    "tests/test_dev.py::TestConsoleRendererForceColorsProperty::test_reset",
+    "tests/test_dev.py::TestConsoleRendererForceColorsProperty::test_toggle_force_colors_updates_styles_and_levels",
+    "tests/test_dev.py::TestConsoleRendererForceColorsProperty::test_toggle_resets_custom_level_styles"
+   ],
+   "n_deltas": 6
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 763,
+   "title": "stdlib: add support for stacklevel",
+   "base_sha": "7f7a221aed6bbff3c13cefd7effe14cc4f0cfc24",
+   "head_sha": "ecaa15ac6b166ebca9f2b4f5cfdb4c4ec138a602",
+   "distinguishing_tests": [
+    "tests/test_frames.py::TestFindFirstAppFrameAndName::test_stacklevel",
+    "tests/test_frames.py::TestFindFirstAppFrameAndName::test_stacklevel_capped"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 786,
+   "title": "Add name attribute to BytesLogger",
+   "base_sha": "2796b22ee1b5eed48cf1d25113d43bcf971711a4",
+   "head_sha": "3763c623c1a230b40fc2bd9cfcd1266f3a31b7a6",
+   "distinguishing_tests": [
+    "tests/test_output.py::TestBytesLogger::test_repr",
+    "tests/test_output.py::TestBytesLogger::test_pickle",
+    "tests/test_output.py::TestBytesLogger::test_pickle_preserves_name",
+    "tests/test_output.py::TestBytesLogger::test_unpickle_from_old_state_sets_name_to_none",
+    "tests/test_output.py::TestBytesLogger::test_deepcopy_preserves_name",
+    "tests/test_output.py::TestBytesLogger::test_name_attribute",
+    "tests/test_output.py::TestBytesLogger::test_name_defaults_to_none",
+    "tests/test_output.py::TestBytesLoggerFactory::test_passes_name_from_args",
+    "tests/test_output.py::TestBytesLoggerFactory::test_name_defaults_to_none",
+    "tests/test_output.py::TestBytesLoggerFactory::test_extra_args_ignored",
+    "tests/test_stdlib.py::TestAddLoggerName::test_logger_name_added_with_bytes_logger",
+    "tests/test_stdlib.py::TestAddLoggerName::test_logger_name_none_with_unnamed_bytes_logger"
+   ],
+   "n_deltas": 12
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 805,
+   "title": "Fix thread name CallsiteParameterAdder in async methods (issue #710)",
+   "base_sha": "c6e7cad18ffe91febf2b97dac03a465134b1a5d1",
+   "head_sha": "ba04ac275291ea1754aba24643d17cb8e5638c66",
+   "distinguishing_tests": [
+    "tests/processors/test_processors.py::TestCallsiteParameterAdder::test_async",
+    "tests/processors/test_processors.py::TestCallsiteParameterAdder::test_async_native_logger"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 807,
+   "title": "Use WeakKeyDictionary for WRITE_LOCKS to prevent file object leaks",
+   "base_sha": "92fd882817a8e6aae192cfe6266fded2d597f522",
+   "head_sha": "79032b3f93740e1e2430f9fe3937f2f3810d0975",
+   "distinguishing_tests": [
+    "tests/test_output.py::test_write_locks_released_on_gc"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 811,
+   "title": "Correctly unpickle WriteLogger",
+   "base_sha": "de5dcd4127b8c9652ebadf0b6411c4bb9c10f3b7",
+   "head_sha": "c6e7cad18ffe91febf2b97dac03a465134b1a5d1",
+   "distinguishing_tests": [
+    "tests/test_output.py::TestLoggers::test_pickle"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "hynek/structlog",
+   "pr": 818,
+   "title": "stdlib: Add snake_case shims for isEnabledFor & getEffectiveLevel",
+   "base_sha": "f194271d998edb9662c825adeca155e685345595",
+   "head_sha": "0eef50d9dc1bead60be9dba02dc0caa6788c2d9f",
+   "distinguishing_tests": [
+    "tests/test_stdlib.py::TestBoundLogger::test_is_enabled_for",
+    "tests/test_stdlib.py::TestBoundLogger::test_get_effective_level"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 333,
+   "title": "tbutils: round-trip traceback anchor lines in ParsedException",
+   "base_sha": "8c3fc2850693eacd2f2f8c95e7581adbb65b1269",
+   "head_sha": "7b577b0f3cc7adc2418733ce5c7dcdf6af82187d",
+   "distinguishing_tests": [
+    "tests/test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 343,
+   "title": "funcutils: forward defaulted and kw-only args as keywords in wraps invocations",
+   "base_sha": "7b577b0f3cc7adc2418733ce5c7dcdf6af82187d",
+   "head_sha": "289edfcd20474b92850ec0f982032c4e79e72432",
+   "distinguishing_tests": [
+    "tests/test_funcutils_fb.py::test_wraps_expected",
+    "tests/test_funcutils_fb.py::test_get_invocation_sig_str",
+    "tests/test_funcutils_fb_py3.py::test_wraps_inner_kwarg_only",
+    "tests/test_funcutils_fb_py3.py::test_wraps_defaulted_arg_keyword_forwarding"
+   ],
+   "n_deltas": 6
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 423,
+   "title": "fix IndexedSet slicing after removals: keep iter_slice bounds in apparent index space",
+   "base_sha": "979fa9b613fa8c0a455ae16ea6f2ec91c11ecafe",
+   "head_sha": "609cabe932a1ea1423b24568644945abb1b8bb84",
+   "distinguishing_tests": [
+    "tests/test_setutils.py::test_iset_slice_after_removal",
+    "tests/test_setutils.py::test_iset_slice_agreement"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 434,
+   "title": "statsutils: complete Pearson classification and maintainer review",
+   "base_sha": "45a251181fba4c5a4ecc05e838da1c394e1ed0e4",
+   "head_sha": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+   "distinguishing_tests": [
+    "tests/test_statsutils.py::test_pearson_type_covers_kappa_ge_zero",
+    "tests/test_statsutils.py::test_pearson_type_zero_denominator"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 438,
+   "title": "Fix issupserset typo in _ComplementSet comparisons",
+   "base_sha": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+   "head_sha": "ec1ff9f6728f5f857402b294c218be731c62af5f",
+   "distinguishing_tests": [
+    "tests/test_setutils.py::test_complement_set"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 440,
+   "title": "setutils, listutils: streamline bulk removal and fix list bounds",
+   "base_sha": "efff866a3b66fdafc817894390742e1d8bc025e5",
+   "head_sha": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+   "distinguishing_tests": [
+    "tests/test_listutils.py::test_barrel_list_getitem_past_end",
+    "tests/test_listutils.py::test_barrel_list_insert_at_end",
+    "tests/test_listutils.py::test_barrel_list_pop_after_tail_drained"
+   ],
+   "n_deltas": 7
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 441,
+   "title": "timeutils: support DST folds in USTimeZone",
+   "base_sha": "8789df2cc35a4d9ddfebfa59c14f3e80e34234e1",
+   "head_sha": "19bd337cad0760945dfe0245434d8253156ee390",
+   "distinguishing_tests": [
+    "tests/test_timeutils.py::test_us_timezone_dst_fold",
+    "tests/test_timeutils.py::test_us_timezone_fromutc_sets_fold"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 445,
+   "title": "funcutils: forward target-keyword-only args as keywords in wraps invocations",
+   "base_sha": "78e8638e695d78ccc2dc641ef87e38fa51185840",
+   "head_sha": "b5c495bec206741ec25cd82ecc869e0b59bb0d10",
+   "distinguishing_tests": [
+    "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg_no_default",
+    "tests/test_funcutils_fb_py3.py::test_wraps_target_kwonly_arg_with_varargs"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 450,
+   "title": "mathutils: resolve negative Bits indices",
+   "base_sha": "19bd337cad0760945dfe0245434d8253156ee390",
+   "head_sha": "5eb6cc045560abf320712f262346ae95fb66d448",
+   "distinguishing_tests": [
+    "tests/test_mathutils.py::test_bits"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 451,
+   "title": "iterutils: correct inclusive GUIDerator size message",
+   "base_sha": "970051b66474ac37383c5d990c169c794e20eb88",
+   "head_sha": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+   "distinguishing_tests": [
+    "tests/test_iterutils.py::test_guiderator_size_bounds"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 454,
+   "title": "Use the sep argument in args2sh and args2cmd",
+   "base_sha": "673e010d0afabc2f530e8d1f67f0a47c37afa7f4",
+   "head_sha": "5df26592c29b9561d122640868ba0522cbc1e20d",
+   "distinguishing_tests": [
+    "tests/test_strutils.py::test_args2sh_sep",
+    "tests/test_strutils.py::test_args2cmd_sep"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 455,
+   "title": "urlutils: honor parse_qsl encoding",
+   "base_sha": "967864f89791509f9eb36b22b4579d36b72a6df2",
+   "head_sha": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+   "distinguishing_tests": [
+    "tests/test_urlutils.py::test_parse_qsl_encoding"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 458,
+   "title": "dictutils: preserve iterator values in addlist",
+   "base_sha": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+   "head_sha": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+   "distinguishing_tests": [
+    "tests/test_dictutils.py::test_addlist_iterator"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 461,
+   "title": "ecoutils: skip identifying lookups when scrubbing",
+   "base_sha": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+   "head_sha": "9decba3e5736f61180eec274420ced0e572e30e6",
+   "distinguishing_tests": [
+    "tests/test_ecoutils.py::test_scrub_does_not_resolve_the_host",
+    "tests/test_ecoutils.py::test_scrub_does_not_read_the_cwd"
+   ],
+   "n_deltas": 3
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 462,
+   "title": "namedutils: reject empty type and field names",
+   "base_sha": "9decba3e5736f61180eec274420ced0e572e30e6",
+   "head_sha": "970051b66474ac37383c5d990c169c794e20eb88",
+   "distinguishing_tests": [
+    "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+    "tests/test_namedutils.py::test_empty_type_name_raises_value_error"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 464,
+   "title": "jsonutils: align binary streams to binary newlines",
+   "base_sha": "5150802911edbf8ade1e7d1bfb346fed52c88d05",
+   "head_sha": "805c803ca71da28f09cb7ec521f7ea14d1a4048b",
+   "distinguishing_tests": [
+    "tests/test_jsonutils.py::test_jsonl_relative_seek_binary_matches_text"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 465,
+   "title": "jsonutils: accept explicit end-of-file relative seek",
+   "base_sha": "574393a4c349d5b81ee328a9e450c34dd0614635",
+   "head_sha": "5150802911edbf8ade1e7d1bfb346fed52c88d05",
+   "distinguishing_tests": [
+    "tests/test_jsonutils.py::test_jsonl_explicit_end_seek"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 467,
+   "title": "statsutils: handle zero interquartile range in histograms",
+   "base_sha": "805c803ca71da28f09cb7ec521f7ea14d1a4048b",
+   "head_sha": "1cdc0e9d36f3eb32608f3b34885717697643e9b8",
+   "distinguishing_tests": [
+    "tests/test_statsutils.py::test_histogram_zero_interquartile_range"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 468,
+   "title": "mathutils: preserve empty Bits through conversions",
+   "base_sha": "5eb6cc045560abf320712f262346ae95fb66d448",
+   "head_sha": "efff866a3b66fdafc817894390742e1d8bc025e5",
+   "distinguishing_tests": [
+    "tests/test_mathutils.py::test_empty_bits_conversions"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 469,
+   "title": "timeutils: match timezone for default relative time",
+   "base_sha": "dfd632467c06089a19427e14010e83f57502c9bc",
+   "head_sha": "8789df2cc35a4d9ddfebfa59c14f3e80e34234e1",
+   "distinguishing_tests": [
+    "tests/test_timeutils.py::test_relative_time_defaults_to_matching_timezone"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 471,
+   "title": "listutils: normalize forward and reverse slice bounds",
+   "base_sha": "a180020c760b532e8889f161d97d05647adfee8c",
+   "head_sha": "56161fec0ac7a1e5ba0577cc33c20bbdbb331728",
+   "distinguishing_tests": [
+    "tests/test_listutils.py::test_barrellist_slicing_matches_list"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 472,
+   "title": "listutils: preserve barrel endpoints during slice deletion",
+   "base_sha": "56161fec0ac7a1e5ba0577cc33c20bbdbb331728",
+   "head_sha": "574393a4c349d5b81ee328a9e450c34dd0614635",
+   "distinguishing_tests": [
+    "tests/test_listutils.py::test_barrellist_delete_across_multiple_barrels",
+    "tests/test_listutils.py::test_barrel_list_delete_to_end"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 474,
+   "title": "setutils: flatten inputs to IndexedSet.update",
+   "base_sha": "e00c10a809525027b8167fbb7ac233cfc25a01f5",
+   "head_sha": "a180020c760b532e8889f161d97d05647adfee8c",
+   "distinguishing_tests": [
+    "tests/test_setutils.py::test_indexed_set_update_multiple_iterables",
+    "tests/test_setutils.py::test_indexed_set_update_multiple_iterables_with_tuple_items"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 475,
+   "title": "strutils: recognize Unicode line separators without splitting dates",
+   "base_sha": "1cdc0e9d36f3eb32608f3b34885717697643e9b8",
+   "head_sha": "45a251181fba4c5a4ecc05e838da1c394e1ed0e4",
+   "distinguishing_tests": [
+    "tests/test_strutils.py::test_iter_splitlines_unicode_line_endings",
+    "tests/test_strutils.py::test_iter_splitlines_preserves_numbers_after_spaces",
+    "tests/test_strutils.py::test_indent_unicode_line_endings"
+   ],
+   "n_deltas": 3
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 481,
+   "title": "Complete September PR sweep for 26.2.0",
+   "base_sha": "8bb31ba90e574daddbf0d7a2dc658398dc141e38",
+   "head_sha": "1216b467c10b852d08aa6895c80b6b9ec8f990d8",
+   "distinguishing_tests": [
+    "tests/test_cacheutils.py::test_threshold_counter",
+    "tests/test_cacheutils.py::test_threshold_counter_update_mapping_counts",
+    "tests/test_cacheutils.py::test_threshold_counter_update_keyword_counts",
+    "tests/test_cacheutils.py::test_threshold_counter_update_mapping_compaction",
+    "tests/test_cacheutils.py::test_cache_update_optional_source",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_file_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_uses_explicit_binary_encoding",
+    "tests/test_jsonutils.py::test_reverse_iter_lines_keeps_text_stream_attached",
+    "tests/test_strutils.py::test_bytes2human",
+    "tests/test_urlutils.py::test_password_without_username"
+   ],
+   "n_deltas": 11
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 513,
+   "title": "Fix spooled stream write compatibility and backwards text seeks",
+   "base_sha": "961dcff3f42e73b245aef65e377fe82763b257bb",
+   "head_sha": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+   "distinguishing_tests": [
+    "tests/test_ioutils.py::TestSpooledBytesIO::test_buffer_write_rollover_uses_byte_count"
+   ],
+   "n_deltas": 6
+  },
+  {
+   "repo": "mahmoud/boltons",
+   "pr": 610,
+   "title": "mahmoud/pr-sweep-oct26-followup",
+   "base_sha": "fe1ce8bcc4df6f76cba8fbcd1559fa774c34b334",
+   "head_sha": "362015077ac88eb30cd5d913d2a5b43dede325db",
+   "distinguishing_tests": [
+    "tests/test_dictutils.py::test_update_extend_self",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation",
+    "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+    "tests/test_fileutils.py::test_rotate_file_keep_one"
+   ],
+   "n_deltas": 5
+  },
+  {
+   "repo": "more-itertools/more-itertools",
+   "pr": 1116,
+   "title": "rhettinger/random_combinatorics",
+   "base_sha": "3e87c08ac878f4bb79349d38ac69ba75c45dc5bf",
+   "head_sha": "37f99c53a92b6254b671491b698ebdf6562ecb50",
+   "distinguishing_tests": [
+    "tests/test_more.py::TestRandomOrderedRange::test_lcg_mitigation"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "more-itertools/more-itertools",
+   "pr": 1166,
+   "title": "rhettinger/subfactorial",
+   "base_sha": "0c48044a70bae53fed919526bb1229d459a3e496",
+   "head_sha": "842a2b17a8e3f78462fe20cd4a88abd32085c111",
+   "distinguishing_tests": [
+    "tests/test_more.py::TestSubfactorial::test_error_cases"
+   ],
+   "n_deltas": 3
+  },
+  {
+   "repo": "more-itertools/more-itertools",
+   "pr": 1211,
+   "title": "rhettinger/minmax_stability",
+   "base_sha": "301c957c8a50eca09c3b6eae416508a91487b552",
+   "head_sha": "c92c4fa26ec2c258a82f21116b3dacd4b787f193",
+   "distinguishing_tests": [
+    "tests/test_more.py::TestRunningMin::test_stability",
+    "tests/test_more.py::TestRunningMax::test_stability"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 539,
+   "title": "escape or reject a bare carriage return in multiline strings",
+   "base_sha": "5fe4329fee7943d2376104e5977f3e3baa6d6abd",
+   "head_sha": "096148f8947adbfbae7b36bce356a3da7fc1dbf1",
+   "distinguishing_tests": [
+    "tests/test_api.py::test_create_string",
+    "tests/test_api.py::test_create_string_with_invalid_characters"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 552,
+   "title": "Preserve inline table key order in item() (#546)",
+   "base_sha": "446d6fab132ef38a2ec052a5b2124e04b427dea6",
+   "head_sha": "a963fe16d67afaa5293a2c21cfaf9bba666d5647",
+   "distinguishing_tests": [
+    "tests/test_api.py::test_item_inline_table_preserves_key_order"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 565,
+   "title": "fix: don't reject an out-of-order super-table extended by a dotted key",
+   "base_sha": "096148f8947adbfbae7b36bce356a3da7fc1dbf1",
+   "head_sha": "229ee8660872df482a56c93c83b14ac98fedf864",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_valid_out_of_order_super_table_extended_by_dotted_key"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 567,
+   "title": "Render an emptied array of tables as an empty array",
+   "base_sha": "229ee8660872df482a56c93c83b14ac98fedf864",
+   "head_sha": "6b5f079099d4bd77b442f4fae96a10790ba3d55c",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_emptied_array_of_tables_renders_as_empty_array",
+    "tests/test_toml_document.py::test_emptied_array_of_tables_is_hoisted_above_table_headers",
+    "tests/test_toml_document.py::test_emptied_array_of_tables_keeps_preceding_scalars",
+    "tests/test_toml_document.py::test_emptied_array_of_tables_under_implicit_parent_keeps_its_path",
+    "tests/test_toml_document.py::test_emptied_array_of_tables_is_relative_to_the_nearest_header"
+   ],
+   "n_deltas": 7
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 581,
+   "title": "Keep single-line array bracket off a trailing comment line",
+   "base_sha": "76d4714da0402bb76c73b9dc2f04a0eb48852aee",
+   "head_sha": "88aa4b1c1128587b8c8ee92d0db11db7bfbdc0ed",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_array_add_line_single_line_comment_round_trips"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 599,
+   "title": "Fix Array.__delitem__ corrupting rendered output on slice deletion",
+   "base_sha": "88aa4b1c1128587b8c8ee92d0db11db7bfbdc0ed",
+   "head_sha": "8c30fc17d91aee7469c0287e509300e78aa15227",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_array_slice_deletion_keeps_render_in_sync"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 617,
+   "title": "Sort parsed documents recursively with sort_keys",
+   "base_sha": "3ea5ff331c35a382b25bb27b26e588f43db76860",
+   "head_sha": "543fcef39c6aceb4f5ebca15ec0def00d5568386",
+   "distinguishing_tests": [
+    "tests/test_api.py::test_dumps_with_sorted_keys_recurses_into_a_parsed_document",
+    "tests/test_api.py::test_dumps_with_sorted_keys_sorts_inline_tables_inside_arrays"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 626,
+   "title": "Keep fold when unwrapping a datetime or time.",
+   "base_sha": "c07c0c15c49a893bb8a4c9f63401822d31e08942",
+   "head_sha": "89cdcc7845da111e5d6b7eb0c1823684a274711a",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_unwrap_keeps_fold"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 627,
+   "title": "Preserve literal quotes when replacing table strings",
+   "base_sha": "56bf1586ea64019a6f59089c169fd94e69eee4f1",
+   "head_sha": "e67098d549788d7383064102ec38d82aaddfb09a",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_replace_literal_string_preserves_value"
+   ],
+   "n_deltas": 5
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 628,
+   "title": "Reject non-lowercase special float literals",
+   "base_sha": "89cdcc7845da111e5d6b7eb0c1823684a274711a",
+   "head_sha": "446d6fab132ef38a2ec052a5b2124e04b427dea6",
+   "distinguishing_tests": [
+    "tests/test_parser.py::test_parser_rejects_non_lowercase_special_floats"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 631,
+   "title": "Fix array-of-tables slice assignment serialization",
+   "base_sha": "29c31d2d08f6e6070345e07c8e0a0b9bb8a2ed85",
+   "head_sha": "d41d237103c368c28a760bf57ed5b3d5e6b0c504",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_aot_slice_assignment_renders_tables",
+    "tests/test_items.py::test_aot_slice_assignment_accepts_tables",
+    "tests/test_items.py::test_aot_slice_assignment_empty",
+    "tests/test_items.py::test_aot_integer_assignment_updates_list_storage",
+    "tests/test_items.py::test_aot_delete_after_slice_insertion"
+   ],
+   "n_deltas": 6
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 642,
+   "title": "fix: report the right line and column for CRLF and mixed line endings",
+   "base_sha": "8c30fc17d91aee7469c0287e509300e78aa15227",
+   "head_sha": "c07c0c15c49a893bb8a4c9f63401822d31e08942",
+   "distinguishing_tests": [
+    "tests/test_parser.py::test_parser_reports_the_same_position_regardless_of_line_ending",
+    "tests/test_parser.py::test_parser_reports_the_right_position_for_mixed_line_endings"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 644,
+   "title": "Keep sorted TOML arrays in sync with serialized values",
+   "base_sha": "73078ea2b86cd7a89ee27d5be9232ae1b3e85409",
+   "head_sha": "7bf7284dbd622557d9909f8fee017a4cb169a139",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_array_sort_updates_serialized_values",
+    "tests/test_items.py::test_array_sort_with_key_preserves_formatting"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 651,
+   "title": "Use local timezone by default in DateTime.astimezone",
+   "base_sha": "4d1c5ab0ffa022b5a9a13d3d670c1c39b340ff24",
+   "head_sha": "6746dc7dc41a54c3998fcd7701ef7ddfe3fb6c02",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_datetime_astimezone_defaults_to_local_timezone"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 660,
+   "title": "Compare Bool items by value",
+   "base_sha": "19edc23b0244e1546abbf3b7890c3d8a0deeaf81",
+   "head_sha": "18e7f98252f18db5c973435453cd25e1c7bd4c61",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_booleans_compare_equal_to_each_other"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 664,
+   "title": "Keep an emptied dotted key inside an inline table",
+   "base_sha": "e67098d549788d7383064102ec38d82aaddfb09a",
+   "head_sha": "85d391e1ba90fcf1fd15f6f14fecc774c1e500eb",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_emptying_nested_dotted_key_inside_inline_table"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 666,
+   "title": "Speed up array appends",
+   "base_sha": "9e835438140b2f188205e77ece86d59a94ba9532",
+   "head_sha": "d7def7dbcc59b3b2d11cc73114c31d1f616523a8",
+   "distinguishing_tests": [
+    "tests/test_array_appends.py::test_tail_append_avoids_reindexing"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 673,
+   "title": "Reject datetime strings in date factory",
+   "base_sha": "0092bddb22afc13242fe6963a4529d73ef6eda5c",
+   "head_sha": "004fce630d2537542a03fa8d4d6d62dae418b422",
+   "distinguishing_tests": [
+    "tests/test_api.py::test_date_rejects_datetime_strings"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 677,
+   "title": "fix: preserve siblings when updating out-of-order tables",
+   "base_sha": "3cc03fe34d522becf689bc9a72c1781ce7356115",
+   "head_sha": "55d07680cabf023885d511d2bf2000963e4e3dc7",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_update_out_of_order_table_preserves_siblings"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 695,
+   "title": "Fix integral results when rounding Float without digits",
+   "base_sha": "bb7cdd58acee26a95b647294e1b51e862014eb91",
+   "head_sha": "dee4dccd45309ff68f7675edbcfb909c259a5318",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_float_round_without_digits_returns_integer",
+    "tests/test_items.py::test_float_round_nonfinite_raises",
+    "tests/test_items.py::test_float_round_to_integer_preserves_trivia"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 697,
+   "title": "Preserve split arrays of tables in document values",
+   "base_sha": "2510cccbb44d56e05eb3f6ba1921091b0720b4ac",
+   "head_sha": "4d1c5ab0ffa022b5a9a13d3d670c1c39b340ff24",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_document_value_preserves_split_arrays_of_tables"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 698,
+   "title": "Pass only supported context to custom encoders",
+   "base_sha": "dee4dccd45309ff68f7675edbcfb909c259a5318",
+   "head_sha": "2510cccbb44d56e05eb3f6ba1921091b0720b4ac",
+   "distinguishing_tests": [
+    "tests/test_encoder_dispatch.py::test_individual_keyword_context",
+    "tests/test_encoder_dispatch.py::test_primary_value_name_not_reused_as_context",
+    "tests/test_encoder_dispatch.py::test_bound_method_with_context_subset",
+    "tests/test_encoder_dispatch.py::test_partial_encoder_with_context_subset",
+    "tests/test_encoder_dispatch.py::test_internal_typeerror_propagates_once",
+    "tests/test_encoder_dispatch.py::test_bound_primary_keyword_name_does_not_receive_context_twice"
+   ],
+   "n_deltas": 9
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 699,
+   "title": "Track new keys in out-of-order table proxies",
+   "base_sha": "398c53e84c08859d9a1f75bb1668e32b251ec8b1",
+   "head_sha": "bb7cdd58acee26a95b647294e1b51e862014eb91",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_out_of_order_proxy_can_remove_new_key",
+    "tests/test_toml_document.py::test_out_of_order_proxy_can_replace_new_key"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 701,
+   "title": "Write datetimes with sub-minute UTC offsets as valid TOML",
+   "base_sha": "6746dc7dc41a54c3998fcd7701ef7ddfe3fb6c02",
+   "head_sha": "0666206d5267779966390f4ebfa22a45cdd3745a",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_datetime_with_sub_minute_offset_renders_valid_toml",
+    "tests/test_items.py::test_datetime_with_sub_minute_offset_keeps_value_fields"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 702,
+   "title": "Fix out-of-order super-table ordering when separated by AoT",
+   "base_sha": "669d4d625168998312f733a34bcb93d870a39d5a",
+   "head_sha": "29c31d2d08f6e6070345e07c8e0a0b9bb8a2ed85",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_string_output_order_is_preserved_for_out_of_order_tables_separated_by_aot"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 704,
+   "title": "Speed up key lookups and replacements in tables",
+   "base_sha": "7bf7284dbd622557d9909f8fee017a4cb169a139",
+   "head_sha": "7133174ab7cc38bcab4d65d81a0e4d7d59edc0bf",
+   "distinguishing_tests": [
+    "tests/test_container_updates.py::test_existing_key_update_does_not_compare_unrelated_keys"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 705,
+   "title": "Reject forbidden control characters in generated comments",
+   "base_sha": "55d07680cabf023885d511d2bf2000963e4e3dc7",
+   "head_sha": "669d4d625168998312f733a34bcb93d870a39d5a",
+   "distinguishing_tests": [
+    "tests/test_api.py::test_comments_reject_control_characters",
+    "tests/test_api.py::test_comment_rejects_bare_carriage_return"
+   ],
+   "n_deltas": 4
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 710,
+   "title": "Allow table setdefault calls without an explicit default",
+   "base_sha": "1c551e5d2e7d9adb6918c71ba7533e9faf5c51a3",
+   "head_sha": "2eacdcbfb8efaf013e8b819ab94083bb2730dc71",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_table_setdefault_existing_key_without_default",
+    "tests/test_items.py::test_table_setdefault_missing_key_without_default_preserves_document"
+   ],
+   "n_deltas": 2
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 712,
+   "title": "Reject non-table array-of-tables assignments before mutation",
+   "base_sha": "ec7e2427531bbded59ccf46caa93f3bfb7132aa9",
+   "head_sha": "63853a9b7618ec985e9c5511fc6abf1b7353cac0",
+   "distinguishing_tests": [
+    "tests/test_items.py::test_aot_assignment_rejects_non_tables_without_mutation"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 716,
+   "title": "fix: implement __deepcopy__ on Container and Table to avoid RecursionError (#714)",
+   "base_sha": "63853a9b7618ec985e9c5511fc6abf1b7353cac0",
+   "head_sha": "1c551e5d2e7d9adb6918c71ba7533e9faf5c51a3",
+   "distinguishing_tests": [
+    "tests/test_api.py::test_parse_dotted_key_with_subsequent_key_at_nesting_limit"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 717,
+   "title": "fix: support out-of-order table header after dotted keys (#632)",
+   "base_sha": "543fcef39c6aceb4f5ebca15ec0def00d5568386",
+   "head_sha": "f91f20ca955cb526b154cc58fb937c4be68a2bc1",
+   "distinguishing_tests": [
+    "tests/test_toml_document.py::test_valid_out_of_order_table_header_after_dotted_keys"
+   ],
+   "n_deltas": 1
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 726,
+   "title": "fix: write the underlying characters of str subclasses in dumps()",
+   "base_sha": "ce90030aad6f76495469a308547111dd3e5c770e",
+   "head_sha": "cb9cb4c4a434463891592479e1c01cabe5d68e06",
+   "distinguishing_tests": [
+    "tests/test_utils.py::test_escape_string_str_subclass_stays_plain_str",
+    "tests/test_utils.py::test_dumps_str_enum_writes_value",
+    "tests/test_utils.py::test_dumps_str_subclass_with_custom_str_round_trips"
+   ],
+   "n_deltas": 5
+  },
+  {
+   "repo": "python-poetry/tomlkit",
+   "pr": 728,
+   "title": "Reject non-ASCII digits in numbers",
+   "base_sha": "87fc86a8d1b4d920a7ed277eaea947c6228729ed",
+   "head_sha": "0bfd751461c52701425905bda7ad28d5a806dd7f",
+   "distinguishing_tests": [
+    "tests/test_parser.py::test_parser_rejects_non_ascii_digits_in_numbers"
+   ],
+   "n_deltas": 1
+  }
+ ]
+}

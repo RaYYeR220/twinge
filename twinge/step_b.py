@@ -100,6 +100,12 @@ def _run_chunk(
         try:
             t0 = time.perf_counter()
             run = run_pytest(python, copy_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(copy_dir)})
+            if run.collection_errors and not run.outcomes and targets:
+                # a target file could not be collected: retry without it rather than count a kill
+                bad = list(run.collection_errors)
+                kept = [t for t in targets if not any(t == b or t.startswith(b) for b in bad)]
+                if kept and len(kept) < len(targets):
+                    run = run_pytest(python, copy_dir, targets=kept, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(copy_dir)})
             m.duration_s = round(time.perf_counter() - t0, 2)
         finally:
             target_path.write_text(text, encoding="utf-8")

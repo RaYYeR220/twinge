@@ -76,6 +76,11 @@ def compute_verdict(
         v.adjusted_kill_rate = step_b.adjusted_kill_rate
         v.score = v.raw_kill_rate
 
+    not_run = [t for t in tests if t.kind == "not_run"]
+    if tests and len(not_run) == len(tests) and not (step_b is not None and step_b.ran and step_b.valid):
+        v.label = "COULD_NOT_RUN"
+        v.reasons = ["the pull request's tests could not be run in this environment (collection error or missing dependency)"]
+        return v
     if not tests:
         reasons.append("the pull request adds or modifies no tests")
     else:

@@ -206,7 +206,7 @@ async def classify_intent(llm: LLMClient, title: str, body: str, files: list[Fil
     added = "\n".join(l.text for fd in files for h in fd.hunks for l in h.lines if l.tag == "+")[:3000]
     file_list = "\n".join(f"- {fd.path}" for fd in files)[:1500]
     user = INTENT_USER.format(title=title[:300], body=(body or "")[:2500], files=file_list, added=added)
-    payload, result = await llm.complete_json(INTENT_SYSTEM, user, purpose="intent", max_tokens=1200)
+    payload, result = await llm.complete_json(INTENT_SYSTEM, user, purpose="intent", max_tokens=1500)
     if result.ok and isinstance(payload, dict) and payload.get("intent") in ("fix", "feature", "refactor", "docs", "test", "other"):
         return str(payload["intent"]), str(payload.get("reason") or ""), result.record.as_dict()
     return classify_intent_heuristic(title), "heuristic (model unavailable)", result.record.as_dict()
@@ -344,15 +344,15 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
         baseline = run_pytest(python, head_tree, targets=None, timeout=options.timeout_suite, env={"PYTHONPATH": tree_pythonpath(head_tree)})
         timing["baseline"] = round(time.perf_counter() - t0, 2)
         baseline_ok = baseline.exit_code == 0
-        if env_ok and baseline.collection_errors and not baseline.outcomes:
-            env_ok = False
-            env_error = " | ".join(collection_error_text(baseline, f) for f in baseline.collection_errors[:3]) or baseline.output_tail[-400:]
+        # A failing or uncollectable full suite is not an environment failure: some tests
+        # may need optional services or submodules. Step A still runs the PR's own tests.
         report["baseline"] = {
             "exit_code": baseline.exit_code,
             "duration_s": baseline.duration_s,
             "passed": len([v for v in baseline.outcomes.values() if v == "passed"]),
             "failed": len([v for v in baseline.outcomes.values() if v in ("failed", "error")]),
             "collection_errors": baseline.collection_errors[:5],
+            "error_tail": (baseline.output_tail[-400:] if (baseline.collection_errors and not baseline.outcomes) else ""),
         }
         stage("baseline", "done", seconds=timing["baseline"], ok=baseline_ok, tests=len(baseline.outcomes))
 
@@ -386,6 +386,10 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                     for tf in test_files_importing(head_tree, top_level_packages(source_files)):
                         if tf not in targets:
                             targets.append(tf)
+                    # A file that cannot even be collected (missing optional dependency, submodule)
+                    # would abort the whole pytest run; leave it out of the selected targets.
+                    bad = list(baseline.collection_errors)
+                    targets = [t for t in targets if not any(t == b or t.startswith(b + "::") or t.startswith(b) for b in bad)]
                     if not targets:
                         targets = None
                 stage("step_b", "start")

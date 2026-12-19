@@ -93,7 +93,7 @@ def _run_and_report(target: Target, args: argparse.Namespace) -> int:
     elif args.json_out:
         Path(args.json_out).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"report written to {args.json_out}")
-    if args.apply and target.kind == "local":
+    if getattr(args, "apply", False) and target.kind == "local":
         _apply_suggestions(report, Path(target.repo_path))
     return 0
 

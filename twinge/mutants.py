@@ -94,7 +94,7 @@ def parse_mutants(payload: Any, source_files: set[str], limit: int) -> list[Muta
     elif isinstance(payload, list):
         raw_list = payload
     out: list[Mutant] = []
-    seen: set[tuple[str, int, str]] = set()
+    seen: set[tuple[str, int, str, str]] = set()
     for raw in raw_list:
         if not isinstance(raw, dict):
             continue
@@ -109,7 +109,7 @@ def parse_mutants(payload: Any, source_files: set[str], limit: int) -> list[Muta
             line = int(raw.get("line") or 0)
         except (TypeError, ValueError):
             line = 0
-        key = (file, line, original.strip())
+        key = (file, line, original.strip(), replacement.strip())
         if key in seen:
             continue
         seen.add(key)
@@ -131,7 +131,7 @@ def parse_mutants(payload: Any, source_files: set[str], limit: int) -> list[Muta
 
 async def generate_mutants(llm: LLMClient, diff_text: str, source_files: set[str], n: int = 12) -> tuple[list[Mutant], LLMResult]:
     user = MUTANTS_USER.format(n=n, diff=diff_text[:24000])
-    payload, result = await llm.complete_json(MUTANTS_SYSTEM, user, purpose="mutants", max_tokens=6000)
+    payload, result = await llm.complete_json(MUTANTS_SYSTEM, user, purpose="mutants", max_tokens=14000)
     if not result.ok:
         return [], result
     return parse_mutants(payload, source_files, n), result
@@ -147,7 +147,7 @@ async def judge_equivalence(llm: LLMClient, mutants: list[Mutant]) -> LLMResult 
         blocks.append(
             f"[{m.id}] file {m.file} line {m.line}\noriginal: {m.original}\nmutant:   {m.replacement}\nrationale: {m.rationale}"
         )
-    payload, result = await llm.complete_json(EQUIV_SYSTEM, EQUIV_USER.format(mutants="\n\n".join(blocks)), purpose="equivalence", max_tokens=2500)
+    payload, result = await llm.complete_json(EQUIV_SYSTEM, EQUIV_USER.format(mutants="\n\n".join(blocks)), purpose="equivalence", max_tokens=5000)
     if not result.ok or not isinstance(payload, dict):
         return result
     by_id = {m.id: m for m in mutants}
