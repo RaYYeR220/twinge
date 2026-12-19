@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-_RESULT_RE = re.compile(r"^(PASSED|FAILED|ERROR|XFAIL|XPASS) (\S+?)(?: - .*)?$")
+_RESULT_RE = re.compile(r"^(PASSED|FAILED|ERROR|XFAIL|XPASS) (\S+?)(?: - (.*))?$")
 _COLLECT_ERR_RE = re.compile(r"^ERROR collecting (\S+)")
 
 
@@ -19,10 +19,12 @@ _COLLECT_ERR_RE = re.compile(r"^ERROR collecting (\S+)")
 class PytestRun:
     exit_code: int
     outcomes: dict[str, str] = field(default_factory=dict)
+    reasons: dict[str, str] = field(default_factory=dict)
     duration_s: float = 0.0
     timed_out: bool = False
     output_tail: str = ""
     collection_errors: list[str] = field(default_factory=list)
+    output: str = ""
 
     def status_for(self, nodeid: str) -> str | None:
         """Outcome for a test node id; parametrised tests aggregate by prefix."""
@@ -50,8 +52,36 @@ def python_in(env_dir: str | Path) -> Path:
     return env_dir / "bin" / "python"
 
 
+_SECRET_MARKERS = ("TOKEN", "SECRET", "PASSWORD", "PASSWD", "CREDENTIAL", "API_KEY", "APIKEY", "PRIVATE_KEY", "ACCESS_KEY", "COOKIE", "COOKIE")
+_KEEP_ENV = ("PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "COMSPEC", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL", "TERM", "VIRTUAL_ENV", "PATHEXT", "WINDIR", "APPDATA", "LOCALAPPDATA", "PROGRAMFILES", "PROGRAMDATA", "NUMBER_OF_PROCESSORS", "OS", "SHELL")
+
+
+def clean_env(extra: dict | None = None) -> dict:
+    """Environment for subprocesses that run untrusted repository code.
+
+    Only a small allowlist of variables is inherited; anything that looks like
+    a credential (API keys, tokens, secrets) is dropped, then ``extra`` is
+    applied.
+    """
+    env = {}
+    for key in _KEEP_ENV:
+        if key in os.environ:
+            env[key] = os.environ[key]
+    if os.name == "nt":
+        for key, value in os.environ.items():
+            upper = key.upper()
+            if upper.startswith(("SYSTEM", "COMSPEC", "PATHEXT", "WINDIR")):
+                env[key] = value
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONHASHSEED"] = "0"
+    if extra:
+        env.update(extra)
+    return env
+
+
 def _run(cmd: list[str], cwd: str | Path | None = None, timeout: int = 600, env: dict | None = None) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, timeout=timeout, env=env)
+    return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, timeout=timeout, env=env if env is not None else clean_env())
 
 
 def detect_test_extras(repo_dir: Path) -> list[str]:
@@ -123,12 +153,15 @@ def create_env(repo_dir: str | Path, env_dir: str | Path, extra_pip: list[str] |
     groups = detect_dependency_groups(repo_dir)
     spec = ".".join(["", *extras]) if extras else "."
     if (repo_dir / "pyproject.toml").exists() or (repo_dir / "setup.py").exists():
-        proc = step([uv, "pip", "install", "-q", "--python", py, "-e", f"{repo_dir}{spec}"])
+        # Non-editable install: the environment is cached per repository and must not
+        # point at a worktree that is deleted after the run. Each run puts its own
+        # tree first on PYTHONPATH so the tree under test wins over this copy.
+        proc = step([uv, "pip", "install", "-q", "--python", py, f"{repo_dir}{spec}"])
         if proc.returncode != 0:
             # retry without build isolation (older setuptools projects)
-            proc = step([uv, "pip", "install", "-q", "--python", py, "--no-build-isolation", "-e", f"{repo_dir}{spec}"])
+            proc = step([uv, "pip", "install", "-q", "--python", py, "--no-build-isolation", f"{repo_dir}{spec}"])
         if proc.returncode != 0:
-            # fall back to a non-editable install
+            # retry without extras
             step([uv, "pip", "install", "-q", "--python", py, str(repo_dir)])
     for group in groups:
         step([uv, "pip", "install", "-q", "--python", py, "--group", group])
@@ -140,13 +173,8 @@ def create_env(repo_dir: str | Path, env_dir: str | Path, extra_pip: list[str] |
 
 
 def pytest_env(extra: dict | None = None) -> dict:
-    env = os.environ.copy()
-    env.setdefault("PYTHONDONTWRITEBYTECODE", "1")
-    env.setdefault("PYTHONIOENCODING", "utf-8")
-    env.pop("PYTEST_CURRENT_TEST", None)
-    if extra:
-        env.update(extra)
-    return env
+    """Minimal environment for pytest: no credentials from the parent process."""
+    return clean_env(extra)
 
 
 def run_pytest(
@@ -190,6 +218,7 @@ def run_pytest(
         code = -9
     duration = time.perf_counter() - t0
     outcomes: dict[str, str] = {}
+    reasons: dict[str, str] = {}
     collection_errors: list[str] = []
     for line in out.splitlines():
         m = _RESULT_RE.match(line.strip())
@@ -199,8 +228,12 @@ def run_pytest(
             if nodeid.endswith(".py") or "::" not in nodeid:
                 if m.group(1) == "ERROR":
                     collection_errors.append(nodeid)
+                    if m.group(3):
+                        reasons.setdefault(nodeid, m.group(3))
                 continue
             outcomes[nodeid] = status
+            if m.group(3):
+                reasons[nodeid] = m.group(3)
             continue
         mc = _COLLECT_ERR_RE.match(line.strip())
         if mc:
@@ -208,8 +241,29 @@ def run_pytest(
     return PytestRun(
         exit_code=code,
         outcomes=outcomes,
+        reasons=reasons,
         duration_s=round(duration, 2),
         timed_out=timed_out,
         output_tail=out[-4000:],
         collection_errors=collection_errors,
+        output=out,
     )
+
+
+def collection_error_text(run: PytestRun, file: str) -> str:
+    """The ``E   ...`` lines pytest printed for a collection error in ``file``."""
+    lines = run.output.splitlines()
+    start = None
+    for i, line in enumerate(lines):
+        if "ERROR collecting" in line and file in line:
+            start = i
+            break
+    if start is None:
+        return ""
+    picked: list[str] = []
+    for line in lines[start + 1 : start + 60]:
+        if line.startswith("===") or line.startswith("___"):
+            break
+        if line.startswith("E "):
+            picked.append(line[1:].strip())
+    return " | ".join(picked)[:500]

@@ -72,6 +72,23 @@ class Repo:
             shutil.rmtree(dest, ignore_errors=True)
 
 
+def _safe_target(root: Path, rel: str) -> Path | None:
+    """Resolve ``rel`` inside ``root``; None if it escapes or crosses a symlink."""
+    root = root.resolve()
+    candidate = (root / rel).resolve()
+    try:
+        candidate.relative_to(root)
+    except ValueError:
+        return None
+    # Refuse to write through symlinks anywhere along the relative path.
+    probe = root
+    for part in Path(rel).parts:
+        probe = probe / part
+        if probe.is_symlink():
+            return None
+    return candidate
+
+
 def make_probe_tree(repo: Repo, head_tree: Path, base: str, files: list[FileDiff]) -> Path:
     """Turn a head worktree into the probe tree: base source files, head tests.
 
@@ -81,7 +98,9 @@ def make_probe_tree(repo: Repo, head_tree: Path, base: str, files: list[FileDiff
     for fd in files:
         if fd.is_test:
             continue
-        target = head_tree / fd.path
+        target = _safe_target(head_tree, fd.path)
+        if target is None:
+            continue
         if fd.is_deleted:
             # the PR deleted a source file: probe should still have the base one
             content = repo.show(base, fd.old_path)
@@ -90,7 +109,7 @@ def make_probe_tree(repo: Repo, head_tree: Path, base: str, files: list[FileDiff
                 target.write_text(content, encoding="utf-8")
             continue
         if fd.is_new:
-            if target.exists():
+            if target.exists() and not target.is_symlink():
                 target.unlink()
             continue
         content = repo.show(base, fd.old_path)
