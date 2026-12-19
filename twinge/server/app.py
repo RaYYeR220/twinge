@@ -179,6 +179,10 @@ def _execute(run_id: str) -> None:
     _emit(run_id, {"type": "status", "status": "running"})
     run_dir = RUNS_DIR / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        os.chmod(run_dir, 0o777)  # the sandbox container runs as an unprivileged uid
+    except OSError:
+        pass
     out_path = run_dir / "report.json"
     events_path = run_dir / "events.jsonl"
     for p in (out_path, events_path):

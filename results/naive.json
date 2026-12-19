@@ -628,5 +628,146 @@
   },
   "seconds": 23.0,
   "cost_usd": 0.183062
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 759,
+  "title": "dev: add colors and force_colors properties",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 2,
+  "kept_names": [
+   "test_colors_and_force_colors_defaults",
+   "test_setter_output_matches_renderer_constructed_with_same_settings"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotEq->Eq",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 47.3,
+  "cost_usd": 0.211269
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 763,
+  "title": "stdlib: add support for stacklevel",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 13.7,
+  "cost_usd": 0.229685
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 786,
+  "title": "Add name attribute to BytesLogger",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_bytes_logger_factory_sets_name_from_first_argument",
+   "test_bytes_logger_repr_includes_name_only_when_set",
+   "test_bytes_logger_deepcopy_preserves_name",
+   "test_bytes_logger_pickle_roundtrip_preserves_name_and_accepts_legacy_state"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 20.5,
+  "cost_usd": 0.232894
  }
 ]
