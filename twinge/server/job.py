@@ -45,6 +45,7 @@ def main() -> int:
             model=args.model,
             workers=args.workers,
             env_cache=os.environ.get("TWINGE_ENV_CACHE") or None,
+            env_cache_readonly=bool(os.environ.get("TWINGE_ENV_CACHE")),
             session_id=os.environ.get("TWINGE_SESSION_ID") or None,
         )
         report = run(target, options, on_event=on_event)

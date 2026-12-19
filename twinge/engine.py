@@ -65,6 +65,7 @@ class EngineOptions:
     llm: LLMClient | None = None
     api_key: str | None = None
     env_python: str | None = None  # reuse an existing interpreter instead of installing
+    env_cache_readonly: bool = False  # cache dir may be read-only; build a private env on a miss
     extra_pip: list[str] = field(default_factory=list)
     session_id: str | None = None
 
@@ -293,7 +294,12 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
         else:
             cache_root = Path(options.env_cache) if options.env_cache else (Path.home() / ".twinge" / "envs")
             env_dir = cache_root / env_cache_key(repo, base_sha, head_sha, target)
-            if not python_in(env_dir).exists():
+            if python_in(env_dir).exists():
+                env_ok = True
+            else:
+                if options.env_cache_readonly:
+                    # The shared cache is read-only (a sandbox volume): build a private env for this run.
+                    env_dir = workdir / "env-local"
                 # Install from the BASE tree only: dependency build hooks never come from the PR.
                 base_tree = repo.worktree(base_sha, workdir / "base")
                 try:
@@ -303,8 +309,6 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                 env_ok = bool(res["ok"])
                 if not env_ok:
                     env_error = res.get("log", "")
-            else:
-                env_ok = True
             if env_ok:
                 # Untrusted tests run against a throwaway COPY of the cached env, so
                 # nothing they write into site-packages survives the run or reaches

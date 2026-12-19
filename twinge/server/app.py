@@ -50,7 +50,7 @@ MAX_ACTIVE_RUNS = int(os.environ.get("TWINGE_MAX_ACTIVE_RUNS", "2"))
 app = FastAPI(title="Twinge", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-_db_lock = threading.Lock()
+_db_lock = threading.RLock()
 _queue: "queue.Queue[str]" = queue.Queue()
 _events: dict[str, list[dict]] = {}
 _events_lock = threading.Lock()
@@ -177,13 +177,19 @@ def _execute(run_id: str) -> None:
         conn.execute("UPDATE runs SET status='running' WHERE id=?", (run_id,))
         conn.commit()
     _emit(run_id, {"type": "status", "status": "running"})
-    out_path = RUNS_DIR / f"{run_id}.json"
-    events_path = RUNS_DIR / f"{run_id}.events.jsonl"
+    run_dir = RUNS_DIR / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    out_path = run_dir / "report.json"
+    events_path = run_dir / "events.jsonl"
     for p in (out_path, events_path):
         if p.exists():
             p.unlink()
 
     if RUNNER == "docker":
+        # Fresh throwaway container per run. It sees only its own output directory and a
+        # READ-ONLY cache volume. The engine process needs FIREWORKS_API_KEY for model
+        # calls; pytest subprocesses it spawns run with an allowlisted environment that
+        # carries no credentials (see twinge/envs.py clean_env).
         cmd = [
             "docker", "run", "--rm", "--name", f"twinge-{run_id}",
             "--cpus", "4", "--memory", "3g", "--pids-limit", "1024",
@@ -193,13 +199,13 @@ def _execute(run_id: str) -> None:
             "-e", f"TWINGE_RUN_BUDGET_USD={RUN_BUDGET_USD}",
             "-e", "FIREWORKS_API_KEY",
             "-e", "TWINGE_ENV_CACHE=/cache/envs",
-            "-e", "TWINGE_REPO_CACHE=/cache/repos",
+            "-e", "TWINGE_REPO_CACHE=/tmp/repos",
             "-e", f"TWINGE_SESSION_ID={run_id}",
-            "-v", "twinge_cache:/cache",
-            "-v", f"{RUNS_DIR}:/runs",
+            "-v", "twinge_cache:/cache:ro",
+            "-v", f"{run_dir}:/runs",
             SANDBOX_IMAGE,
             "python", "-m", "twinge.server.job",
-            "--pr-url", row["pr_url"], "--out", f"/runs/{run_id}.json", "--events", f"/runs/{run_id}.events.jsonl",
+            "--pr-url", row["pr_url"], "--out", "/runs/report.json", "--events", "/runs/events.jsonl",
             "--budget", str(RUN_BUDGET_USD), "--mutants", "12", "--max-suggested", "6", "--workers", "4",
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1500)
@@ -261,10 +267,8 @@ def create_run(payload: dict, request: Request) -> dict:
         c = conn.execute("SELECT COUNT(*) AS c FROM runs WHERE ip=? AND created_at>=?", (ip, hour_ago)).fetchone()["c"]
         if c >= RATE_LIMIT_PER_HOUR:
             raise HTTPException(status_code=429, detail="rate limit: too many runs from this address, try again later")
-        # reuse a recent finished run of the same PR (cached evidence)
-        recent = conn.execute("SELECT id FROM runs WHERE pr_url=? AND status='done' ORDER BY finished_at DESC LIMIT 1", (pr_url,)).fetchone()
-        if recent:
-            return {"id": recent["id"], "status": "done", "cached": True}
+        # No reuse by URL alone: a pull request's head commit can change, and a report
+        # is only valid for the exact head commit it was computed on.
         if _active_count() >= MAX_ACTIVE_RUNS:
             raise HTTPException(status_code=429, detail="the demo is busy right now, try again in a minute")
         if _spent_today() >= DAILY_BUDGET_USD:
@@ -276,7 +280,7 @@ def create_run(payload: dict, request: Request) -> dict:
         )
         conn.commit()
     _queue.put(run_id)
-    return {"id": run_id, "status": "queued", "cached": False}
+    return {"id": run_id, "status": "queued"}
 
 
 @app.get("/runs/{run_id}")
