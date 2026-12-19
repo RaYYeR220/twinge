@@ -14,6 +14,7 @@ type Arm = {
   cost_usd_per_pr: number;
   verdicts?: Record<string, number>;
 };
+type WtArm = Arm & { verdicts?: Record<string, number> };
 
 function pct(x?: number | null): string {
   if (x === undefined || x === null) return "—";
@@ -24,12 +25,13 @@ export default function EvalPage() {
   const data = evalData as unknown as {
     generated_at?: string;
     n?: number;
-    arms?: Record<string, Arm>;
+    arms?: Record<string, Arm> & { twinge_with_tests?: WtArm };
     field?: { n?: number; hollow?: number; total?: number; rate?: number };
     notes?: string[];
   };
   const arms = data.arms || {};
   const order = ["naive", "twinge"].filter((k) => arms[k]);
+  const wt = arms["twinge_with_tests"];
   const names: Record<string, string> = {
     naive: "Naive: one prompt, same model",
     twinge: "Twinge: planted bugs + verified tests",
@@ -94,6 +96,35 @@ export default function EvalPage() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {wt && (
+        <section style={{ marginTop: 40 }}>
+          <h2 className="section">Twinge on pull requests as opened (their own tests present)</h2>
+          <div className="card card-pad" style={{ maxWidth: 860 }}>
+            <div className="row" style={{ flexWrap: "wrap", gap: 18 }}>
+              {Object.entries(wt.verdicts || {}).map(([v, c]) => (
+                <div key={v} className="stat">
+                  <div className="num">{c}</div>
+                  <div className="lbl">{v}</div>
+                </div>
+              ))}
+              <div className="stat">
+                <div className="num">{wt.kept_tests}</div>
+                <div className="lbl">verified suggestions</div>
+              </div>
+              <div className="stat">
+                <div className="num">
+                  {wt.heldout_killed}/{wt.heldout_mutants}
+                </div>
+                <div className="lbl">held-out mutants killed by suggestions</div>
+              </div>
+            </div>
+            <p className="muted" style={{ marginTop: 14 }}>
+              {wt.n} pull requests, median {wt.seconds_median} s and ${wt.cost_usd_per_pr.toFixed(4)} per pull request. A suggestion is written only when a planted bug survives the pull request&apos;s own tests; each one was run (passes on the PR 3×, fails with its bug applied).
+            </p>
+          </div>
+        </section>
       )}
 
       {data.field && (

@@ -44,12 +44,15 @@ def main() -> int:
     res = Path(args.results)
     naive = load(res / "naive.summary.json")
     twinge = load(res / "twinge.summary.json")
+    with_tests = load(res / "twinge_with_tests.summary.json")
     field = load(res / "field.json")
     arms = {}
     if naive:
         arms["naive"] = naive
     if twinge:
         arms["twinge"] = twinge
+    if with_tests:
+        arms["twinge_with_tests"] = with_tests
     n = twinge.get("n") if twinge else (naive.get("n") if naive else 0)
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -73,6 +76,9 @@ def main() -> int:
                 lines.append(
                     f"| {names[k]} | {a['n']} | {a['caught_real_bug']}/{a['n']} ({a['catch_rate'] * 100:.0f}%) | {a['kept_hollow']}/{a['kept_tests']} ({a['hollow_rate'] * 100:.0f}%) | {a['heldout_killed']}/{a['heldout_mutants']} ({a['heldout_kill_rate'] * 100:.0f}%) | {a['seconds_median']} | ${a['cost_usd_per_pr']:.4f} |"
                 )
+        lines.append("")
+    if with_tests:
+        lines.append(f"On {with_tests['n']} pull requests as opened (their own tests present), Twinge's verdicts: " + ", ".join(f"{k} {v}" for k, v in (with_tests.get("verdicts") or {}).items()) + f". It suggested {with_tests['kept_tests']} verified missing tests; those tests killed {with_tests['heldout_killed']} of {with_tests['heldout_mutants']} held-out mutants. Median {with_tests['seconds_median']} s per pull request.")
         lines.append("")
     if field:
         lines.append(f"Field finding: **{field['hollow']} of {field['total']} tests added by recent merged pull requests pass on the old code too ({field['rate'] * 100:.0f}%)** — hollow unless the PR is a refactor or only exercises a new API (counted separately).")

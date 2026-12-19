@@ -358,5 +358,325 @@
    "details": []
   },
   "seconds": 172.5
+ },
+ {
+  "repo": "more-itertools_more-itertools",
+  "pr": 1116,
+  "title": "rhettinger/random_combinatorics",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 12,
+  "routing": {
+   "calls": 11,
+   "ok": 11,
+   "cost_usd": 0.157517,
+   "latency_s": 172.65,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 6,
+     "cost_usd": 0.036119,
+     "completion_tokens": 22651,
+     "latency_s": 23.91
+    },
+    "glm-5p3": {
+     "calls": 5,
+     "cost_usd": 0.121398,
+     "completion_tokens": 26247,
+     "latency_s": 148.74
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "LtE->Lt",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Mult->FloorDiv",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Gt->GtE",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 446.7
+ },
+ {
+  "repo": "more-itertools_more-itertools",
+  "pr": 1166,
+  "title": "rhettinger/subfactorial",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 12,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.018752,
+   "latency_s": 16.68,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.016083,
+     "completion_tokens": 8414,
+     "latency_s": 14.34
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.002669,
+     "completion_tokens": 366,
+     "latency_s": 2.33
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Mult->FloorDiv",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Lt->LtE",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 209.0
+ },
+ {
+  "repo": "more-itertools_more-itertools",
+  "pr": 1211,
+  "title": "rhettinger/minmax_stability",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 20,
+  "mutants_survived": 1,
+  "routing": {
+   "calls": 6,
+   "ok": 6,
+   "cost_usd": 0.134577,
+   "latency_s": 137.29,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 4,
+     "cost_usd": 0.023593,
+     "completion_tokens": 14993,
+     "latency_s": 15.46
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.110985,
+     "completion_tokens": 24894,
+     "latency_s": 121.83
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 540.6
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 539,
+  "title": "escape or reject a bare carriage return in multiline strings",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 3,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 7,
+  "routing": {
+   "calls": 18,
+   "ok": 18,
+   "cost_usd": 0.249845,
+   "latency_s": 149.47,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 16,
+     "cost_usd": 0.175005,
+     "completion_tokens": 112906,
+     "latency_s": 98.52
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.07484,
+     "completion_tokens": 16338,
+     "latency_s": 50.95
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 315.2
  }
 ]

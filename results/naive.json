@@ -1886,5 +1886,1152 @@
   },
   "seconds": 25.4,
   "cost_usd": 2.999326
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 472,
+  "title": "listutils: preserve barrel endpoints during slice deletion",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 69.5,
+  "cost_usd": 3.048681
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 474,
+  "title": "setutils: flatten inputs to IndexedSet.update",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_update_multiple_lists_flattens_elements",
+   "test_update_single_iterable_uses_items_directly",
+   "test_update_multiple_generators_and_iterables",
+   "test_update_multiple_iterables_dedupes_preserving_order"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 4,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "Eq->NotEq",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 25.8,
+  "cost_usd": 3.051399
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 475,
+  "title": "strutils: recognize Unicode line separators without splitting dates",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_u2028_line_separator_matched",
+   "test_u2029_paragraph_separator_matched",
+   "test_date_day_numbers_not_split",
+   "test_existing_line_endings_still_matched",
+   "test_mixed_unicode_separators_and_dates"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 18.1,
+  "cost_usd": 3.061103
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 481,
+  "title": "Complete September PR sweep for 26.2.0",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 77.3,
+  "cost_usd": 3.134422
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 513,
+  "title": "Fix spooled stream write compatibility and backwards text seeks",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_spooled_bytes_write_accepts_bytes_like_and_returns_count",
+   "test_spooled_bytes_rollover_with_memoryview_write",
+   "test_spooled_bytes_write_text_raises_typeerror",
+   "test_spooled_stringio_write_returns_length_and_negative_seek_raises"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "GtE->Gt",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 89.8,
+  "cost_usd": 3.142792
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 610,
+  "title": "mahmoud/pr-sweep-oct26-followup",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 2,
+  "kept_names": [
+   "test_omd_update_with_self_preserves_multiple_values",
+   "test_urlutils_omd_update_with_self_preserves_multiple_values"
+  ],
+  "kept_failed_on_probe": 0,
+  "hollow_kept": 2,
+  "catch_real_bug": false,
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r1",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 66.6,
+  "cost_usd": 3.167505
+ },
+ {
+  "repo": "more-itertools_more-itertools",
+  "pr": 1116,
+  "title": "rhettinger/random_combinatorics",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_random_ordered_range_small_permutation",
+   "test_random_ordered_range_with_step",
+   "test_random_ordered_range_empty",
+   "test_random_ordered_range_large_uses_all_values",
+   "test_random_ordered_range_seeded_reproducible"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "LtE->Lt",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Mult->FloorDiv",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Gt->GtE",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 40.1,
+  "cost_usd": 3.171678
+ },
+ {
+  "repo": "more-itertools_more-itertools",
+  "pr": 1166,
+  "title": "rhettinger/subfactorial",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_subfactorial_known_values",
+   "test_subfactorial_zero_and_one",
+   "test_subfactorial_negative_raises_value_error",
+   "test_subfactorial_matches_derangements_count",
+   "test_subfactorial_recurrence_relation"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Mult->FloorDiv",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Lt->LtE",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 37.8,
+  "cost_usd": 3.173231
+ },
+ {
+  "repo": "more-itertools_more-itertools",
+  "pr": 1211,
+  "title": "rhettinger/minmax_stability",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_running_min_stable_with_duplicates",
+   "test_running_max_stable_with_duplicates",
+   "test_running_min_duplicate_expires_from_window",
+   "test_running_max_duplicate_expires_from_window",
+   "test_running_min_max_values_with_duplicates"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 3,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 8,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "Gt->GtE",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 34.7,
+  "cost_usd": 3.184709
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 539,
+  "title": "escape or reject a bare carriage return in multiline strings",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_multiline_basic_escapes_bare_carriage_return",
+   "test_multiline_basic_preserves_crlf_line_endings",
+   "test_multiline_literal_allows_crlf",
+   "test_multiline_literal_rejects_bare_carriage_return",
+   "test_multiline_basic_escapes_leading_bare_carriage_return"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 57.5,
+  "cost_usd": 3.199879
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 552,
+  "title": "Preserve inline table key order in item() (#546)",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_inline_table_preserves_insertion_order_with_dict_value",
+   "test_inline_table_preserves_exact_key_order_with_array_parent",
+   "test_table_still_places_dict_valued_keys_last",
+   "test_inline_table_sort_keys_sorts_purely_by_key",
+   "test_table_sort_keys_keeps_dict_valued_keys_last"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "In->NotIn",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 147.5,
+  "cost_usd": 3.300851
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 565,
+  "title": "fix: don't reject an out-of-order super-table extended by a dotted key",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 81.8,
+  "cost_usd": 3.372185
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 567,
+  "title": "Render an emptied array of tables as an empty array",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_root_emptied_aot_renders_as_empty_array",
+   "test_emptied_aot_inside_regular_table_is_rendered_at_top_of_scope",
+   "test_emptied_aot_under_super_table_is_hoisted_relative_to_parent_scope",
+   "test_multiple_emptied_aots_are_rendered_in_order",
+   "test_emptied_aot_in_super_table_precedes_remaining_child_headers"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 44.5,
+  "cost_usd": 3.38983
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 581,
+  "title": "Keep single-line array bracket off a trailing comment line",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 83.2,
+  "cost_usd": 3.461255
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 599,
+  "title": "Fix Array.__delitem__ corrupting rendered output on slice deletion",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_delitem_slice_with_negative_stop",
+   "test_delitem_slice_with_negative_bounds",
+   "test_delitem_slice_with_negative_step_and_zero_stop",
+   "test_delitem_slice_reverse_all",
+   "test_delitem_slice_out_of_bounds_is_noop"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Eq->NotEq",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "NotIn->In",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "In->NotIn",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 51.0,
+  "cost_usd": 3.477623
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 617,
+  "title": "Sort parsed documents recursively with sort_keys",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 92.4,
+  "cost_usd": 3.551159
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 626,
+  "title": "Keep fold when unwrapping a datetime or time.",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 26.4,
+  "cost_usd": 3.567834
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 627,
+  "title": "Preserve literal quotes when replacing table strings",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 38.0,
+  "cost_usd": 3.59144
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 628,
+  "title": "Reject non-lowercase special float literals",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_lowercase_inf_and_nan_accepted",
+   "test_capitalized_inf_rejected",
+   "test_capitalized_nan_rejected",
+   "test_uppercase_special_floats_with_sign_rejected",
+   "test_signed_lowercase_special_floats_accepted"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 4,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 45.2,
+  "cost_usd": 3.615205
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 631,
+  "title": "Fix array-of-tables slice assignment serialization",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_aot_slice_assignment_serializes_round_trip",
+   "test_aot_slice_assignment_syncs_list_view",
+   "test_aot_partial_slice_assignment",
+   "test_aot_single_item_assignment_syncs_list_view"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 35.8,
+  "cost_usd": 3.644489
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 642,
+  "title": "fix: report the right line and column for CRLF and mixed line endings",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 21.3,
+  "cost_usd": 3.656336
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 644,
+  "title": "Keep sorted TOML arrays in sync with serialized values",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_array_sort_updates_serialized_values",
+   "test_array_sort_reverse",
+   "test_array_sort_with_key",
+   "test_array_sort_preserves_multiline_formatting",
+   "test_array_sort_strings"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 2,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "bool-flip",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 22.8,
+  "cost_usd": 3.668723
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 651,
+  "title": "Use local timezone by default in DateTime.astimezone",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 45.4,
+  "cost_usd": 3.709192
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 660,
+  "title": "Compare Bool items by value",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_bool_eq_compares_bool_items_by_value",
+   "test_bool_eq_with_python_bool",
+   "test_bool_eq_ignores_trivia_and_formatting",
+   "test_bool_item_equality_with_reflected_comparisons"
+  ],
+  "kept_failed_on_probe": 0,
+  "hollow_kept": 4,
+  "catch_real_bug": false,
+  "heldout": {
+   "total": 1,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Eq->NotEq",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 34.2,
+  "cost_usd": 3.712682
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 664,
+  "title": "Keep an emptied dotted key inside an inline table",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 128.4,
+  "cost_usd": 3.818726
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 666,
+  "title": "Speed up array appends",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_append_to_array_updates_length_and_values",
+   "test_insert_at_or_beyond_end_appends",
+   "test_insert_in_middle_reindexes_correctly",
+   "test_append_to_array_containing_comments",
+   "test_repeated_appends_stay_consistent"
+  ],
+  "kept_failed_on_probe": 0,
+  "hollow_kept": 5,
+  "catch_real_bug": false,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "IsNot->Is",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 87.5,
+  "cost_usd": 3.878656
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 673,
+  "title": "Reject datetime strings in date factory",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_date_accepts_valid_date_string",
+   "test_date_rejects_utc_datetime_string",
+   "test_date_rejects_local_datetime_string",
+   "test_date_rejects_offset_datetime_string",
+   "test_date_rejects_fractional_datetime_string"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 3,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Or->And",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 38.3,
+  "cost_usd": 3.883149
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 677,
+  "title": "fix: preserve siblings when updating out-of-order tables",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 42.5,
+  "cost_usd": 3.912647
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 695,
+  "title": "Fix integral results when rounding Float without digits",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_round_float_without_digits_returns_integer",
+   "test_round_float_with_none_returns_integer",
+   "test_round_float_with_digits_returns_float",
+   "test_round_float_with_integer_digits_returns_float",
+   "test_round_float_with_supports_index_digits_returns_float"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 3,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 1,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 33.6,
+  "cost_usd": 3.923929
  }
 ]
