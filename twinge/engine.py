@@ -48,6 +48,8 @@ class Target:
 @dataclass
 class EngineOptions:
     mutants: int = 12
+    escalate: bool = True  # when every mutant is caught, ask for a harder round
+    mutants_hard: int = 8
     max_suggested: int = 6
     concurrency: int = 8
     model: str = "auto"
@@ -405,6 +407,35 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                     suite_duration_s=baseline.duration_s,
                     log=log,
                 )
+                # Escalation: when every planted bug was caught, the easy mistakes are covered.
+                # Ask for a second, harder round on the same lines (boundaries, edge cases, new branches).
+                if options.escalate and step_b.valid and not step_b.survivors:
+                    stage("mutants_hard", "start")
+                    t1 = time.perf_counter()
+                    hard, hres = asyncio.run(generate_mutants(llm, diff_ctx, {fd.path for fd in source_files}, n=options.mutants_hard, hard=True, id_offset=len(mutants)))
+                    timing["mutants_hard_llm"] = round(time.perf_counter() - t1, 2)
+                    stage("mutants_hard", "done", seconds=timing["mutants_hard_llm"], proposed=len(hard), error=hres.error)
+                    if hard:
+                        second = run_step_b(
+                            python,
+                            head_tree,
+                            hard,
+                            targets=targets,
+                            copies_dir=workdir / "copies",
+                            workers=options.workers,
+                            timeout=options.timeout_mutant,
+                            suite_duration_s=baseline.duration_s,
+                            log=log,
+                        )
+                        step_b = StepBResult(
+                            ran=True,
+                            targets=step_b.targets,
+                            suite_duration_s=step_b.suite_duration_s,
+                            mutants=step_b.mutants + second.mutants,
+                            duration_s=round(step_b.duration_s + second.duration_s, 2),
+                            workers=step_b.workers,
+                        )
+                        mutants = step_b.mutants
                 timing["step_b"] = round(time.perf_counter() - t0, 2)
                 stage("step_b", "done", seconds=timing["step_b"], **{"valid": len(step_b.valid), "killed": len(step_b.killed), "survived": len(step_b.survivors)})
                 if step_b.survivors:

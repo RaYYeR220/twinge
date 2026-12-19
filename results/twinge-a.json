@@ -267,5 +267,190 @@
    ]
   },
   "seconds": 181.7
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 720,
+  "title": "tracebacks: Handle ExceptionGroup",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.6667,
+  "suggested": 1,
+  "distinguishing_pr_tests": 5,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 13,
+   "ok": 13,
+   "cost_usd": 0.273219,
+   "latency_s": 236.48,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.116964,
+     "completion_tokens": 75499,
+     "latency_s": 65.33
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.156255,
+     "completion_tokens": 34646,
+     "latency_s": 171.15
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 409.3
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 724,
+  "title": "fix ExceptionPrettyPrinter custom formatter support",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.8333,
+  "suggested": 1,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 8,
+   "ok": 8,
+   "cost_usd": 0.129888,
+   "latency_s": 105.53,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.059141,
+     "completion_tokens": 37969,
+     "latency_s": 34.25
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.070746,
+     "completion_tokens": 16000,
+     "latency_s": 71.27
+    }
+   }
+  },
+  "heldout": {
+   "total": 4,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 209.4
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 728,
+  "title": "Add processors param to capture_logs()",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 3,
+   "ok": 3,
+   "cost_usd": 0.085671,
+   "latency_s": 67.47,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.022009,
+     "completion_tokens": 14067,
+     "latency_s": 12.08
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.063662,
+     "completion_tokens": 14000,
+     "latency_s": 55.4
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 148.8
  }
 ]

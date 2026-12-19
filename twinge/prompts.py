@@ -113,3 +113,13 @@ Pytest output (truncated):
 </code>
 
 Write a corrected test. Reply with JSON: {{"test_name": "test_...", "code": "def test_...():\\n    ..."}}"""
+
+
+MUTANTS_HARD_USER = MUTANTS_USER + """
+
+IMPORTANT: a first round of mutants on these exact lines was entirely caught by the existing tests. That means the easy mistakes are already covered. Propose {n} HARDER mutants that existing tests are likely to miss:
+- boundary values and off-by-one in the conditions the diff introduces or changes
+- dropped edge-case handling that the diff added (empty input, None, negative, zero, very large)
+- inverted guards, wrong defaults, constants moved to a neighbouring value
+- mutations inside the new branches only
+Do not repeat trivial operator swaps on lines the tests obviously exercise. Same JSON format."""

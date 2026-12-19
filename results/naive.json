@@ -1090,5 +1090,801 @@
   },
   "seconds": 26.8,
   "cost_usd": 2.495069
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 434,
+  "title": "statsutils: complete Pearson classification and maintainer review",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 65.0,
+  "cost_usd": 2.566515
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 438,
+  "title": "Fix issupserset typo in _ComplementSet comparisons",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 76.4,
+  "cost_usd": 2.637901
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 440,
+  "title": "setutils, listutils: streamline bulk removal and fix list bounds",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 72.6,
+  "cost_usd": 2.710944
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 441,
+  "title": "timeutils: support DST folds in USTimeZone",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_dst_fold_at_2017_transitions",
+   "test_dst_fold_historic_ranges",
+   "test_fromutc_standard_dst_and_gap",
+   "test_fromutc_fall_back_ambiguous_fold",
+   "test_pre_1967_no_dst"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "LtE->Lt",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Lt->LtE",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 56.6,
+  "cost_usd": 2.743915
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 445,
+  "title": "funcutils: forward target-keyword-only args as keywords in wraps invocations",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_wraps_forwards_target_kwonly_args_as_keywords",
+   "test_get_invocation_str_forwards_target_kwonly",
+   "test_get_invocation_str_uninspectable_target_falls_back",
+   "test_wraps_kwonly_forwarding_composes_with_defaults",
+   "test_wraps_async_forwards_target_kwonly_args"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "GtE->Gt",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 93.9,
+  "cost_usd": 2.793968
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 450,
+  "title": "mathutils: resolve negative Bits indices",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_bits_negative_index_returns_expected_bits",
+   "test_bits_negative_index_matches_equivalent_positive_index",
+   "test_bits_negative_index_out_of_range_raises_index_error",
+   "test_bits_negative_index_empty_bits_raises_index_error",
+   "test_bits_negative_index_single_bit_length"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 8,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 27.1,
+  "cost_usd": 2.799331
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 451,
+  "title": "iterutils: correct inclusive GUIDerator size message",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_guiderator_size_below_min_message",
+   "test_guiderator_size_above_max_message",
+   "test_guiderator_boundary_sizes_accepted",
+   "test_guiderator_default_size_accepted",
+   "test_guiderator_invalid_sizes_message_exact"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 7,
+   "killed": 7,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Gt->GtE",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Lt->LtE",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 25.9,
+  "cost_usd": 2.800471
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 454,
+  "title": "Use the sep argument in args2sh and args2cmd",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_args2sh_uses_custom_separator",
+   "test_args2sh_custom_separator_with_empty_args",
+   "test_args2cmd_uses_custom_separator",
+   "test_args2cmd_custom_separator_with_quoted_and_empty_args",
+   "test_custom_separator_can_be_empty"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 27.8,
+  "cost_usd": 2.806583
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 455,
+  "title": "urlutils: honor parse_qsl encoding",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_parse_qsl_decodes_value_with_encoding",
+   "test_parse_qsl_decodes_key_with_encoding",
+   "test_parse_qsl_respects_non_default_encoding",
+   "test_parse_qsl_handles_plus_with_encoding",
+   "test_parse_qsl_default_encoding_still_utf8"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 4,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 32.6,
+  "cost_usd": 2.812245
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 458,
+  "title": "dictutils: preserve iterator values in addlist",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_addlist_materializes_generator",
+   "test_addlist_materializes_iterator_of_tuples",
+   "test_addlist_empty_iterator_adds_nothing",
+   "test_addlist_appends_generator_to_existing_key",
+   "test_urlutils_addlist_materializes_generator"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 2,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 34.1,
+  "cost_usd": 2.817646
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 461,
+  "title": "ecoutils: skip identifying lookups when scrubbing",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_scrub_masks_identifying_fields",
+   "test_no_scrub_returns_real_values",
+   "test_scrub_skips_identifying_lookups",
+   "test_scrub_preserves_unmasked_fields",
+   "test_get_profile_rejects_unexpected_kwargs"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 4,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 111.6,
+  "cost_usd": 2.821502
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 462,
+  "title": "namedutils: reject empty type and field names",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_namedtuple_rejects_empty_typename",
+   "test_namedtuple_rejects_empty_field_name",
+   "test_namedlist_rejects_empty_typename",
+   "test_namedlist_rejects_empty_field_name",
+   "test_namedtuple_valid_names_still_accepted"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 51.9,
+  "cost_usd": 2.823492
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 464,
+  "title": "jsonutils: align binary streams to binary newlines",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 87.6,
+  "cost_usd": 2.894863
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 465,
+  "title": "jsonutils: accept explicit end-of-file relative seek",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 67.3,
+  "cost_usd": 2.966126
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 467,
+  "title": "statsutils: handle zero interquartile range in histograms",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 30.3,
+  "cost_usd": 2.9782
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 468,
+  "title": "mathutils: preserve empty Bits through conversions",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 4,
+  "kept_names": [
+   "test_empty_bits_as_bin_and_as_hex_return_empty_strings",
+   "test_from_hex_empty_string_returns_empty_bits",
+   "test_from_hex_empty_bytes_returns_empty_bits",
+   "test_nonempty_hex_conversion_still_works"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "FloorDiv->Mult",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Eq->NotEq",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 34.7,
+  "cost_usd": 2.984816
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 469,
+  "title": "timeutils: match timezone for default relative time",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 13.6,
+  "cost_usd": 2.993309
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 471,
+  "title": "listutils: normalize forward and reverse slice bounds",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_iter_slice_forward_normalizes_negative_bounds",
+   "test_iter_slice_forward_clamps_out_of_range_bounds_and_uses_step",
+   "test_iter_slice_reverse_default_step",
+   "test_iter_slice_reverse_normalizes_negative_bounds",
+   "test_iter_slice_reverse_clamps_out_of_range_bounds"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Sub->Add",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 25.4,
+  "cost_usd": 2.999326
  }
 ]

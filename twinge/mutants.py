@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from .llm import LLMClient, LLMResult
-from .prompts import EQUIV_SYSTEM, EQUIV_USER, MUTANTS_SYSTEM, MUTANTS_USER
+from .prompts import EQUIV_SYSTEM, EQUIV_USER, MUTANTS_HARD_USER, MUTANTS_SYSTEM, MUTANTS_USER
 
 
 @dataclass
@@ -129,12 +129,16 @@ def parse_mutants(payload: Any, source_files: set[str], limit: int) -> list[Muta
     return out
 
 
-async def generate_mutants(llm: LLMClient, diff_text: str, source_files: set[str], n: int = 12) -> tuple[list[Mutant], LLMResult]:
-    user = MUTANTS_USER.format(n=n, diff=diff_text[:24000])
-    payload, result = await llm.complete_json(MUTANTS_SYSTEM, user, purpose="mutants", max_tokens=14000)
+async def generate_mutants(llm: LLMClient, diff_text: str, source_files: set[str], n: int = 12, hard: bool = False, id_offset: int = 0) -> tuple[list[Mutant], LLMResult]:
+    template = MUTANTS_HARD_USER if hard else MUTANTS_USER
+    user = template.format(n=n, diff=diff_text[:24000])
+    payload, result = await llm.complete_json(MUTANTS_SYSTEM, user, purpose="mutants_hard" if hard else "mutants", max_tokens=14000)
     if not result.ok:
         return [], result
-    return parse_mutants(payload, source_files, n), result
+    parsed = parse_mutants(payload, source_files, n)
+    for i, m in enumerate(parsed):
+        m.id = f"m{id_offset + i + 1}"
+    return parsed, result
 
 
 async def judge_equivalence(llm: LLMClient, mutants: list[Mutant]) -> LLMResult | None:

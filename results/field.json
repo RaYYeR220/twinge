@@ -1,0 +1,26 @@
+[
+ {
+  "repo": "python-poetry_tomlkit",
+  "number": 581,
+  "title": "Keep single-line array bracket off a trailing comment line",
+  "counts": {
+   "distinguishing": 1,
+   "hollow": 0,
+   "new_api": 0,
+   "broken": 0,
+   "flaky": 0,
+   "skipped": 0,
+   "not_run": 0
+  },
+  "deltas": 1,
+  "error": ""
+ },
+ {
+  "repo": "Textualize_rich",
+  "number": 3742,
+  "title": "TomJGooding/docs-progress-remove-reverted-IterationSpeedColumn",
+  "counts": {},
+  "deltas": 0,
+  "error": ""
+ }
+]
