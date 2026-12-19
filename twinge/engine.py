@@ -171,10 +171,10 @@ MANIFEST_FILES = (
 def env_cache_key(repo: Repo, base_sha: str, head_sha: str, target: Target) -> str:
     """Cache key for a virtualenv: repository identity + dependency manifests at base AND head.
 
-    The environment itself is always built from the BASE tree (no pull request code
-    or build hooks run during install). Including the head manifests in the key means
-    a PR that changes dependencies gets its own fresh environment and can never
-    poison the environment reused for other runs.
+    The cached environment is built from the BASE tree only (no pull request code or
+    build hooks run during install), is keyed on the head manifests too so a PR that
+    changes dependencies gets its own fresh environment, and is never executed in
+    directly: each run works on a throwaway copy of it.
     """
     import hashlib
 
@@ -293,10 +293,7 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
         else:
             cache_root = Path(options.env_cache) if options.env_cache else (Path.home() / ".twinge" / "envs")
             env_dir = cache_root / env_cache_key(repo, base_sha, head_sha, target)
-            if python_in(env_dir).exists():
-                python = str(python_in(env_dir))
-                env_ok = True
-            else:
+            if not python_in(env_dir).exists():
                 # Install from the BASE tree only: dependency build hooks never come from the PR.
                 base_tree = repo.worktree(base_sha, workdir / "base")
                 try:
@@ -304,9 +301,17 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                 finally:
                     repo.remove_worktree(base_tree)
                 env_ok = bool(res["ok"])
-                python = res["python"]
                 if not env_ok:
                     env_error = res.get("log", "")
+            else:
+                env_ok = True
+            if env_ok:
+                # Untrusted tests run against a throwaway COPY of the cached env, so
+                # nothing they write into site-packages survives the run or reaches
+                # the cached env reused by later runs.
+                run_env = workdir / "env"
+                shutil.copytree(env_dir, run_env, symlinks=True)
+                python = str(python_in(run_env))
         timing["env"] = round(time.perf_counter() - t0, 2)
         stage("env", "done", seconds=timing["env"], ok=env_ok)
 

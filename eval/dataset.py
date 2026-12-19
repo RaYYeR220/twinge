@@ -126,7 +126,9 @@ def qualify_one(repo_dir: Path, cand: dict, env_root: Path, timeout: int = 120, 
             if not res["ok"]:
                 result["error"] = "env failed: " + res.get("log", "")[-300:]
                 return result
-        python = str(python_in(env_dir))
+        run_env = work / "env"
+        shutil.copytree(env_dir, run_env, symlinks=True)
+        python = str(python_in(run_env))
         deltas = []
         for fd in files:
             if fd.is_test and fd.is_python and not fd.is_deleted:
