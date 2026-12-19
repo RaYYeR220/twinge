@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -27,8 +29,11 @@ def _token() -> str | None:
     tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if tok:
         return tok
+    gh = shutil.which("gh")
+    if not gh:
+        return None
     try:
-        out = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=15)
+        out = subprocess.run([gh, "auth", "token"], capture_output=True, text=True, timeout=15)
         if out.returncode == 0 and out.stdout.strip():
             return out.stdout.strip()
     except (OSError, subprocess.SubprocessError):
@@ -188,6 +193,51 @@ def render_review(report: dict) -> dict:
             }
         )
     return {"title": VERDICT_TITLES.get(label, "Twinge report"), "body": "\n".join(lines), "comments": comments}
+
+
+def post_review(owner: str, repo: str, number: int, review: dict, token: str | None = None, commit_id: str | None = None) -> dict:
+    """Create a COMMENT review on the pull request. Falls back to a body-only review on 422."""
+    tok = token or _token()
+    if not tok:
+        raise RuntimeError("no GitHub token available to post the review")
+    headers = {"Accept": "application/vnd.github+json", "Authorization": f"Bearer {tok}", "User-Agent": "twinge"}
+    url = f"{API}/repos/{owner}/{repo}/pulls/{number}/reviews"
+    payload: dict[str, Any] = {"event": "COMMENT", "body": review["body"]}
+    if commit_id:
+        payload["commit_id"] = commit_id
+    if review.get("comments"):
+        payload["comments"] = review["comments"]
+    resp = httpx.post(url, headers=headers, json=payload, timeout=30)
+    if resp.status_code == 422 and review.get("comments"):
+        payload.pop("comments", None)
+        resp = httpx.post(url, headers=headers, json=payload, timeout=30)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def request_remote_run(server: str, pr_url: str, timeout_s: float = 900.0, poll_s: float = 3.0, token: str | None = None) -> dict:
+    """Ask a Twinge server to analyse a pull request and wait for the report."""
+    import time
+
+    headers = {"User-Agent": "twinge-action"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    base = server.rstrip("/")
+    resp = httpx.post(f"{base}/runs", json={"pr_url": pr_url}, headers=headers, timeout=30)
+    resp.raise_for_status()
+    run = resp.json()
+    run_id = run["id"]
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        time.sleep(poll_s)
+        r = httpx.get(f"{base}/runs/{run_id}", headers=headers, timeout=30)
+        r.raise_for_status()
+        data = r.json()
+        if data.get("status") in ("done", "error"):
+            if data.get("status") == "error":
+                raise RuntimeError(f"remote run failed: {data.get('error')}")
+            return data["report"]
+    raise TimeoutError("remote run did not finish in time")
 
 
 def render_summary_md(report: dict) -> str:
