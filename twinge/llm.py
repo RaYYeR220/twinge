@@ -275,7 +275,12 @@ def load_api_key() -> str:
     key = os.environ.get("FIREWORKS_API_KEY")
     if key:
         return key.strip()
-    for candidate in (Path.cwd() / ".env", Path.home() / ".twinge" / ".env"):
+    # Only a user-owned config file, never a .env from the current directory:
+    # Twinge runs inside repositories it does not own.
+    candidates = [Path.home() / ".twinge" / ".env"]
+    if os.environ.get("TWINGE_ENV_FILE"):
+        candidates.insert(0, Path(os.environ["TWINGE_ENV_FILE"]))
+    for candidate in candidates:
         if candidate.exists():
             for line in candidate.read_text(encoding="utf-8").splitlines():
                 if line.strip().startswith("FIREWORKS_API_KEY="):
