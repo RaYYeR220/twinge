@@ -15,8 +15,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import statistics
+import subprocess
 import sys
 import tempfile
 import time
@@ -272,6 +274,81 @@ def twinge_arm(item: dict, repos_dir: Path, env_root: Path, options: EngineOptio
     return res
 
 
+def twinge_missing_arm(item: dict, repos_dir: Path, env_root: Path, options: EngineOptions, timeout: int = 90, heldout_limit: int = 8) -> dict:
+    """Twinge on the missing-test task: the PR's own test changes are removed before the run."""
+    t0 = time.perf_counter()
+    res: dict = {"repo": item["repo"], "pr": item["number"], "title": item["title"], "arm": "twinge_missing", "ok": False}
+    work = Path(tempfile.mkdtemp(prefix="twinge-miss-"))
+    repo_dir = repos_dir / item["repo"]
+    repo = Repo(repo_dir)
+    wt = None
+    try:
+        base_sha, head_sha = item["base_sha"], item["head_sha"]
+        files = parse_unified_diff(repo.diff(base_sha, head_sha))
+        wt = repo.worktree(head_sha, work / "nohuman")
+        # revert every changed test file to its base content (source stays at the PR head)
+        for fd in [f for f in files if f.is_test]:
+            target = wt / fd.path
+            if fd.is_new:
+                if target.exists():
+                    target.unlink()
+                continue
+            content = repo.show(base_sha, fd.old_path)
+            if content is not None:
+                target.write_text(content, encoding="utf-8")
+        git = lambda *a: subprocess.run(["git", "-C", str(wt), "-c", "user.name=twinge-eval", "-c", "user.email=eval@twinge.local", *a], capture_output=True, text=True, check=True)
+        git("add", "-A")
+        git("commit", "-q", "-m", "twinge eval: pull request without its test changes")
+        nohuman_sha = git("rev-parse", "HEAD").stdout.strip()
+        target = Target(kind="pr", repo_path=str(repo_dir), base_ref=base_sha, head_ref=nohuman_sha, title=item["title"], base_sha=base_sha, head_sha=nohuman_sha)
+        opts = EngineOptions(**{**options.__dict__, "workdir": str(work / "engine"), "env_cache": str(env_root)})
+        _ev = (lambda e: print("    ", e.get("message"), flush=True)) if os.environ.get("EVAL_VERBOSE") else None
+        report = engine_run(target, opts, on_event=_ev)
+        if os.environ.get("EVAL_REPORT"):
+            Path(os.environ["EVAL_REPORT"]).write_text(json.dumps(report, indent=1), encoding="utf-8")
+        v = report["verdict"]
+        sugg = report.get("step_c", {}).get("suggestions", [])
+        res["verdict"] = v["label"]
+        res["suggested"] = len(sugg)
+        res["suggested_fail_probe"] = sum(1 for s in sugg if s.get("fails_on_probe"))
+        res["catch_real_bug"] = any(s.get("fails_on_probe") for s in sugg)
+        res["mutants_valid"] = report.get("step_b", {}).get("mutants_valid", 0)
+        res["mutants_survived"] = report.get("step_b", {}).get("survived", 0)
+        res["routing"] = report.get("routing", {}).get("summary", {})
+        if sugg:
+            anchor = sugg[0]["file"]
+            rel_file = f"{Path(anchor).parent.as_posix()}/test_twinge_suggested_eval.py"
+            content = "\n\n\n".join(s["code"].rstrip("\n") for s in sugg) + "\n"
+            (wt / rel_file).write_text(content, encoding="utf-8")
+            names = [s["test_name"] for s in sugg]
+            probe_tree = work / "probe"
+            shutil.copytree(wt, probe_tree, ignore=shutil.ignore_patterns(".git", ".venv", "venv", "__pycache__", ".pytest_cache", "node_modules"))
+            make_probe_tree(repo, probe_tree, base_sha, files)
+            env_dir = _env_key(repo_dir, item["repo"], base_sha, head_sha, env_root)
+            run_env = work / "env"
+            shutil.copytree(env_dir, run_env, symlinks=True)
+            python = str(python_in(run_env))
+            mutants = []
+            for path, lines in changed_source_lines(repo, item, files).items():
+                text = (wt / path).read_text(encoding="utf-8")
+                mutants.extend(generate_rule_mutants(text, path, lines, limit=heldout_limit))
+            res["heldout"] = run_heldout(python, wt, probe_tree, rel_file, names, mutants[:heldout_limit], timeout)
+        else:
+            res["heldout"] = {"total": 0, "killed": 0, "details": []}
+        res["ok"] = True
+    except Exception as exc:  # noqa: BLE001
+        res["error"] = f"{type(exc).__name__}: {exc}"[:300]
+    finally:
+        try:
+            if wt is not None:
+                repo.remove_worktree(wt)
+        except Exception:
+            pass
+        shutil.rmtree(work, ignore_errors=True)
+        res["seconds"] = round(time.perf_counter() - t0, 1)
+    return res
+
+
 def aggregate(results: list[dict], arm: str) -> dict:
     ok = [r for r in results if r.get("ok")]
     n = len(ok)
@@ -291,7 +368,7 @@ def aggregate(results: list[dict], arm: str) -> dict:
     secs = [r.get("seconds", 0) for r in ok]
     verdicts: dict[str, int] = {}
     for r in ok:
-        if arm == "twinge":
+        if arm in ("twinge", "twinge_missing"):
             verdicts[r.get("verdict", "?")] = verdicts.get(r.get("verdict", "?"), 0) + 1
     return {
         "arm": arm,
@@ -314,7 +391,7 @@ def aggregate(results: list[dict], arm: str) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("arm", choices=["naive", "twinge"])
+    p.add_argument("arm", choices=["naive", "twinge", "twinge_missing"])
     p.add_argument("--dataset", required=True)
     p.add_argument("--repos-dir", default="../eval-cache/repos")
     p.add_argument("--env-root", default="../eval-cache/envs")
@@ -355,6 +432,8 @@ def main() -> int:
             break
         if args.arm == "naive":
             r = asyncio.run(naive_arm(item, repos_dir, env_root, llm, timeout=args.timeout))
+        elif args.arm == "twinge_missing":
+            r = twinge_missing_arm(item, repos_dir, env_root, options, timeout=args.timeout)
         else:
             r = twinge_arm(item, repos_dir, env_root, options, timeout=args.timeout)
         results.append(r)

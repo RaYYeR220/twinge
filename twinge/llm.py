@@ -55,6 +55,7 @@ class LLMResult:
     parsed: Any | None
     record: CallRecord
     error: str | None = None
+    truncated: bool = False
 
     @property
     def ok(self) -> bool:
@@ -141,10 +142,14 @@ class LLMClient:
         max_retries: int = 2,
         session_id: str | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        fallback_model: str | None = "glm-latest",
     ):
         self.api_key = api_key if api_key is not None else load_api_key()
         self.base_url = base_url.rstrip("/")
         self.model = model
+        # When the routed model truncates or fails on a structured call, retry once on a
+        # pinned open model (glm-latest). None disables the fallback (pinned ablations).
+        self.fallback_model = fallback_model if model == "auto" else None
         self.budget = budget if budget is not None else Budget()
         self.timeout_s = timeout_s
         self.max_retries = max_retries
@@ -184,6 +189,25 @@ class LLMClient:
         max_tokens: int = 4000,
         json_mode: bool = True,
     ) -> LLMResult:
+        result = await self._call(self.model, system, user, purpose=purpose, max_tokens=max_tokens, json_mode=json_mode)
+        if self.fallback_model and self.fallback_model != self.model:
+            truncated = result.record.status == "ok" and (result.truncated or (json_mode and result.parsed is None))
+            if truncated or result.record.status == "error":
+                fb = await self._call(self.fallback_model, system, user, purpose=f"{purpose}+fallback", max_tokens=max_tokens, json_mode=json_mode)
+                if fb.record.status == "ok" and (not json_mode or fb.parsed is not None):
+                    return fb
+        return result
+
+    async def _call(
+        self,
+        model: str,
+        system: str,
+        user: str,
+        *,
+        purpose: str,
+        max_tokens: int,
+        json_mode: bool,
+    ) -> LLMResult:
         if self.budget.exceeded():
             rec = self._finish(self._new_record(purpose, "budget_stopped", "spend cap reached"))
             return LLMResult("", None, rec, "budget_stopped")
@@ -193,11 +217,7 @@ class LLMClient:
             messages.append({"role": "system", "content": system})
         messages.append({"role": "user", "content": user})
 
-        payload: dict[str, Any] = {
-            "model": self.model,
-            "messages": messages,
-            "max_tokens": max_tokens,
-        }
+        payload: dict[str, Any] = {"model": model, "messages": messages, "max_tokens": max_tokens}
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
 
@@ -231,12 +251,13 @@ class LLMClient:
                         choice = (data.get("choices") or [{}])[0]
                         message = choice.get("message") or {}
                         text = message.get("content") or ""
+                        finish_reason = choice.get("finish_reason")
                         usage = data.get("usage") or {}
                         details = usage.get("completion_tokens_details") or {}
                         rec = CallRecord(
                             id=uuid.uuid4().hex[:10],
                             purpose=purpose,
-                            requested_model=self.model,
+                            requested_model=model,
                             served_model=resp.headers.get("x-firerouter-served-model") or data.get("model"),
                             latency_s=round(latency, 3),
                             prompt_tokens=int(usage.get("prompt_tokens") or 0),
@@ -248,7 +269,7 @@ class LLMClient:
                             session_id=self.session_id,
                         )
                         self._finish(rec)
-                        return LLMResult(text, extract_json(text) if json_mode else None, rec, None)
+                        return LLMResult(text, extract_json(text) if json_mode else None, rec, None, truncated=(finish_reason == "length"))
 
                     body = resp.text[:400]
                     last_error = f"HTTP {resp.status_code}: {body}"
