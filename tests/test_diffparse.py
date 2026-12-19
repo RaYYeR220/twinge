@@ -51,7 +51,8 @@ def test_apply_hunk_text_reconstructs_new_file():
     original = "def add(a, b):\n    return a - b\n\ndef sub(a, b):\n    return a - b\n"
     src = parse_unified_diff(SAMPLE)[0]
     rebuilt = apply_hunk_text(original, src)
-    assert "return a + b" in rebuilt and "return a - b" in rebuilt.splitlines()[4]
+    lines = rebuilt.splitlines()
+    assert lines == ["def add(a, b):", "    # fixed the sign", "    return a + b", "", "def sub(a, b):", "    return a - b"]
     assert "# fixed the sign" in rebuilt
 
 
