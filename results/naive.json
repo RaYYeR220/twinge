@@ -696,17 +696,6 @@
  },
  {
   "repo": "hynek_structlog",
-  "pr": 763,
-  "title": "stdlib: add support for stacklevel",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 85.7,
-  "cost_usd": 2.338477
- },
- {
-  "repo": "hynek_structlog",
   "pr": 786,
   "title": "Add name attribute to BytesLogger",
   "arm": "naive",
@@ -1090,39 +1079,6 @@
   },
   "seconds": 26.8,
   "cost_usd": 2.495069
- },
- {
-  "repo": "mahmoud_boltons",
-  "pr": 434,
-  "title": "statsutils: complete Pearson classification and maintainer review",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 65.0,
-  "cost_usd": 2.566515
- },
- {
-  "repo": "mahmoud_boltons",
-  "pr": 438,
-  "title": "Fix issupserset typo in _ComplementSet comparisons",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 76.4,
-  "cost_usd": 2.637901
- },
- {
-  "repo": "mahmoud_boltons",
-  "pr": 440,
-  "title": "setutils, listutils: streamline bulk removal and fix list bounds",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 72.6,
-  "cost_usd": 2.710944
  },
  {
   "repo": "mahmoud_boltons",
@@ -1694,28 +1650,6 @@
  },
  {
   "repo": "mahmoud_boltons",
-  "pr": 464,
-  "title": "jsonutils: align binary streams to binary newlines",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 87.6,
-  "cost_usd": 2.894863
- },
- {
-  "repo": "mahmoud_boltons",
-  "pr": 465,
-  "title": "jsonutils: accept explicit end-of-file relative seek",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 67.3,
-  "cost_usd": 2.966126
- },
- {
-  "repo": "mahmoud_boltons",
   "pr": 467,
   "title": "statsutils: handle zero interquartile range in histograms",
   "arm": "naive",
@@ -1978,17 +1912,6 @@
   },
   "seconds": 18.1,
   "cost_usd": 3.061103
- },
- {
-  "repo": "mahmoud_boltons",
-  "pr": 481,
-  "title": "Complete September PR sweep for 26.2.0",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 77.3,
-  "cost_usd": 3.134422
  },
  {
   "repo": "mahmoud_boltons",
@@ -2457,17 +2380,6 @@
  },
  {
   "repo": "python-poetry_tomlkit",
-  "pr": 565,
-  "title": "fix: don't reject an out-of-order super-table extended by a dotted key",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 81.8,
-  "cost_usd": 3.372185
- },
- {
-  "repo": "python-poetry_tomlkit",
   "pr": 567,
   "title": "Render an emptied array of tables as an empty array",
   "arm": "naive",
@@ -2535,17 +2447,6 @@
  },
  {
   "repo": "python-poetry_tomlkit",
-  "pr": 581,
-  "title": "Keep single-line array bracket off a trailing comment line",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 83.2,
-  "cost_usd": 3.461255
- },
- {
-  "repo": "python-poetry_tomlkit",
   "pr": 599,
   "title": "Fix Array.__delitem__ corrupting rendered output on slice deletion",
   "arm": "naive",
@@ -2610,17 +2511,6 @@
   },
   "seconds": 51.0,
   "cost_usd": 3.477623
- },
- {
-  "repo": "python-poetry_tomlkit",
-  "pr": 617,
-  "title": "Sort parsed documents recursively with sort_keys",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 92.4,
-  "cost_usd": 3.551159
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2864,17 +2754,6 @@
  },
  {
   "repo": "python-poetry_tomlkit",
-  "pr": 664,
-  "title": "Keep an emptied dotted key inside an inline table",
-  "arm": "naive",
-  "ok": false,
-  "generated": 0,
-  "error": "model returned no tests",
-  "seconds": 128.4,
-  "cost_usd": 3.818726
- },
- {
-  "repo": "python-poetry_tomlkit",
   "pr": 666,
   "title": "Speed up array appends",
   "arm": "naive",
@@ -3090,5 +2969,468 @@
   },
   "seconds": 43.8,
   "cost_usd": 3.927771
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 698,
+  "title": "Pass only supported context to custom encoders",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 25.1,
+  "cost_usd": 3.94279
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 701,
+  "title": "Write datetimes with sub-minute UTC offsets as valid TOML",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_sub_minute_offset_written_as_utc_instant",
+   "test_whole_minute_offset_written_verbatim",
+   "test_naive_datetime_written_verbatim",
+   "test_roundtrip_sub_minute_offset_via_parse"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 60.8,
+  "cost_usd": 4.085829
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 704,
+  "title": "Speed up key lookups and replacements in tables",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_item_plain_str_and_key_lookup",
+   "test_contains_plain_str_and_key_membership",
+   "test_out_of_order_table_membership_and_item_with_plain_str",
+   "test_setitem_replaces_existing_plain_str_and_key"
+  ],
+  "kept_failed_on_probe": 0,
+  "hollow_kept": 4,
+  "catch_real_bug": false,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "bool-flip",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "bool-flip",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Eq->NotEq",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 42.5,
+  "cost_usd": 4.172396
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 763,
+  "title": "stdlib: add support for stacklevel",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_find_first_app_frame_and_name_without_stacklevel_returns_immediate_caller",
+   "test_find_first_app_frame_and_name_stacklevel_skips_frames",
+   "test_find_first_app_frame_and_name_stacklevel_past_stack_end",
+   "test_bound_logger_findcaller_forwards_stacklevel",
+   "test_fixed_find_caller_logger_adjusts_stacklevel"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 117.7,
+  "cost_usd": 10.390606
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 434,
+  "title": "statsutils: complete Pearson classification and maintainer review",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 64.8,
+  "cost_usd": 10.461701
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 438,
+  "title": "Fix issupserset typo in _ComplementSet comparisons",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 125.7,
+  "cost_usd": 10.567513
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 440,
+  "title": "setutils, listutils: streamline bulk removal and fix list bounds",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_barrellist_insert_out_of_range_clamps",
+   "test_barrellist_pop_out_of_range_raises_indexerror",
+   "test_barrellist_pop_sequence_matches_list",
+   "test_indexedset_difference_update_bulk_removal",
+   "test_indexedset_intersection_update_bulk_removal"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 4,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 97.8,
+  "cost_usd": 10.651827
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 464,
+  "title": "jsonutils: align binary streams to binary newlines",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_align_to_newline_binary_stream_first_block",
+   "test_align_to_newline_binary_stream_across_blocks",
+   "test_align_to_newline_binary_stream_at_block_boundary",
+   "test_align_to_newline_binary_stream_no_newline_seeks_end",
+   "test_align_to_newline_text_stream_still_works"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Add->Sub",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 17.4,
+  "cost_usd": 10.657093
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 465,
+  "title": "jsonutils: accept explicit end-of-file relative seek",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 4,
+  "kept_names": [
+   "test_rel_seek_one_forward_yields_no_items",
+   "test_rel_seek_one_reverse_yields_all_items_reversed",
+   "test_reverse_default_equals_explicit_rel_seek_one",
+   "test_rel_seek_out_of_range_still_rejected"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 16.7,
+  "cost_usd": 10.665834
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 481,
+  "title": "Complete September PR sweep for 26.2.0",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 66.1,
+  "cost_usd": 10.73708
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 565,
+  "title": "fix: don't reject an out-of-order super-table extended by a dotted key",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 128.7,
+  "cost_usd": 10.842875
  }
 ]
