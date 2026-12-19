@@ -21,6 +21,7 @@ import os
 import queue
 import re
 import sqlite3
+import stat
 import subprocess
 import sys
 import threading
@@ -131,6 +132,26 @@ def _row_to_dict(row: sqlite3.Row, include_report: bool = False) -> dict:
     return d
 
 
+SANDBOX_UID = int(os.environ.get("TWINGE_SANDBOX_UID", "10001"))
+MAX_EVENTS_BYTES = 8 * 1024 * 1024
+MAX_REPORT_BYTES = 32 * 1024 * 1024
+
+
+def _safe_read(run_dir: Path, path: Path, max_bytes: int) -> str | None:
+    """Read a file the sandbox wrote, refusing symlinks, non-regular files and oversized data."""
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return None
+    if not stat.S_ISREG(st.st_mode):
+        return None
+    if path.is_symlink() or path.resolve().parent != run_dir.resolve():
+        return None
+    if st.st_size > max_bytes:
+        return None
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
 def _spent_today() -> float:
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     with _db_lock, _db() as conn:
@@ -179,8 +200,14 @@ def _execute(run_id: str) -> None:
     _emit(run_id, {"type": "status", "status": "running"})
     run_dir = RUNS_DIR / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
+    # The sandbox container runs as an unprivileged uid; it owns only its own run
+    # directory (0700, no world access) and nothing else under the data dir.
     try:
-        os.chmod(run_dir, 0o777)  # the sandbox container runs as an unprivileged uid
+        os.chown(run_dir, SANDBOX_UID, SANDBOX_UID)
+    except OSError:
+        pass
+    try:
+        os.chmod(run_dir, 0o700)
     except OSError:
         pass
     out_path = run_dir / "report.json"
@@ -224,14 +251,19 @@ def _execute(run_id: str) -> None:
         stderr_tail = (proc.stderr or "")[-800:]
 
     # forward events written by the job
-    if events_path.exists():
-        for line in events_path.read_text(encoding="utf-8", errors="replace").splitlines():
-            try:
-                _emit(run_id, json.loads(line))
-            except ValueError:
-                continue
-    if out_path.exists():
-        data = json.loads(out_path.read_text(encoding="utf-8"))
+    ev_text = _safe_read(run_dir, events_path, MAX_EVENTS_BYTES)
+    for line in ev_text.splitlines():
+        try:
+            _emit(run_id, json.loads(line))
+        except ValueError:
+            continue
+    out_text = _safe_read(run_dir, out_path, MAX_REPORT_BYTES)
+    if out_text is not None:
+        try:
+            data = json.loads(out_text)
+        except ValueError:
+            _finish(run_id, "error", None, "job wrote an unreadable report")
+            return
         if "error" in data and "verdict" not in data:
             _finish(run_id, "error", None, str(data.get("error"))[:500])
         else:

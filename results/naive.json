@@ -769,5 +769,257 @@
   },
   "seconds": 20.5,
   "cost_usd": 0.232894
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 805,
+  "title": "Fix thread name CallsiteParameterAdder in async methods (issue #710)",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 16.9,
+  "cost_usd": 0.251758
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 807,
+  "title": "Use WeakKeyDictionary for WRITE_LOCKS to prevent file object leaks",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_write_locks_is_weak_key_dictionary",
+   "test_get_lock_for_file_reuses_lock_per_file",
+   "test_write_lock_entry_removed_when_file_is_garbage_collected",
+   "test_transient_files_do_not_accumulate_write_locks",
+   "test_get_lock_for_file_returns_threading_lock"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 15.9,
+  "cost_usd": 0.261692
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 811,
+  "title": "Correctly unpickle WriteLogger",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 12.2,
+  "cost_usd": 0.279812
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 818,
+  "title": "stdlib: Add snake_case shims for isEnabledFor & getEffectiveLevel",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_get_effective_level_returns_logger_effective_level",
+   "test_is_enabled_for_returns_expected_boolean",
+   "test_is_enabled_for_respects_disabled_flag",
+   "test_shims_match_camelcase_methods",
+   "test_effective_level_inherits_from_parent_logger"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 2,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 12.3,
+  "cost_usd": 0.282338
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 333,
+  "title": "tbutils: round-trip traceback anchor lines in ParsedException",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 12.6,
+  "cost_usd": 0.300595
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 343,
+  "title": "funcutils: forward defaulted and kw-only args as keywords in wraps invocations",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_get_invocation_str_defaulted_and_kwonly_as_keywords",
+   "test_get_invocation_str_keeps_defaulted_positional_with_varargs",
+   "test_get_invocation_str_respects_posonly_from_func",
+   "test_wraps_forwards_defaulted_arg_as_keyword_to_wrapper",
+   "test_wraps_with_varargs_keeps_defaulted_args_positional"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "GtE->Gt",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 22.8,
+  "cost_usd": 0.310164
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 423,
+  "title": "fix IndexedSet slicing after removals: keep iter_slice bounds in apparent index space",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_iter_slice_after_middle_removal",
+   "test_iter_slice_after_multiple_removals",
+   "test_iter_slice_negative_bounds_after_removal",
+   "test_iter_slice_step_and_negative_step_after_removal",
+   "test_slice_getitem_after_removals_at_edges"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 3,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 22.7,
+  "cost_usd": 0.322177
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 434,
+  "title": "statsutils: complete Pearson classification and maintainer review",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 12.0,
+  "cost_usd": 0.340348
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 438,
+  "title": "Fix issupserset typo in _ComplementSet comparisons",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 13.9,
+  "cost_usd": 0.358506
  }
 ]
