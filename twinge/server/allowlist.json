@@ -1,0 +1,12 @@
+{
+  "repos": [
+    "RaYYeR220/twinge-demo",
+    "tkem/cachetools",
+    "marshmallow-code/marshmallow",
+    "python-poetry/tomlkit",
+    "mahmoud/boltons",
+    "andialbrecht/sqlparse",
+    "hynek/structlog",
+    "pallets/click"
+  ]
+}
