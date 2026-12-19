@@ -16,7 +16,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .envs import PytestRun, run_pytest, tree_pythonpath
+from .envs import PytestRun, collection_error_text, run_pytest, tree_pythonpath
 from .llm import LLMClient
 from .mutants import Mutant, apply_mutant_to_text
 from .prompts import REPAIR_SYSTEM, REPAIR_USER, WRITE_TEST_SYSTEM, WRITE_TEST_USER
@@ -93,6 +93,7 @@ def _verify(
     test_name: str,
     timeout: int,
     head_runs: int = 3,
+    added_names: set[str] | None = None,
 ) -> tuple[bool, bool, bool | None, str, str]:
     """Run the candidate test. Returns (head_ok, mutant_killed, fails_on_probe, head_status, output)."""
     nodeid = f"{rel_file}::{test_name}"
@@ -116,7 +117,17 @@ def _verify(
     if probe_copy is not None:
         prun = run_pytest(python, probe_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_copy)})
         pstatus = prun.status_for(nodeid)
-        fails_probe = pstatus in ("failed", "error") or prun.exit_code != 0
+        reason = prun.reasons.get(nodeid) or ""
+        if pstatus is None and prun.collection_errors:
+            reason = collection_error_text(prun, rel_file) or "collection error"
+        if pstatus in ("failed", "error") or (pstatus is None and prun.exit_code != 0):
+            # Failing on the old code only because a new name is missing is not evidence
+            # that the test pins behaviour; classify like step A does.
+            from .step_a import classify_probe_failure
+
+            fails_probe = classify_probe_failure(reason, added_names or set()) != "new_api"
+        else:
+            fails_probe = False
     return True, killed, fails_probe, ("passed" if killed else "passed"), last_out
 
 
@@ -132,6 +143,7 @@ async def write_missing_tests(
     timeout: int = 90,
     max_repairs: int = 2,
     log=None,
+    added_names: set[str] | None = None,
 ) -> tuple[list[SuggestedTest], dict]:
     """Write, verify and collect missing tests for surviving mutants."""
     t0 = time.perf_counter()
@@ -225,7 +237,7 @@ async def write_missing_tests(
                 target = probe_copy / rel_file
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(cand_text, encoding="utf-8")
-            head_ok, killed, fails_probe, _hs, out = _verify(python, stepc_dir, mutant_copy, probe_copy, rel_file, test_name, timeout)
+            head_ok, killed, fails_probe, _hs, out = _verify(python, stepc_dir, mutant_copy, probe_copy, rel_file, test_name, timeout, added_names=added_names)
             if head_ok and killed:
                 verified = True
                 break

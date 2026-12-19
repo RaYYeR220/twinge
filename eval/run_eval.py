@@ -177,7 +177,21 @@ async def naive_arm(item: dict, repos_dir: Path, env_root: Path, llm: LLMClient,
         res["kept_names"] = kept
         if kept:
             probe_run = run_pytest(python, probe_tree, targets=[f"{rel_file}::{n}" for n in kept], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_tree)})
-            failed_probe = [n for n in kept if probe_run.status_for(f"{rel_file}::{n}") in ("failed", "error")]
+            from twinge.engine import added_names
+            from twinge.step_a import classify_probe_failure
+            from twinge.envs import collection_error_text
+
+            names_added = added_names([f for f in files if f.is_source])
+            failed_probe = []
+            for n in kept:
+                nid = f"{rel_file}::{n}"
+                st = probe_run.status_for(nid)
+                reason = probe_run.reasons.get(nid) or ""
+                if st is None and probe_run.collection_errors:
+                    reason = collection_error_text(probe_run, rel_file) or "collection error"
+                if st in ("failed", "error") or (st is None and probe_run.exit_code != 0):
+                    if classify_probe_failure(reason, names_added) != "new_api":
+                        failed_probe.append(n)
             res["kept_failed_on_probe"] = len(failed_probe)
             res["hollow_kept"] = len(kept) - len(failed_probe)
             res["catch_real_bug"] = len(failed_probe) > 0

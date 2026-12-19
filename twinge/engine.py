@@ -434,6 +434,7 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                         max_tests=options.max_suggested,
                         timeout=options.timeout_test,
                         log=log,
+                        added_names=added_names(source_files),
                     )
                 )
                 timing["step_c"] = round(time.perf_counter() - t0, 2)
