@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -172,9 +173,18 @@ def create_env(repo_dir: str | Path, env_dir: str | Path, extra_pip: list[str] |
     return {"ok": python_in(env_dir).exists(), "python": py, "log": "\n".join(log)[-3000:]}
 
 
-def pytest_env(extra: dict | None = None) -> dict:
-    """Minimal environment for pytest: no credentials from the parent process."""
-    return clean_env(extra)
+def pytest_env(extra: dict | None = None, sandbox_home: str | Path | None = None) -> dict:
+    """Minimal environment for pytest: no credentials from the parent process.
+
+    When ``sandbox_home`` is given, HOME/USERPROFILE/APPDATA/TEMP point at a
+    throwaway directory so code under test cannot read the real user profile.
+    """
+    env = clean_env(extra)
+    if sandbox_home is not None:
+        home = str(sandbox_home)
+        for key in ("HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "TMPDIR", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "XDG_DATA_HOME"):
+            env[key] = home
+    return env
 
 
 def run_pytest(
@@ -208,14 +218,18 @@ def run_pytest(
         cmd.extend(targets)
     t0 = time.perf_counter()
     timed_out = False
+    sandbox_home = tempfile.mkdtemp(prefix="twinge-home-")
     try:
-        proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, timeout=timeout, env=pytest_env(env))
-        out = (proc.stdout + b"\n" + proc.stderr).decode("utf-8", "replace")
-        code = proc.returncode
-    except subprocess.TimeoutExpired as exc:
-        timed_out = True
-        out = ((exc.stdout or b"") + b"\n" + (exc.stderr or b"")).decode("utf-8", "replace")
-        code = -9
+        try:
+            proc = subprocess.run(cmd, cwd=str(cwd), capture_output=True, timeout=timeout, env=pytest_env(env, sandbox_home=sandbox_home))
+            out = (proc.stdout + b"\n" + proc.stderr).decode("utf-8", "replace")
+            code = proc.returncode
+        except subprocess.TimeoutExpired as exc:
+            timed_out = True
+            out = ((exc.stdout or b"") + b"\n" + (exc.stderr or b"")).decode("utf-8", "replace")
+            code = -9
+    finally:
+        shutil.rmtree(sandbox_home, ignore_errors=True)
     duration = time.perf_counter() - t0
     outcomes: dict[str, str] = {}
     reasons: dict[str, str] = {}

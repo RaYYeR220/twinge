@@ -161,6 +161,26 @@ def find_anchor_test_file(head_tree: Path, source_files: list[FileDiff], changed
     return sorted(candidates)[0].relative_to(head_tree).as_posix()
 
 
+MANIFEST_FILES = ("pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "requirements-dev.txt", "requirements-test.txt", "requirements_test.txt", "test-requirements.txt", "tox.ini", "pytest.ini")
+
+
+def env_cache_key(repo: Repo, base_sha: str, target: Target) -> str:
+    """Cache key for a virtualenv: repository identity + dependency manifests at the base commit.
+
+    Keying on the base commit's manifests means a pull request cannot poison the
+    environment reused for later runs, and any dependency change forces a rebuild.
+    """
+    import hashlib
+
+    h = hashlib.sha256()
+    name = f"{target.owner}-{target.repo}" if target.repo else Path(target.repo_path).name
+    h.update(name.encode())
+    for fname in MANIFEST_FILES:
+        content = repo.show(base_sha, fname) or ""
+        h.update(fname.encode() + b"\0" + content.encode("utf-8", "replace") + b"\0")
+    return f"{name}-{h.hexdigest()[:12]}"
+
+
 def classify_intent_heuristic(title: str) -> str:
     t = (title or "").lower()
     if re.search(r"\brefactor|cleanup|clean up|rename|move |typo|typing|simplif", t):
@@ -265,7 +285,7 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
             env_ok = True
         else:
             cache_root = Path(options.env_cache) if options.env_cache else (Path.home() / ".twinge" / "envs")
-            env_dir = cache_root / f"{target.owner}-{target.repo}" if target.repo else cache_root / Path(target.repo_path).name
+            env_dir = cache_root / env_cache_key(repo, base_sha, target)
             if python_in(env_dir).exists():
                 python = str(python_in(env_dir))
                 env_ok = True

@@ -10,6 +10,7 @@ suggestion blocks appended to the nearest existing test file.
 from __future__ import annotations
 
 import ast
+import re
 import shutil
 import time
 from dataclasses import asdict, dataclass, field
@@ -65,8 +66,12 @@ def function_context(file_text: str, line: int, max_lines: int = 90) -> tuple[st
 
 
 def format_suggestion_block(last_line: str, code: str) -> str:
+    """A GitHub suggestion block that cannot be broken out of by backticks in the content."""
     body = code.rstrip("\n")
-    return "```suggestion\n" + last_line.rstrip("\n") + "\n" + body + "\n```"
+    content = last_line.rstrip("\n") + "\n" + body
+    longest = max((len(run) for run in re.findall(r"`+", content)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return f"{fence}suggestion\n{content}\n{fence}"
 
 
 def _clean_code(code: str) -> str:
