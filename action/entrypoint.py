@@ -46,18 +46,36 @@ def _pr_url(event: dict) -> str:
     raise SystemExit("twinge action: no pull request URL (set pr-url or run on a pull_request event)")
 
 
-def _refuse_unsafe_local(event: dict) -> None:
-    """Local mode runs PR code next to repository secrets: only same-repo PRs may use it."""
+def _refuse_unsafe_local(event: dict, url: str, owner: str, repo: str, number: int) -> None:
+    """Local mode runs PR code next to repository secrets: only same-repository PRs may use it.
+
+    Fail closed: the decision is made about the pull request that will actually be
+    executed (fetched from the GitHub API), not only about the triggering event.
+    """
     name = os.environ.get("GITHUB_EVENT_NAME", "")
-    if name == "pull_request_target":
-        raise SystemExit("twinge action: local mode refuses to run on pull_request_target (untrusted code would meet repository secrets). Use mode: remote.")
-    pr = event.get("pull_request")
-    if pr is None:
-        return
+    if name != "pull_request":
+        raise SystemExit(f"twinge action: local mode only runs on the 'pull_request' event (got '{name or 'none'}'). Use mode: remote for pull_request_target or other events.")
+    pr = event.get("pull_request") or {}
+    event_url = str(pr.get("html_url") or "").rstrip("/").lower()
+    if not event_url or event_url != url.rstrip("/").lower():
+        raise SystemExit("twinge action: the pr-url input does not match the pull request that triggered this workflow; refusing to run local mode.")
     head_repo = ((pr.get("head") or {}).get("repo") or {}).get("full_name")
     base_repo = ((pr.get("base") or {}).get("repo") or {}).get("full_name")
-    if head_repo and base_repo and head_repo != base_repo:
-        raise SystemExit(f"twinge action: pull request comes from a fork ({head_repo}); local mode is disabled for forks because repository secrets are not (and must not be) available to them. Use mode: remote with a Twinge server.")
+    if not head_repo or not base_repo:
+        raise SystemExit("twinge action: cannot determine whether this pull request comes from a fork; refusing local mode. Use mode: remote.")
+    if head_repo.lower() != base_repo.lower():
+        raise SystemExit(f"twinge action: pull request comes from a fork ({head_repo}); local mode is disabled for forks because repository secrets must not be available to them. Use mode: remote with a Twinge server.")
+    # Second, independent check against the API for the exact PR being executed.
+    try:
+        from twinge.github import api_get
+
+        meta = api_get(f"/repos/{owner}/{repo}/pulls/{number}")
+        api_head = ((meta.get("head") or {}).get("repo") or {}).get("full_name")
+        api_base = ((meta.get("base") or {}).get("repo") or {}).get("full_name")
+    except Exception as exc:  # noqa: BLE001
+        raise SystemExit(f"twinge action: could not verify the pull request's source repository ({exc}); refusing local mode.")
+    if not api_head or not api_base or api_head.lower() != api_base.lower():
+        raise SystemExit(f"twinge action: pull request head ({api_head}) differs from base ({api_base}); local mode is disabled. Use mode: remote.")
 
 
 def main() -> int:
@@ -73,7 +91,7 @@ def main() -> int:
             raise SystemExit("twinge action: remote mode needs the 'server' input")
         report = request_remote_run(server, url, token=os.environ.get("TWINGE_REMOTE_TOKEN") or None)
     else:
-        _refuse_unsafe_local(event)
+        _refuse_unsafe_local(event, url, owner, repo, number)
         from twinge.engine import EngineOptions, run
         from twinge.github import prepare_pr
 
