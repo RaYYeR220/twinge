@@ -1,0 +1,1094 @@
+[
+ {
+  "repo": "andialbrecht_sqlparse",
+  "pr": 332,
+  "title": "Fix get_real_name for names with more than two dotted parts",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_get_real_name_three_part_name",
+   "test_get_real_name_four_part_name",
+   "test_get_real_name_single_part_name",
+   "test_get_real_name_with_alias_after_multiple_dots",
+   "test_get_real_name_for_qualified_function"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 3,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 36.1,
+  "cost_usd": 2.14496
+ },
+ {
+  "repo": "arrow-py_arrow",
+  "pr": 1218,
+  "title": "Add week, weeks to timeframes in class ThaiLocale",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_thai_locale_has_week_timeframes",
+   "test_thai_locale_updated_timeframes",
+   "test_thai_locale_day_names",
+   "test_thai_locale_day_abbreviations",
+   "test_thai_locale_day_name_and_abbreviation_methods"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 18.8,
+  "cost_usd": 2.149171
+ },
+ {
+  "repo": "arrow-py_arrow",
+  "pr": 1234,
+  "title": "Added weeks to afrikaans locale",
+  "arm": "naive",
+  "ok": true,
+  "generated": 2,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 13.6,
+  "cost_usd": 2.153726
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 675,
+  "title": "Make sure locals_max_{length,string} work as expected in case they are None",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_locals_limits_accept_none_together",
+   "test_locals_max_length_accepts_none",
+   "test_locals_max_string_accepts_none",
+   "test_negative_locals_max_length_still_raises",
+   "test_negative_locals_max_string_still_raises"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "And->Or",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 37.8,
+  "cost_usd": 2.155538
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 684,
+  "title": "Include notes when logging exceptions",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 1,
+  "kept_names": [
+   "test_stack_default_exc_notes_is_independent_list"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 21.1,
+  "cost_usd": 2.160404
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 720,
+  "title": "tracebacks: Handle ExceptionGroup",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 2,
+  "kept_names": [
+   "test_extract_marks_exception_group_and_extracts_children",
+   "test_extract_nested_exception_groups_recursively"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 46.4,
+  "cost_usd": 2.171145
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 724,
+  "title": "fix ExceptionPrettyPrinter custom formatter support",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_custom_exception_formatter_overrides_default",
+   "test_custom_exception_formatter_receives_exc_info",
+   "test_custom_exception_formatter_accepts_exception_instance",
+   "test_default_exception_formatter_still_used",
+   "test_custom_exception_formatter_not_called_without_exc_info"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 4,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 36.5,
+  "cost_usd": 2.184117
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 728,
+  "title": "Add processors param to capture_logs()",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 15.8,
+  "cost_usd": 2.191563
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 741,
+  "title": "refactor: extract styles configuration to separate method",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_get_default_column_styles_plain_when_colors_false",
+   "test_get_default_column_styles_colorful_on_non_windows",
+   "test_get_default_column_styles_windows_missing_colorama_raises",
+   "test_get_default_column_styles_windows_initializes_colorama",
+   "test_console_renderer_init_uses_get_default_column_styles"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 25.2,
+  "cost_usd": 2.197976
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 747,
+  "title": "MaybeTimeStamper: Fix custom keys always being overwritten",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_default_key_added_when_missing",
+   "test_default_key_not_overwritten",
+   "test_custom_key_not_overwritten",
+   "test_custom_key_added_even_when_timestamp_present",
+   "test_custom_key_added_instead_of_timestamp"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 3,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 1,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotIn->In",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 16.1,
+  "cost_usd": 2.202413
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 748,
+  "title": "Add support for dict-based interpolation in native loggers",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 24.8,
+  "cost_usd": 2.227549
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 749,
+  "title": "Improve ConsoleRenderer ergonomics",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_get_active_console_renderer_returns_configured_instance",
+   "test_get_active_console_renderer_raises_when_none_configured",
+   "test_get_active_console_renderer_raises_when_multiple_configured",
+   "test_console_renderer_exception_formatter_property",
+   "test_exception_formatter_can_be_set_on_active_renderer"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 6,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 31.0,
+  "cost_usd": 2.232166
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 756,
+  "title": "Allow setting sort_keys on current ConsoleRenderer",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 4,
+  "kept_names": [
+   "test_sort_keys_default_true",
+   "test_sort_keys_setter_updates_property",
+   "test_sort_keys_constructor_argument_and_mutation",
+   "test_sort_keys_is_per_instance"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 2,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 13.5,
+  "cost_usd": 2.233761
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 757,
+  "title": "dev: allow columns to be got and set",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_columns_getter_returns_default_first",
+   "test_columns_setter_replaces_columns",
+   "test_columns_setter_requires_default_column",
+   "test_columns_setter_rejects_multiple_default_columns",
+   "test_columns_setter_controls_rendering"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotEq->Eq",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 40.9,
+  "cost_usd": 2.250897
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 759,
+  "title": "dev: add colors and force_colors properties",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_colors_property_getter_and_setter_updates_styles",
+   "test_force_colors_property_getter_and_setter_updates_styles",
+   "test_setting_colors_to_same_value_resets_level_styles",
+   "test_setting_force_colors_to_same_value_resets_level_styles",
+   "test_color_properties_preserve_each_other_when_updated"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotEq->Eq",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 58.0,
+  "cost_usd": 2.266259
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 763,
+  "title": "stdlib: add support for stacklevel",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 85.7,
+  "cost_usd": 2.338477
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 786,
+  "title": "Add name attribute to BytesLogger",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_bytes_logger_name_defaults_to_none_and_appears_in_repr",
+   "test_bytes_logger_factory_uses_first_argument_as_name",
+   "test_bytes_logger_deepcopy_preserves_name",
+   "test_bytes_logger_pickle_roundtrip_preserves_name",
+   "test_bytes_logger_setstate_accepts_legacy_string_state"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 26.5,
+  "cost_usd": 2.345044
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 805,
+  "title": "Fix thread name CallsiteParameterAdder in async methods (issue #710)",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 4,
+  "kept_names": [
+   "test_async_native_ainfo_reports_main_thread_name",
+   "test_async_stdlib_bound_logger_ainfo_reports_calling_thread",
+   "test_async_event_loop_in_named_thread_reports_that_thread",
+   "test_sync_logging_in_named_thread_still_reports_current_thread"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 48.8,
+  "cost_usd": 2.382004
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 807,
+  "title": "Use WeakKeyDictionary for WRITE_LOCKS to prevent file object leaks",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 3,
+  "kept_names": [
+   "test_write_locks_is_weak_key_dictionary",
+   "test_get_lock_for_file_reuses_and_separates_locks",
+   "test_get_lock_for_file_returns_usable_threading_lock"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 11.9,
+  "cost_usd": 2.387283
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 811,
+  "title": "Correctly unpickle WriteLogger",
+  "arm": "naive",
+  "ok": true,
+  "generated": 2,
+  "kept": 1,
+  "kept_names": [
+   "test_write_logger_init_sets_write_and_flush"
+  ],
+  "kept_failed_on_probe": 0,
+  "hollow_kept": 1,
+  "catch_real_bug": false,
+  "heldout": {
+   "total": 3,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Eq->NotEq",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 34.6,
+  "cost_usd": 2.404829
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 818,
+  "title": "stdlib: Add snake_case shims for isEnabledFor & getEffectiveLevel",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_is_enabled_for_delegates_to_logger",
+   "test_is_enabled_for_respects_disabled_flag",
+   "test_get_effective_level_returns_logger_level",
+   "test_get_effective_level_inherits_from_parent",
+   "test_snake_case_aliases_match_camel_case_methods"
+  ],
+  "kept_failed_on_probe": 5,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 2,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 42.5,
+  "cost_usd": 2.409356
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 333,
+  "title": "tbutils: round-trip traceback anchor lines in ParsedException",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 81.8,
+  "cost_usd": 2.479545
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 343,
+  "title": "funcutils: forward defaulted and kw-only args as keywords in wraps invocations",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_get_invocation_str_defaulted_args_as_keywords",
+   "test_get_invocation_str_kwonly_and_varkw",
+   "test_get_invocation_str_varargs_keeps_regular_args_positional",
+   "test_get_invocation_str_posonly_args_stay_positional",
+   "test_from_func_recovers_posonlyargs"
+  ],
+  "kept_failed_on_probe": 4,
+  "hollow_kept": 1,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "GtE->Gt",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 20.0,
+  "cost_usd": 2.486722
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 423,
+  "title": "fix IndexedSet slicing after removals: keep iter_slice bounds in apparent index space",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_iter_slice_after_removal_uses_apparent_indices",
+   "test_iter_slice_start_zero_after_early_removals",
+   "test_iter_slice_negative_bounds_after_removals",
+   "test_iter_slice_negative_step_after_removals",
+   "test_iter_slice_out_of_range_bounds_clamped_after_removals"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 4,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 26.8,
+  "cost_usd": 2.495069
+ }
+]

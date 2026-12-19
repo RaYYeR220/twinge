@@ -39,6 +39,7 @@ def main() -> int:
     p.add_argument("--results", default="results")
     p.add_argument("--web", default="web/public/eval.json")
     p.add_argument("--readme-numbers", default="results/NUMBERS.md")
+    p.add_argument("--readme", default="README.md")
     args = p.parse_args()
     res = Path(args.results)
     naive = load(res / "naive.summary.json")
@@ -81,7 +82,17 @@ def main() -> int:
         lines.append(f"- {nt}")
     out = Path(args.readme_numbers)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8" if False else "utf-8")
+    block = "\n".join(lines) + "\n"
+    out.write_text(block, encoding="utf-8")
+    readme = Path(args.readme)
+    if readme.exists():
+        text = readme.read_text(encoding="utf-8")
+        start, end = "<!-- NUMBERS:START -->", "<!-- NUMBERS:END -->"
+        if start in text and end in text:
+            before = text[: text.index(start) + len(start)]
+            after = text[text.index(end) :]
+            readme.write_text(before + "\n" + block + after, encoding="utf-8" if False else "utf-8")
+            print(f"injected numbers into {readme}")
     print(f"wrote {web} and {out}")
     return 0
 

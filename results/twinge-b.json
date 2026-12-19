@@ -1,0 +1,292 @@
+[
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 472,
+  "title": "listutils: preserve barrel endpoints during slice deletion",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 2,
+   "ok": 2,
+   "cost_usd": 0.013151,
+   "latency_s": 7.5,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.013151,
+     "completion_tokens": 8696,
+     "latency_s": 7.5
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 69.9
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 474,
+  "title": "setutils: flatten inputs to IndexedSet.update",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.036563,
+   "latency_s": 49.8,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.002164,
+     "completion_tokens": 1027,
+     "latency_s": 2.64
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.034399,
+     "completion_tokens": 7531,
+     "latency_s": 47.16
+    }
+   }
+  },
+  "heldout": {
+   "total": 4,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Eq->NotEq",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 159.1
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 475,
+  "title": "strutils: recognize Unicode line separators without splitting dates",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.6667,
+  "suggested": 4,
+  "distinguishing_pr_tests": 3,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 7,
+   "ok": 7,
+   "cost_usd": 0.024911,
+   "latency_s": 16.76,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.024911,
+     "completion_tokens": 14693,
+     "latency_s": 16.76
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 111.6
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 481,
+  "title": "Complete September PR sweep for 26.2.0",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 10,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.018714,
+   "latency_s": 11.65,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 4,
+     "cost_usd": 0.018714,
+     "completion_tokens": 11702,
+     "latency_s": 11.65
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 174.8
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 513,
+  "title": "Fix spooled stream write compatibility and backwards text seeks",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.5,
+  "suggested": 6,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 5,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 12,
+   "ok": 12,
+   "cost_usd": 0.078937,
+   "latency_s": 46.95,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 11,
+     "cost_usd": 0.077589,
+     "completion_tokens": 48411,
+     "latency_s": 45.47
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.001348,
+     "completion_tokens": 186,
+     "latency_s": 1.48
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "GtE->Gt",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 230.1
+ }
+]
