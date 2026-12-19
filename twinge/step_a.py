@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from .envs import PytestRun, collection_error_text, run_pytest
+from .envs import PytestRun, collection_error_text, run_pytest, tree_pythonpath
 from .tests_ast import TestDelta
 
 HEAD_RUNS = 3
@@ -108,10 +108,10 @@ def run_step_a(
     targets = [d.nodeid for d in deltas]
     head_runs_list: list[PytestRun] = []
     for i in range(head_runs):
-        head_runs_list.append(run_pytest(python, head_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": head_dir}))
+        head_runs_list.append(run_pytest(python, head_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(head_dir)}))
         if log:
             log(f"step A: head run {i + 1}/{head_runs}: {head_runs_list[-1].duration_s}s exit {head_runs_list[-1].exit_code}")
-    probe = run_pytest(python, probe_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": probe_dir})
+    probe = run_pytest(python, probe_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_dir)})
 
     verdicts: list[StepATest] = []
     for d in deltas:
@@ -135,7 +135,7 @@ def run_step_a(
                 reason = probe.reasons.get(d.nodeid) or ""
                 if status == "failed" or status == "error":
                     # confirm once: a flaky failure on probe is not evidence
-                    confirm = run_pytest(python, probe_dir, targets=[d.nodeid], timeout=timeout, env={"PYTHONPATH": probe_dir})
+                    confirm = run_pytest(python, probe_dir, targets=[d.nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_dir)})
                     cstatus = confirm.status_for(d.nodeid) or "not_run"
                     if cstatus == "passed":
                         tv.probe = "passed"

@@ -16,7 +16,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from .envs import PytestRun, run_pytest
+from .envs import PytestRun, run_pytest, tree_pythonpath
 from .llm import LLMClient
 from .mutants import Mutant, apply_mutant_to_text
 from .prompts import REPAIR_SYSTEM, REPAIR_USER, WRITE_TEST_SYSTEM, WRITE_TEST_USER
@@ -99,7 +99,7 @@ def _verify(
     last_out = ""
     head_ok = True
     for _ in range(head_runs):
-        run = run_pytest(python, head_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": str(head_copy)})
+        run = run_pytest(python, head_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(head_copy)})
         status = run.status_for(nodeid)
         last_out = run.output_tail
         if status != "passed":
@@ -107,14 +107,14 @@ def _verify(
             break
     if not head_ok:
         return False, False, None, "failed", last_out
-    mrun = run_pytest(python, mutant_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": str(mutant_copy)})
+    mrun = run_pytest(python, mutant_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(mutant_copy)})
     mstatus = mrun.status_for(nodeid)
     killed = mstatus in ("failed", "error") or mrun.exit_code != 0 or mrun.timed_out
     if not killed:
         last_out = mrun.output_tail
     fails_probe: bool | None = None
     if probe_copy is not None:
-        prun = run_pytest(python, probe_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": str(probe_copy)})
+        prun = run_pytest(python, probe_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_copy)})
         pstatus = prun.status_for(nodeid)
         fails_probe = pstatus in ("failed", "error") or prun.exit_code != 0
     return True, killed, fails_probe, ("passed" if killed else "passed"), last_out

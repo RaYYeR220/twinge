@@ -46,6 +46,16 @@ class PytestRun:
         return not self.collection_errors
 
 
+def tree_pythonpath(tree: str | Path) -> str:
+    """PYTHONPATH for running tests in a source tree.
+
+    The environment has a non-editable install of the base code in site-packages;
+    the tree under test must win, including for src-layout projects (``src/``).
+    """
+    tree = Path(tree)
+    return f"{tree}{os.pathsep}{tree / 'src'}"
+
+
 def python_in(env_dir: str | Path) -> Path:
     env_dir = Path(env_dir)
     if os.name == "nt":

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .diffparse import FileDiff, changed_lines, parse_unified_diff
-from .envs import collection_error_text, create_env, python_in, run_pytest
+from .envs import collection_error_text, create_env, python_in, run_pytest, tree_pythonpath
 from .llm import Budget, LLMClient, ledger_summary, load_api_key
 from .mutants import generate_mutants, judge_equivalence
 from .repo import Repo, make_probe_tree
@@ -341,7 +341,7 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
         # ---- baseline full suite -------------------------------------------
         stage("baseline", "start")
         t0 = time.perf_counter()
-        baseline = run_pytest(python, head_tree, targets=None, timeout=options.timeout_suite, env={"PYTHONPATH": f"{head_tree}{os.pathsep}{head_tree / 'src'}"})
+        baseline = run_pytest(python, head_tree, targets=None, timeout=options.timeout_suite, env={"PYTHONPATH": tree_pythonpath(head_tree)})
         timing["baseline"] = round(time.perf_counter() - t0, 2)
         baseline_ok = baseline.exit_code == 0
         if env_ok and baseline.collection_errors and not baseline.outcomes:

@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .envs import run_pytest
+from .envs import run_pytest, tree_pythonpath
 from .mutants import Mutant, apply_mutant_to_text
 
 IGNORE = shutil.ignore_patterns(".git", ".venv", "venv", "__pycache__", ".pytest_cache", "node_modules", ".mypy_cache", ".tox")
@@ -99,7 +99,7 @@ def _run_chunk(
         target_path.write_text(new_text, encoding="utf-8")
         try:
             t0 = time.perf_counter()
-            run = run_pytest(python, copy_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": str(copy_dir)})
+            run = run_pytest(python, copy_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(copy_dir)})
             m.duration_s = round(time.perf_counter() - t0, 2)
         finally:
             target_path.write_text(text, encoding="utf-8")

@@ -31,7 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from twinge.diffparse import parse_unified_diff  # noqa: E402
-from twinge.envs import create_env, python_in, run_pytest  # noqa: E402
+from twinge.envs import create_env, python_in, run_pytest, tree_pythonpath  # noqa: E402
 from twinge.repo import Repo, make_probe_tree  # noqa: E402
 from twinge.step_a import classify_probe_failure  # noqa: E402
 from twinge.tests_ast import new_or_modified_tests  # noqa: E402
@@ -141,8 +141,8 @@ def qualify_one(repo_dir: Path, cand: dict, env_root: Path, timeout: int = 120, 
             result["reason"] = "no added/modified test functions"
             return result
         targets = [d.nodeid for d in deltas]
-        head_run = run_pytest(python, head_tree, targets=targets, timeout=timeout, env={"PYTHONPATH": f"{head_tree}"})
-        probe_run = run_pytest(python, probe_tree, targets=targets, timeout=timeout, env={"PYTHONPATH": f"{probe_tree}"})
+        head_run = run_pytest(python, head_tree, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(head_tree)})
+        probe_run = run_pytest(python, probe_tree, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_tree)})
         from twinge.envs import collection_error_text
         from twinge.engine import added_names
 

@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from twinge.diffparse import parse_unified_diff  # noqa: E402
 from twinge.engine import EngineOptions, Target, run as engine_run  # noqa: E402
-from twinge.envs import create_env, python_in, run_pytest  # noqa: E402
+from twinge.envs import create_env, python_in, run_pytest, tree_pythonpath  # noqa: E402
 from twinge.llm import Budget, LLMClient, ledger_summary  # noqa: E402
 from twinge.repo import Repo, make_probe_tree  # noqa: E402
 from twinge.tests_ast import new_or_modified_tests  # noqa: E402
@@ -105,7 +105,7 @@ def run_heldout(python: str, head_tree: Path, probe_tree: Path, rel_file: str, t
             original = (head_tree / m.file).read_text(encoding="utf-8")
             target.write_text(m.new_text, encoding="utf-8")
             try:
-                r = run_pytest(python, copy_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": str(copy_dir)})
+                r = run_pytest(python, copy_dir, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(copy_dir)})
             finally:
                 target.write_text(original, encoding="utf-8")
             dead = r.exit_code != 0 or r.timed_out
@@ -171,12 +171,12 @@ async def naive_arm(item: dict, repos_dir: Path, env_root: Path, llm: LLMClient,
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(content, encoding="utf-8")
         targets = [f"{rel_file}::{n}" for n in names]
-        head_run = run_pytest(python, head_tree, targets=targets, timeout=timeout, env={"PYTHONPATH": str(head_tree)})
+        head_run = run_pytest(python, head_tree, targets=targets, timeout=timeout, env={"PYTHONPATH": tree_pythonpath(head_tree)})
         kept = [n for n in names if head_run.status_for(f"{rel_file}::{n}") == "passed"]
         res["kept"] = len(kept)
         res["kept_names"] = kept
         if kept:
-            probe_run = run_pytest(python, probe_tree, targets=[f"{rel_file}::{n}" for n in kept], timeout=timeout, env={"PYTHONPATH": str(probe_tree)})
+            probe_run = run_pytest(python, probe_tree, targets=[f"{rel_file}::{n}" for n in kept], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_tree)})
             failed_probe = [n for n in kept if probe_run.status_for(f"{rel_file}::{n}") in ("failed", "error")]
             res["kept_failed_on_probe"] = len(failed_probe)
             res["hollow_kept"] = len(kept) - len(failed_probe)
