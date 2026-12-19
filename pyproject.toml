@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twinge"
+version = "0.1.0"
+description = "Prove a pull request's tests before you trust them: run them against the old code, plant bugs in the diff, and write the missing tests only if they fail on a bug."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Yehor Ivashchenko" }]
+dependencies = [
+  "httpx>=0.27",
+  "pytest>=8",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.115", "uvicorn>=0.30"]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+twinge = "twinge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["twinge"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

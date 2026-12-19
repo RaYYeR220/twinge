@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+
+# Runtime state
+.twinge/
+runs/
+*.sqlite
+*.db
+results/raw/
+eval-cache/
+node_modules/
+.next/
+out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
