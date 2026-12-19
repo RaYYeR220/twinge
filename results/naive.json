@@ -3033,5 +3033,62 @@
   },
   "seconds": 33.6,
   "cost_usd": 3.923929
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 697,
+  "title": "Preserve split arrays of tables in document values",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_merge_dicts_extends_plain_lists_in_place",
+   "test_merge_dicts_extends_lists_across_nested_dicts_and_multiple_merges",
+   "test_merge_dicts_replaces_list_subclass_instead_of_extending",
+   "test_merge_dicts_replaces_when_either_side_is_not_a_plain_list",
+   "test_merge_dicts_sets_missing_lists_and_replaces_non_list_values"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 3,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 6,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "And->Or",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 43.8,
+  "cost_usd": 3.927771
  }
 ]

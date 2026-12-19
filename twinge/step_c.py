@@ -144,6 +144,7 @@ async def write_missing_tests(
     max_repairs: int = 2,
     log=None,
     added_names: set[str] | None = None,
+    budget_s: float = 300.0,
 ) -> tuple[list[SuggestedTest], dict]:
     """Write, verify and collect missing tests for surviving mutants."""
     t0 = time.perf_counter()
@@ -181,6 +182,10 @@ async def write_missing_tests(
     existing_excerpt = anchor_text[-3500:]
 
     for idx, m in enumerate(candidates):
+        if time.perf_counter() - t0 > budget_s:
+            if log:
+                log(f"step C: time budget of {budget_s:.0f}s reached, {stats['verified']} verified so far")
+            break
         stats["attempted"] += 1
         sid = f"s{idx + 1}"
         src_path = head_dir / m.file

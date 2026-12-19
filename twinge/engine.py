@@ -60,6 +60,7 @@ class EngineOptions:
     write_tests: bool = True
     timeout_suite: int = 180
     timeout_test: int = 90
+    step_c_budget_s: float = 300.0
     timeout_mutant: int = 120
     workers: int = 4
     fast_suite_threshold_s: float = 60.0
@@ -466,6 +467,7 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                         timeout=options.timeout_test,
                         log=log,
                         added_names=added_names(source_files),
+                        budget_s=options.step_c_budget_s,
                     )
                 )
                 timing["step_c"] = round(time.perf_counter() - t0, 2)
