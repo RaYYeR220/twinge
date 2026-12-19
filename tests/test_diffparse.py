@@ -27,7 +27,7 @@ index 0000000..3333333
 
 # A blank context line in a unified diff is a single space; editors strip it
 # from the literal above, so restore it explicitly.
-SAMPLE = SAMPLE.replace("\n\ndef sub(a, b):", "\n \ndef sub(a, b):")
+SAMPLE = SAMPLE.replace("\n\n def sub(a, b):", "\n \n def sub(a, b):")
 
 
 def test_parses_two_files_with_hunks():
