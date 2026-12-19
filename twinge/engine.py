@@ -161,23 +161,30 @@ def find_anchor_test_file(head_tree: Path, source_files: list[FileDiff], changed
     return sorted(candidates)[0].relative_to(head_tree).as_posix()
 
 
-MANIFEST_FILES = ("pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "requirements-dev.txt", "requirements-test.txt", "requirements_test.txt", "test-requirements.txt", "tox.ini", "pytest.ini")
+MANIFEST_FILES = (
+    "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "requirements-dev.txt", "requirements-test.txt",
+    "requirements_test.txt", "test-requirements.txt", "tox.ini", "pytest.ini", "uv.lock", "poetry.lock",
+    "requirements/tests.txt", "requirements/test.txt", "requirements/dev.txt",
+)
 
 
-def env_cache_key(repo: Repo, base_sha: str, target: Target) -> str:
-    """Cache key for a virtualenv: repository identity + dependency manifests at the base commit.
+def env_cache_key(repo: Repo, base_sha: str, head_sha: str, target: Target) -> str:
+    """Cache key for a virtualenv: repository identity + dependency manifests at base AND head.
 
-    Keying on the base commit's manifests means a pull request cannot poison the
-    environment reused for later runs, and any dependency change forces a rebuild.
+    The environment itself is always built from the BASE tree (no pull request code
+    or build hooks run during install). Including the head manifests in the key means
+    a PR that changes dependencies gets its own fresh environment and can never
+    poison the environment reused for other runs.
     """
     import hashlib
 
     h = hashlib.sha256()
     name = f"{target.owner}-{target.repo}" if target.repo else Path(target.repo_path).name
     h.update(name.encode())
-    for fname in MANIFEST_FILES:
-        content = repo.show(base_sha, fname) or ""
-        h.update(fname.encode() + b"\0" + content.encode("utf-8", "replace") + b"\0")
+    for ref in (base_sha, head_sha):
+        for fname in MANIFEST_FILES:
+            content = repo.show(ref, fname) or ""
+            h.update(fname.encode() + b"\0" + content.encode("utf-8", "replace") + b"\0")
     return f"{name}-{h.hexdigest()[:12]}"
 
 
@@ -285,12 +292,17 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
             env_ok = True
         else:
             cache_root = Path(options.env_cache) if options.env_cache else (Path.home() / ".twinge" / "envs")
-            env_dir = cache_root / env_cache_key(repo, base_sha, target)
+            env_dir = cache_root / env_cache_key(repo, base_sha, head_sha, target)
             if python_in(env_dir).exists():
                 python = str(python_in(env_dir))
                 env_ok = True
             else:
-                res = create_env(head_tree, env_dir, extra_pip=options.extra_pip)
+                # Install from the BASE tree only: dependency build hooks never come from the PR.
+                base_tree = repo.worktree(base_sha, workdir / "base")
+                try:
+                    res = create_env(base_tree, env_dir, extra_pip=options.extra_pip)
+                finally:
+                    repo.remove_worktree(base_tree)
                 env_ok = bool(res["ok"])
                 python = res["python"]
                 if not env_ok:
