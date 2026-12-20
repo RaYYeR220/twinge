@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T14:47:50+00:00",
+ "generated_at": "2026-12-20T14:58:52+00:00",
  "n": 84,
  "arms": {
   "naive": {
@@ -41,25 +41,9 @@
   }
  },
  "field": null,
- "verdict_eval": {
-  "n": 30,
-  "twinge": {
-   "real_pinned": 30,
-   "hollow_pinned": 14,
-   "tpr": 1.0,
-   "tnr": 0.5333,
-   "balanced_accuracy": 0.7667
-  },
-  "judge": {
-   "real_proven_or_partial": 30,
-   "hollow_proven_or_partial": 7,
-   "tpr": 1.0,
-   "tnr": 0.7667,
-   "balanced_accuracy": 0.8833
-  }
- },
+ "verdict_eval": null,
  "notes": [
-  "The benchmark is Python / pytest only, on merged pull requests of 10 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).",
+  "The benchmark is Python / pytest only, on merged pull requests of 6 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).",
   "A generated test 'catches the real bug' when it passes on the PR head and fails on the old code. The human test is removed before any arm runs.",
   "Held-out mutants are rule-based operator mutants on the changed functions (comparison, arithmetic, boolean, constant flips), generated without a language model and limited to 8 per pull request.",
   "Both arms call the same model setting (Fireworks Nexus Auto). When a routed call truncates or fails, the client retries once on a pinned open model (glm-latest); latency and cost include the test runs, not just the model.",

@@ -62,10 +62,8 @@ Evaluation: **84 real merged bug-fix pull requests**, Python / pytest.
 | Naive: one prompt, same model | 73 | 54/73 (74%) | 89/266 (33%) | 156/356 (44%) | 34.7 | $0.0618 |
 | Twinge: planted bugs + verified tests | 84 | 74/84 (88%) | 85/389 (22%) | 193/472 (41%) | 213.1 | $0.2001 |
 
-Verdict check on 30 pull requests, each run as merged and as a hollowed twin (assertions removed from the PR's new tests). Twinge found a test that pins the change in 30/30 real pull requests and in 14/30 hollowed twins (balanced accuracy 77%). A one-prompt LLM judge reading the same diffs called the tests proven or partial on 30/30 real and 7/30 hollowed (balanced accuracy 88%).
-
 Limits:
-- The benchmark is Python / pytest only, on merged pull requests of 10 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).
+- The benchmark is Python / pytest only, on merged pull requests of 6 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).
 - A generated test 'catches the real bug' when it passes on the PR head and fails on the old code. The human test is removed before any arm runs.
 - Held-out mutants are rule-based operator mutants on the changed functions (comparison, arithmetic, boolean, constant flips), generated without a language model and limited to 8 per pull request.
 - Both arms call the same model setting (Fireworks Nexus Auto). When a routed call truncates or fails, the client retries once on a pinned open model (glm-latest); latency and cost include the test runs, not just the model.

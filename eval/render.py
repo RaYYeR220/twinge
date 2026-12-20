@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 NOTES = [
-    "The benchmark is Python / pytest only, on merged pull requests of 10 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).",
+    "The benchmark is Python / pytest only, on merged pull requests of 6 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).",
     "A generated test 'catches the real bug' when it passes on the PR head and fails on the old code. The human test is removed before any arm runs.",
     "Held-out mutants are rule-based operator mutants on the changed functions (comparison, arithmetic, boolean, constant flips), generated without a language model and limited to 8 per pull request.",
     "Both arms call the same model setting (Fireworks Nexus Auto). When a routed call truncates or fails, the client retries once on a pinned open model (glm-latest); latency and cost include the test runs, not just the model.",
@@ -88,7 +88,7 @@ def main() -> int:
         tw = verdict_eval.get("twinge", {})
         jg = verdict_eval.get("judge", {})
         n = verdict_eval["n"]
-        lines.append(f"Verdict check on {n} pull requests, each run as merged and as a hollowed twin (assertions removed from the PR's new tests). Twinge found a test that pins the change in {tw.get('real_pinned')}/{n} real pull requests and in {tw.get('hollow_pinned')}/{n} hollowed twins (balanced accuracy {tw.get('balanced_accuracy', 0) * 100:.0f}%). A one-prompt LLM judge reading the same diffs called the tests proven or partial on {jg.get('real_proven_or_partial')}/{n} real and {jg.get('hollow_proven_or_partial')}/{n} hollowed (balanced accuracy {jg.get('balanced_accuracy', 0) * 100:.0f}%).")
+        lines.append(f"Verdict check on {n} pull requests, each run as merged and as a hollowed twin (the checks are removed from the PR's new tests, the calls are kept and exceptions swallowed, so the tests pass with or without the change). Twinge found a test that pins the change in {tw.get('real_pinned')}/{n} real pull requests and in {tw.get('hollow_pinned')}/{n} hollowed twins (balanced accuracy {tw.get('balanced_accuracy', 0) * 100:.0f}%). A one-prompt LLM judge reading the same diffs called the tests proven or partial on {jg.get('real_proven_or_partial')}/{n} real and {jg.get('hollow_proven_or_partial')}/{n} hollowed (balanced accuracy {jg.get('balanced_accuracy', 0) * 100:.0f}%).")
         lines.append("")
     if field:
         lines.append(f"Field finding: **{field['hollow']} of {field['total']} tests added by recent merged pull requests pass on the old code too ({field['rate'] * 100:.0f}%)** — hollow unless the PR is a refactor or only exercises a new API (counted separately).")
