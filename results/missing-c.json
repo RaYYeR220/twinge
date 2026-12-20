@@ -381,5 +381,671 @@
    ]
   },
   "seconds": 117.4
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 458,
+  "title": "dictutils: preserve iterator values in addlist",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 5,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 8,
+  "routing": {
+   "calls": 19,
+   "ok": 19,
+   "cost_usd": 0.28948,
+   "latency_s": 276.62,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 15,
+     "cost_usd": 0.142061,
+     "completion_tokens": 91505,
+     "latency_s": 104.58
+    },
+    "glm-5p3": {
+     "calls": 4,
+     "cost_usd": 0.14742,
+     "completion_tokens": 32652,
+     "latency_s": 172.03
+    }
+   }
+  },
+  "heldout": {
+   "total": 2,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 507.3
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 461,
+  "title": "ecoutils: skip identifying lookups when scrubbing",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "mutants_survived": 10,
+  "routing": {
+   "calls": 10,
+   "ok": 10,
+   "cost_usd": 0.028391,
+   "latency_s": 24.5,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.022333,
+     "completion_tokens": 13695,
+     "latency_s": 17.34
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.006058,
+     "completion_tokens": 735,
+     "latency_s": 7.16
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 169.3
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 462,
+  "title": "namedutils: reject empty type and field names",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "mutants_survived": 12,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.020547,
+   "latency_s": 16.87,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 9,
+     "cost_usd": 0.020547,
+     "completion_tokens": 12136,
+     "latency_s": 16.87
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 82.2
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 464,
+  "title": "jsonutils: align binary streams to binary newlines",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 5,
+  "suggested_fail_probe": 4,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 2,
+  "routing": {
+   "calls": 6,
+   "ok": 6,
+   "cost_usd": 0.062724,
+   "latency_s": 38.13,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 6,
+     "cost_usd": 0.062724,
+     "completion_tokens": 40435,
+     "latency_s": 38.13
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Add->Sub",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 117.5
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 465,
+  "title": "jsonutils: accept explicit end-of-file relative seek",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 7,
+  "routing": {
+   "calls": 10,
+   "ok": 10,
+   "cost_usd": 0.052028,
+   "latency_s": 31.9,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.052028,
+     "completion_tokens": 32317,
+     "latency_s": 31.9
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 120.4
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 467,
+  "title": "statsutils: handle zero interquartile range in histograms",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 5,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 9,
+  "routing": {
+   "calls": 22,
+   "ok": 22,
+   "cost_usd": 0.516986,
+   "latency_s": 582.95,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 11,
+     "cost_usd": 0.097429,
+     "completion_tokens": 62550,
+     "latency_s": 57.97
+    },
+    "glm-5p3": {
+     "calls": 11,
+     "cost_usd": 0.419557,
+     "completion_tokens": 93446,
+     "latency_s": 524.98
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Mult->FloorDiv",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Mult->FloorDiv",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Add->Sub",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 664.2
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 468,
+  "title": "mathutils: preserve empty Bits through conversions",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 9,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.016625,
+   "latency_s": 13.61,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.0146,
+     "completion_tokens": 7283,
+     "latency_s": 11.39
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.002024,
+     "completion_tokens": 300,
+     "latency_s": 2.22
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "FloorDiv->Mult",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Eq->NotEq",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 72.9
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 469,
+  "title": "timeutils: match timezone for default relative time",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 12,
+  "routing": {
+   "calls": 13,
+   "ok": 13,
+   "cost_usd": 0.13373,
+   "latency_s": 99.57,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 12,
+     "cost_usd": 0.097596,
+     "completion_tokens": 61291,
+     "latency_s": 57.32
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.036133,
+     "completion_tokens": 7959,
+     "latency_s": 42.25
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "bool-flip",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Sub->Add",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 186.7
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 471,
+  "title": "listutils: normalize forward and reverse slice bounds",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 6,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 4,
+  "routing": {
+   "calls": 8,
+   "ok": 8,
+   "cost_usd": 0.028593,
+   "latency_s": 18.96,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.028593,
+     "completion_tokens": 16941,
+     "latency_s": 18.96
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Sub->Add",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 102.4
  }
 ]

@@ -29,7 +29,7 @@ export default function EvalPage() {
     field?: { n?: number; hollow?: number; total?: number; rate?: number };
     verdict_eval?: {
       n: number;
-      twinge: { real_proven: number; hollow_proven: number; hollow_unproven: number; tpr: number; tnr: number; balanced_accuracy: number };
+      twinge: { real_pinned: number; hollow_pinned: number; tpr: number; tnr: number; balanced_accuracy: number };
       judge: { real_proven_or_partial: number; hollow_proven_or_partial: number; tpr: number; tnr: number; balanced_accuracy: number };
     };
     notes?: string[];
@@ -136,23 +136,23 @@ export default function EvalPage() {
         <section style={{ marginTop: 40 }}>
           <h2 className="section">Can Twinge tell real tests from hollow ones?</h2>
           <p className="muted" style={{ maxWidth: 760 }}>
-            {data.verdict_eval.n} pull requests, each run twice: as merged, and as a hollowed twin (every assertion removed from the PR&apos;s new or modified tests, so they pass with or without the change). Twinge should say PROVEN on the real one and not PROVEN on the twin. A one-prompt LLM judge answers proven / partial / unproven on the same pairs.
+            {data.verdict_eval.n} pull requests, each run twice: as merged, and as a hollowed twin (every assertion removed from the PR&apos;s new or modified tests, so they pass with or without the change). Twinge should find a test that pins the change on the real one (it fails on the old code with a behaviour failure) and none on the twin. A one-prompt LLM judge answers proven / partial / unproven on the same pairs.
           </p>
           <div className="card" style={{ marginTop: 16, overflowX: "auto" }}>
             <table className="data">
               <thead>
                 <tr>
                   <th>Judge</th>
-                  <th>PROVEN on real PRs</th>
-                  <th>Not PROVEN on hollow twins</th>
+                  <th>Says the tests pin the change (real PRs)</th>
+                  <th>Says they do not (hollow twins)</th>
                   <th>Balanced accuracy</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Twinge (execution)</td>
-                  <td className="mono">{data.verdict_eval.twinge.real_proven}/{data.verdict_eval.n} · {pct(data.verdict_eval.twinge.tpr)}</td>
-                  <td className="mono">{data.verdict_eval.n - data.verdict_eval.twinge.hollow_proven}/{data.verdict_eval.n} · {pct(data.verdict_eval.twinge.tnr)}</td>
+                  <td className="mono">{data.verdict_eval.twinge.real_pinned}/{data.verdict_eval.n} · {pct(data.verdict_eval.twinge.tpr)}</td>
+                  <td className="mono">{data.verdict_eval.n - data.verdict_eval.twinge.hollow_pinned}/{data.verdict_eval.n} · {pct(data.verdict_eval.twinge.tnr)}</td>
                   <td className="mono">{pct(data.verdict_eval.twinge.balanced_accuracy)}</td>
                 </tr>
                 <tr>

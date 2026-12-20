@@ -87,7 +87,8 @@ def main() -> int:
     if verdict_eval:
         tw = verdict_eval.get("twinge", {})
         jg = verdict_eval.get("judge", {})
-        lines.append(f"Verdict check on {verdict_eval['n']} pull requests, each run as merged and as a hollowed twin (assertions removed from the PR's new tests): Twinge said PROVEN on {tw.get('real_proven')}/{verdict_eval['n']} real pull requests and on {tw.get('hollow_proven')}/{verdict_eval['n']} hollowed twins (balanced accuracy {tw.get('balanced_accuracy', 0) * 100:.0f}%). A one-prompt LLM judge on the same pairs: {jg.get('real_proven_or_partial')}/{verdict_eval['n']} real and {jg.get('hollow_proven_or_partial')}/{verdict_eval['n']} hollowed called proven or partial (balanced accuracy {jg.get('balanced_accuracy', 0) * 100:.0f}%).")
+        n = verdict_eval["n"]
+        lines.append(f"Verdict check on {n} pull requests, each run as merged and as a hollowed twin (assertions removed from the PR's new tests). Twinge found a test that pins the change in {tw.get('real_pinned')}/{n} real pull requests and in {tw.get('hollow_pinned')}/{n} hollowed twins (balanced accuracy {tw.get('balanced_accuracy', 0) * 100:.0f}%). A one-prompt LLM judge reading the same diffs called the tests proven or partial on {jg.get('real_proven_or_partial')}/{n} real and {jg.get('hollow_proven_or_partial')}/{n} hollowed (balanced accuracy {jg.get('balanced_accuracy', 0) * 100:.0f}%).")
         lines.append("")
     if field:
         lines.append(f"Field finding: **{field['hollow']} of {field['total']} tests added by recent merged pull requests pass on the old code too ({field['rate'] * 100:.0f}%)** — hollow unless the PR is a refactor or only exercises a new API (counted separately).")

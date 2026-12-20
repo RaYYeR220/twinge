@@ -160,7 +160,7 @@ def eval_item(item: dict, repos_dir: Path, env_root: Path, options: EngineOption
         jr = asyncio.run(judge(llm, item, repo, files, test_diff, "judge_real"))
         out["judge_real"] = jr["verdict"]
         # judge the hollowed tests: diff between base tests and hollowed tests
-        hollow_diff = subprocess.run(["git", "-C", str(repo.path), "diff", "--no-color", "-U3", base, hollow_sha, "--", *[fd.path for fd in files if fd.is_test]], capture_output=True, text=True).stdout[:12000]
+        hollow_diff = subprocess.run(["git", "-C", str(repo.path), "diff", "--no-color", "-U3", base, hollow_sha, "--", *[fd.path for fd in files if fd.is_test]], capture_output=True, text=True, encoding="utf-8", errors="replace").stdout[:12000]
         src_diff = repo.git("diff", "--no-color", "-U3", base, head, "--", *[fd.path for fd in files if fd.is_source])[:14000]
         payload, res = asyncio.run(llm.complete_json(JUDGE_SYSTEM, JUDGE_USER.format(title=item["title"][:200], diff=src_diff, tests=hollow_diff[:10000]), purpose="judge_hollow", max_tokens=3000))
         v = str((payload or {}).get("verdict", "")).lower() if isinstance(payload, dict) else ""
@@ -216,18 +216,22 @@ def main() -> int:
         print(f"[{i + 1}/{len(ds)}] {key} real={r.get('twinge_real')} hollow={r.get('twinge_hollow')} judge_real={r.get('judge_real')} judge_hollow={r.get('judge_hollow')} {r.get('seconds')}s {r.get('error', '')}", flush=True)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(json.dumps(results, indent=1), encoding="utf-8")
-    ok = [r for r in results if r.get("ok")]
+    ok = [r for r in results if r.get("ok") and r.get("judge_real") in ("proven", "partial", "unproven") and r.get("judge_hollow") in ("proven", "partial", "unproven")]
     n = len(ok) or 1
-    tw_real_proven = sum(1 for r in ok if r.get("twinge_real") == "PROVEN")
-    tw_hollow_proven = sum(1 for r in ok if r.get("twinge_hollow") == "PROVEN")
-    tw_hollow_unproven = sum(1 for r in ok if r.get("twinge_hollow") == "UNPROVEN")
-    j_real_proven = sum(1 for r in ok if r.get("judge_real") in ("proven", "partial"))
-    j_hollow_proven = sum(1 for r in ok if r.get("judge_hollow") in ("proven", "partial"))
+    # Twinge's signal: does at least one of the PR's own tests fail on the old code with a behaviour failure?
+    tw_real_yes = sum(1 for r in ok if (r.get("real_distinguishing") or 0) > 0)
+    tw_hollow_yes = sum(1 for r in ok if (r.get("hollow_distinguishing") or 0) > 0)
+    j_real_yes = sum(1 for r in ok if r.get("judge_real") in ("proven", "partial"))
+    j_hollow_yes = sum(1 for r in ok if r.get("judge_hollow") in ("proven", "partial"))
     summary = {
         "n": len(ok),
-        "twinge": {"real_proven": tw_real_proven, "hollow_proven": tw_hollow_proven, "hollow_unproven": tw_hollow_unproven, "tpr": round(tw_real_proven / n, 4), "tnr": round(1 - tw_hollow_proven / n, 4), "balanced_accuracy": round((tw_real_proven / n + (1 - tw_hollow_proven / n)) / 2, 4)},
-        "judge": {"real_proven_or_partial": j_real_proven, "hollow_proven_or_partial": j_hollow_proven, "tpr": round(j_real_proven / n, 4), "tnr": round(1 - j_hollow_proven / n, 4), "balanced_accuracy": round((j_real_proven / n + (1 - j_hollow_proven / n)) / 2, 4)},
+        "twinge": {"real_pinned": tw_real_yes, "hollow_pinned": tw_hollow_yes, "tpr": round(tw_real_yes / n, 4), "tnr": round(1 - tw_hollow_yes / n, 4), "balanced_accuracy": round((tw_real_yes / n + 1 - tw_hollow_yes / n) / 2, 4), "real_verdicts": {}, "hollow_verdicts": {}},
+        "judge": {"real_proven_or_partial": j_real_yes, "hollow_proven_or_partial": j_hollow_yes, "tpr": round(j_real_yes / n, 4), "tnr": round(1 - j_hollow_yes / n, 4), "balanced_accuracy": round((j_real_yes / n + 1 - j_hollow_yes / n) / 2, 4)},
     }
+    for r in ok:
+        for side in ("real", "hollow"):
+            lab = r.get(f"twinge_{side}")
+            summary["twinge"][f"{side}_verdicts"][lab] = summary["twinge"][f"{side}_verdicts"].get(lab, 0) + 1
     out_path.with_name(out_path.stem + ".summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))
     return 0

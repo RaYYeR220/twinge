@@ -279,5 +279,594 @@
    ]
   },
   "seconds": 147.0
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 720,
+  "title": "tracebacks: Handle ExceptionGroup",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 3,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 20,
+  "mutants_survived": 0,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.19622,
+   "latency_s": 221.76,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.075959,
+     "completion_tokens": 48848,
+     "latency_s": 55.28
+    },
+    "glm-5p3": {
+     "calls": 4,
+     "cost_usd": 0.120261,
+     "completion_tokens": 25968,
+     "latency_s": 166.47
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 406.2
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 724,
+  "title": "fix ExceptionPrettyPrinter custom formatter support",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 5,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 5,
+  "routing": {
+   "calls": 16,
+   "ok": 16,
+   "cost_usd": 0.227743,
+   "latency_s": 237.13,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 14,
+     "cost_usd": 0.121819,
+     "completion_tokens": 78178,
+     "latency_s": 84.31
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.105924,
+     "completion_tokens": 23812,
+     "latency_s": 152.81
+    }
+   }
+  },
+  "heldout": {
+   "total": 4,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 330.0
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 728,
+  "title": "Add processors param to capture_logs()",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 4,
+  "suggested_fail_probe": 4,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 2,
+  "routing": {
+   "calls": 12,
+   "ok": 12,
+   "cost_usd": 0.106413,
+   "latency_s": 87.7,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.079645,
+     "completion_tokens": 51148,
+     "latency_s": 50.0
+    },
+    "glm-5p3-flash": {
+     "calls": 1,
+     "cost_usd": 0.000434,
+     "completion_tokens": 426,
+     "latency_s": 3.95
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.026334,
+     "completion_tokens": 5918,
+     "latency_s": 33.75
+    }
+   }
+  },
+  "heldout": {
+   "total": 2,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 166.5
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 741,
+  "title": "refactor: extract styles configuration to separate method",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 7,
+  "routing": {
+   "calls": 12,
+   "ok": 12,
+   "cost_usd": 0.06619,
+   "latency_s": 41.92,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 11,
+     "cost_usd": 0.064324,
+     "completion_tokens": 39508,
+     "latency_s": 40.03
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.001866,
+     "completion_tokens": 262,
+     "latency_s": 1.89
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 127.5
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 747,
+  "title": "MaybeTimeStamper: Fix custom keys always being overwritten",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 4,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 4,
+  "routing": {
+   "calls": 18,
+   "ok": 18,
+   "cost_usd": 0.218507,
+   "latency_s": 170.1,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 15,
+     "cost_usd": 0.13846,
+     "completion_tokens": 89273,
+     "latency_s": 79.18
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.080047,
+     "completion_tokens": 17477,
+     "latency_s": 90.93
+    }
+   }
+  },
+  "heldout": {
+   "total": 1,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotIn->In",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 235.8
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 748,
+  "title": "Add support for dict-based interpolation in native loggers",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 4,
+  "routing": {
+   "calls": 10,
+   "ok": 10,
+   "cost_usd": 0.072762,
+   "latency_s": 62.11,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.048087,
+     "completion_tokens": 29445,
+     "latency_s": 28.96
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.024675,
+     "completion_tokens": 5314,
+     "latency_s": 33.16
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 119.6
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 749,
+  "title": "Improve ConsoleRenderer ergonomics",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 12,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.029169,
+   "latency_s": 20.98,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 9,
+     "cost_usd": 0.029169,
+     "completion_tokens": 16736,
+     "latency_s": 20.98
+    }
+   }
+  },
+  "heldout": {
+   "total": 6,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 83.5
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 756,
+  "title": "Allow setting sort_keys on current ConsoleRenderer",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 12,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.023326,
+   "latency_s": 18.65,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 9,
+     "cost_usd": 0.023326,
+     "completion_tokens": 13396,
+     "latency_s": 18.65
+    }
+   }
+  },
+  "heldout": {
+   "total": 2,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 79.8
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 757,
+  "title": "dev: allow columns to be got and set",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 3,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 0,
+  "mutants_survived": 0,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.161892,
+   "latency_s": 160.14,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 6,
+     "cost_usd": 0.051105,
+     "completion_tokens": 32875,
+     "latency_s": 29.92
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.110787,
+     "completion_tokens": 24097,
+     "latency_s": 130.22
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotEq->Eq",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 196.2
  }
 ]
