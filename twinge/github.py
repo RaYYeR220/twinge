@@ -175,7 +175,14 @@ def render_review(report: dict) -> dict:
     sc = report.get("step_c", {})
     sugg = sc.get("suggestions") or []
     if sugg:
-        lines.append(f"**Missing tests**: {len(sugg)} verified test{'s' if len(sugg) != 1 else ''} suggested below. Each one was run: it passes on this PR three times and fails when the planted bug is applied.")
+        n_mut = len([s for s in sugg if s.get("basis", "kills-mutant") == "kills-mutant"])
+        n_diff = len(sugg) - n_mut
+        parts = []
+        if n_mut:
+            parts.append(f"{n_mut} that fail when a planted bug is applied")
+        if n_diff:
+            parts.append(f"{n_diff} that fail on the old code (no test in this PR distinguishes the change)")
+        lines.append(f"**Missing tests**: {len(sugg)} verified test{'s' if len(sugg) != 1 else ''} suggested below — " + "; ".join(parts) + ". Each one was run on this PR three times before being kept.")
         lines.append("")
     rt = report.get("routing", {}).get("summary", {})
     if rt:
@@ -184,12 +191,16 @@ def render_review(report: dict) -> dict:
         lines.append(f"<sub>Routed by Fireworks Nexus Auto: {models}. {timing:.0f}s total, ${rt.get('cost_usd', 0):.4f}.</sub>")
     comments: list[dict] = []
     for s in sugg:
+        if s.get("basis") == "distinguishes-change":
+            text = "Twinge: no test in this pull request fails when the change is reverted. This test pins the change itself. Verified: passes on this PR 3×, fails on the old code."
+        else:
+            text = f"Twinge: this test pins a behaviour nothing in the suite checked (planted bug `{s['target_mutant']}` survived). Verified: passes on this PR 3×, fails with the bug applied."
         comments.append(
             {
                 "path": s["file"],
                 "line": s.get("insert_after_line") or 1,
                 "side": "RIGHT",
-                "body": f"Twinge: this test pins a behaviour nothing in the suite checked (planted bug `{s['target_mutant']}` survived). Verified: passes on this PR 3×, fails with the bug applied.\n\n{s['suggestion_block']}",
+                "body": f"{text}\n\n{s['suggestion_block']}",
             }
         )
     return {"title": VERDICT_TITLES.get(label, "Twinge report"), "body": "\n".join(lines), "comments": comments}

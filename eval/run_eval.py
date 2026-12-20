@@ -139,6 +139,7 @@ def _clean(code: str) -> str:
 
 async def naive_arm(item: dict, repos_dir: Path, env_root: Path, llm: LLMClient, timeout: int = 90, heldout_limit: int = 8) -> dict:
     t0 = time.perf_counter()
+    spent_before = llm.budget.spent_usd
     work = Path(tempfile.mkdtemp(prefix="twinge-naive-"))
     res: dict = {"repo": item["repo"], "pr": item["number"], "title": item["title"], "arm": "naive", "ok": False}
     try:
@@ -217,7 +218,7 @@ async def naive_arm(item: dict, repos_dir: Path, env_root: Path, llm: LLMClient,
             pass
         shutil.rmtree(work, ignore_errors=True)
         res["seconds"] = round(time.perf_counter() - t0, 1)
-        res["cost_usd"] = round(llm.budget.spent_usd, 6)
+        res["cost_usd"] = round(max(0.0, llm.budget.spent_usd - spent_before), 6)
     return res
 
 

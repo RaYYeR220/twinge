@@ -37,6 +37,9 @@ What Twinge does not do, what it gets wrong, and where the evaluation is weaker 
 - Held-out mutants are rule-based operator mutants on the changed functions, generated without a language model, limited to 8 per pull request. Many pull requests have zero eligible operators, so the held-out denominator is small.
 - Both arms use the same model setting (Fireworks Nexus Auto). When a routed call truncates or fails on a structured reply, the client retries once on a pinned open model (`glm-latest`); the routing ledger in every report shows which model served each call.
 - The naive arm gets one prompt with the source diff, up to 5 tests, and keeps the ones that pass on the head. The Twinge arm writes at most 6 tests per pull request. The comparison is of the kept tests each arm produced, per pull request.
+- In the missing-test task the Twinge arm runs on the pull request with its test changes reverted (head source, base tests). When the base tests already catch every planted bug, Twinge suggests nothing for that pull request, while the naive arm still writes up to five tests; that is why the naive arm catches the real bug on some pull requests where Twinge proposes nothing.
+- A field measurement of how often tests added by recent merged pull requests pass on the old code too was run (`eval/field.py`) and **not reported**: on a 60-PR sample, 210 of 340 test functions could not be evaluated reliably (their head run was not verified), so the share would have been computed on a biased subset. The script stays in the repository for anyone who wants to fix and rerun it.
+- The naive arm occasionally returns no parseable tests in one shot (counted as errors and excluded from its n); Twinge's structured calls fall back to a pinned model, so its runs have no such errors.
 
 ## Security of the hosted demo
 

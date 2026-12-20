@@ -53,6 +53,10 @@ def make_fake_llm():
             content = {"judgments": [{"id": "m2", "equivalent": "no", "reason": "different return for negative input"}]}
         elif "A mutant survived" in user:
             content = SUGGESTED
+        elif "No test in this pull request fails" in user:
+            content = {"tests": [{"test_name": "test_discount_caps_at_full", "code": "def test_discount_caps_at_full():\n    from calc.calc import discount\n    assert discount(100, 150) == 0\n"}]}
+        elif "did not meet the requirement" in user and "old code" in user:
+            content = {"test_name": "test_discount_caps_at_full", "code": "def test_discount_caps_at_full():\n    from calc.calc import discount\n    assert discount(100, 150) == 0\n"}
         elif "did not meet the requirement" in user:
             content = SUGGESTED
         else:
@@ -115,3 +119,37 @@ def test_engine_end_to_end_on_fixture(tmp_path):
     assert routing["summary"]["by_model"]["fake-model"]["calls"] >= 4
     assert report["timing"]["total"] > 0
     assert any(e.get("stage") == "verdict" for e in events)
+
+
+HOLLOW_TEST = """from calc.calc import add, discount
+
+
+def test_add():
+    assert add(2, 3) == 5
+
+
+def test_discount_returns_number():
+    assert isinstance(discount(100, 150), (int, float))
+"""
+
+
+def test_engine_writes_change_pinning_test_when_pr_tests_are_hollow(tmp_path):
+    import subprocess
+
+    repo, base, head = make_repo(tmp_path)
+    r = repo.path
+    subprocess.run(["git", "-C", str(r), "checkout", "-q", "pr"], check=True)
+    (r / "tests" / "test_calc.py").write_text(HOLLOW_TEST, encoding="utf-8")
+    subprocess.run(["git", "-C", str(r), "-c", "user.name=T", "-c", "user.email=t@e.x", "commit", "-qam", "hollow tests only"], check=True)
+    hollow_head = subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    target = Target(kind="local", repo_path=str(r), base_ref=base, head_ref=hollow_head, title="Cap discount percentage")
+    options = EngineOptions(env_cache=str(tmp_path / "envcache"), workdir=str(tmp_path / "work"), mutants=5, max_suggested=3, workers=2, llm=make_fake_llm())
+    report = run(target, options)
+    kinds = {t["kind"] for t in report["step_a"]["tests"]}
+    assert "distinguishing" not in kinds and "hollow" in kinds
+    sc = report["step_c"]
+    assert sc["diff_tests"] >= 1
+    diff_sugg = [s for s in sc["suggestions"] if s["basis"] == "distinguishes-change"]
+    assert diff_sugg and diff_sugg[0]["test_name"] == "test_discount_caps_at_full"
+    assert diff_sugg[0]["fails_on_probe"] is True and diff_sugg[0]["passes_head_runs"] == 3
+    assert "```suggestion" in diff_sugg[0]["suggestion_block"]

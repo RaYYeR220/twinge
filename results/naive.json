@@ -39,7 +39,7 @@
    ]
   },
   "seconds": 36.1,
-  "cost_usd": 2.14496
+  "cost_usd": 0.061824
  },
  {
   "repo": "arrow-py_arrow",
@@ -65,7 +65,7 @@
    "details": []
   },
   "seconds": 18.8,
-  "cost_usd": 2.149171
+  "cost_usd": 0.061824
  },
  {
   "repo": "arrow-py_arrow",
@@ -85,7 +85,7 @@
    "details": []
   },
   "seconds": 13.6,
-  "cost_usd": 2.153726
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -152,7 +152,7 @@
    ]
   },
   "seconds": 37.8,
-  "cost_usd": 2.155538
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -215,7 +215,7 @@
    ]
   },
   "seconds": 21.1,
-  "cost_usd": 2.160404
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -279,7 +279,7 @@
    ]
   },
   "seconds": 46.4,
-  "cost_usd": 2.171145
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -326,7 +326,7 @@
    ]
   },
   "seconds": 36.5,
-  "cost_usd": 2.184117
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -346,7 +346,7 @@
    "details": []
   },
   "seconds": 15.8,
-  "cost_usd": 2.191563
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -413,7 +413,7 @@
    ]
   },
   "seconds": 25.2,
-  "cost_usd": 2.197976
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -445,7 +445,7 @@
    ]
   },
   "seconds": 16.1,
-  "cost_usd": 2.202413
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -465,7 +465,7 @@
    "details": []
   },
   "seconds": 24.8,
-  "cost_usd": 2.227549
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -522,7 +522,7 @@
    ]
   },
   "seconds": 31.0,
-  "cost_usd": 2.232166
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -558,7 +558,7 @@
    ]
   },
   "seconds": 13.5,
-  "cost_usd": 2.233761
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -625,7 +625,7 @@
    ]
   },
   "seconds": 40.9,
-  "cost_usd": 2.250897
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -692,7 +692,7 @@
    ]
   },
   "seconds": 58.0,
-  "cost_usd": 2.266259
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -759,7 +759,7 @@
    ]
   },
   "seconds": 26.5,
-  "cost_usd": 2.345044
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -825,7 +825,7 @@
    ]
   },
   "seconds": 48.8,
-  "cost_usd": 2.382004
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -849,7 +849,7 @@
    "details": []
   },
   "seconds": 11.9,
-  "cost_usd": 2.387283
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -887,7 +887,7 @@
    ]
   },
   "seconds": 34.6,
-  "cost_usd": 2.404829
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -924,7 +924,7 @@
    ]
   },
   "seconds": 42.5,
-  "cost_usd": 2.409356
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -944,7 +944,7 @@
    "details": []
   },
   "seconds": 81.8,
-  "cost_usd": 2.479545
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1011,7 +1011,7 @@
    ]
   },
   "seconds": 20.0,
-  "cost_usd": 2.486722
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1078,7 +1078,7 @@
    ]
   },
   "seconds": 26.8,
-  "cost_usd": 2.495069
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1145,7 +1145,7 @@
    ]
   },
   "seconds": 56.6,
-  "cost_usd": 2.743915
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1212,7 +1212,7 @@
    ]
   },
   "seconds": 93.9,
-  "cost_usd": 2.793968
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1279,7 +1279,7 @@
    ]
   },
   "seconds": 27.1,
-  "cost_usd": 2.799331
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1341,7 +1341,7 @@
    ]
   },
   "seconds": 25.9,
-  "cost_usd": 2.800471
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1408,7 +1408,7 @@
    ]
   },
   "seconds": 27.8,
-  "cost_usd": 2.806583
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1475,7 +1475,7 @@
    ]
   },
   "seconds": 32.6,
-  "cost_usd": 2.812245
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1512,7 +1512,7 @@
    ]
   },
   "seconds": 34.1,
-  "cost_usd": 2.817646
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1579,7 +1579,7 @@
    ]
   },
   "seconds": 111.6,
-  "cost_usd": 2.821502
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1646,7 +1646,7 @@
    ]
   },
   "seconds": 51.9,
-  "cost_usd": 2.823492
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1666,7 +1666,7 @@
    "details": []
   },
   "seconds": 30.3,
-  "cost_usd": 2.9782
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1732,7 +1732,7 @@
    ]
   },
   "seconds": 34.7,
-  "cost_usd": 2.984816
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1752,7 +1752,7 @@
    "details": []
   },
   "seconds": 13.6,
-  "cost_usd": 2.993309
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1819,7 +1819,7 @@
    ]
   },
   "seconds": 25.4,
-  "cost_usd": 2.999326
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1839,7 +1839,7 @@
    "details": []
   },
   "seconds": 69.5,
-  "cost_usd": 3.048681
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1885,7 +1885,7 @@
    ]
   },
   "seconds": 25.8,
-  "cost_usd": 3.051399
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1911,7 +1911,7 @@
    "details": []
   },
   "seconds": 18.1,
-  "cost_usd": 3.061103
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -1977,7 +1977,7 @@
    ]
   },
   "seconds": 89.8,
-  "cost_usd": 3.142792
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -2041,7 +2041,7 @@
    ]
   },
   "seconds": 66.6,
-  "cost_usd": 3.167505
+  "cost_usd": 0.061824
  },
  {
   "repo": "more-itertools_more-itertools",
@@ -2108,7 +2108,7 @@
    ]
   },
   "seconds": 40.1,
-  "cost_usd": 3.171678
+  "cost_usd": 0.061824
  },
  {
   "repo": "more-itertools_more-itertools",
@@ -2175,7 +2175,7 @@
    ]
   },
   "seconds": 37.8,
-  "cost_usd": 3.173231
+  "cost_usd": 0.061824
  },
  {
   "repo": "more-itertools_more-itertools",
@@ -2242,7 +2242,7 @@
    ]
   },
   "seconds": 34.7,
-  "cost_usd": 3.184709
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2309,7 +2309,7 @@
    ]
   },
   "seconds": 57.5,
-  "cost_usd": 3.199879
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2376,7 +2376,7 @@
    ]
   },
   "seconds": 147.5,
-  "cost_usd": 3.300851
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2443,7 +2443,7 @@
    ]
   },
   "seconds": 44.5,
-  "cost_usd": 3.38983
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2510,7 +2510,7 @@
    ]
   },
   "seconds": 51.0,
-  "cost_usd": 3.477623
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2530,7 +2530,7 @@
    "details": []
   },
   "seconds": 26.4,
-  "cost_usd": 3.567834
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2550,7 +2550,7 @@
    "details": []
   },
   "seconds": 38.0,
-  "cost_usd": 3.59144
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2617,7 +2617,7 @@
    ]
   },
   "seconds": 45.2,
-  "cost_usd": 3.615205
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2642,7 +2642,7 @@
    "details": []
   },
   "seconds": 35.8,
-  "cost_usd": 3.644489
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2662,7 +2662,7 @@
    "details": []
   },
   "seconds": 21.3,
-  "cost_usd": 3.656336
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2699,7 +2699,7 @@
    ]
   },
   "seconds": 22.8,
-  "cost_usd": 3.668723
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2719,7 +2719,7 @@
    "details": []
   },
   "seconds": 45.4,
-  "cost_usd": 3.709192
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2750,7 +2750,7 @@
    ]
   },
   "seconds": 34.2,
-  "cost_usd": 3.712682
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2817,7 +2817,7 @@
    ]
   },
   "seconds": 87.5,
-  "cost_usd": 3.878656
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2859,7 +2859,7 @@
    ]
   },
   "seconds": 38.3,
-  "cost_usd": 3.883149
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2879,7 +2879,7 @@
    "details": []
   },
   "seconds": 42.5,
-  "cost_usd": 3.912647
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2911,7 +2911,7 @@
    ]
   },
   "seconds": 33.6,
-  "cost_usd": 3.923929
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2968,7 +2968,7 @@
    ]
   },
   "seconds": 43.8,
-  "cost_usd": 3.927771
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -2988,7 +2988,7 @@
    "details": []
   },
   "seconds": 25.1,
-  "cost_usd": 3.94279
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -3054,7 +3054,7 @@
    ]
   },
   "seconds": 60.8,
-  "cost_usd": 4.085829
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -3120,7 +3120,7 @@
    ]
   },
   "seconds": 42.5,
-  "cost_usd": 4.172396
+  "cost_usd": 0.061824
  },
  {
   "repo": "hynek_structlog",
@@ -3187,7 +3187,7 @@
    ]
   },
   "seconds": 117.7,
-  "cost_usd": 10.390606
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -3198,7 +3198,7 @@
   "generated": 0,
   "error": "model returned no tests",
   "seconds": 64.8,
-  "cost_usd": 10.461701
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -3209,7 +3209,7 @@
   "generated": 0,
   "error": "model returned no tests",
   "seconds": 125.7,
-  "cost_usd": 10.567513
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -3276,7 +3276,7 @@
    ]
   },
   "seconds": 97.8,
-  "cost_usd": 10.651827
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -3343,7 +3343,7 @@
    ]
   },
   "seconds": 17.4,
-  "cost_usd": 10.657093
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -3409,7 +3409,7 @@
    ]
   },
   "seconds": 16.7,
-  "cost_usd": 10.665834
+  "cost_usd": 0.061824
  },
  {
   "repo": "mahmoud_boltons",
@@ -3420,7 +3420,7 @@
   "generated": 0,
   "error": "model returned no tests",
   "seconds": 66.1,
-  "cost_usd": 10.73708
+  "cost_usd": 0.061824
  },
  {
   "repo": "python-poetry_tomlkit",
@@ -3431,6 +3431,313 @@
   "generated": 0,
   "error": "model returned no tests",
   "seconds": 128.7,
-  "cost_usd": 10.842875
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 581,
+  "title": "Keep single-line array bracket off a trailing comment line",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 80.0,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 617,
+  "title": "Sort parsed documents recursively with sort_keys",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 73.6,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 664,
+  "title": "Keep an emptied dotted key inside an inline table",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 75.1,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 699,
+  "title": "Track new keys in out-of-order table proxies",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 79.2,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 702,
+  "title": "Fix out-of-order super-table ordering when separated by AoT",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 72.4,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 705,
+  "title": "Reject forbidden control characters in generated comments",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 3,
+  "kept_names": [
+   "test_validate_comment_allowed_and_forbidden_characters",
+   "test_comment_api_renders_multiline_and_validates_controls",
+   "test_item_comment_validates_control_characters_and_line_breaks"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 0,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 38.6,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 710,
+  "title": "Allow table setdefault calls without an explicit default",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 0,
+  "kept_names": [],
+  "catch_real_bug": false,
+  "hollow_kept": 0,
+  "kept_failed_on_probe": 0,
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 28.5,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 712,
+  "title": "Reject non-table array-of-tables assignments before mutation",
+  "arm": "naive",
+  "ok": true,
+  "generated": 4,
+  "kept": 4,
+  "kept_names": [
+   "test_aot_setitem_int_rejects_non_table_and_preserves_existing",
+   "test_aot_setitem_slice_rejects_non_table_and_preserves_state",
+   "test_aot_setitem_slice_accepts_tables",
+   "test_aot_setitem_int_accepts_table"
+  ],
+  "kept_failed_on_probe": 2,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 2,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 24.3,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 716,
+  "title": "fix: implement __deepcopy__ on Container and Table to avoid RecursionError (#714)",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 77.6,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 717,
+  "title": "fix: support out-of-order table header after dotted keys (#632)",
+  "arm": "naive",
+  "ok": false,
+  "generated": 0,
+  "error": "model returned no tests",
+  "seconds": 84.0,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 726,
+  "title": "fix: write the underlying characters of str subclasses in dumps()",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_escape_string_uses_underlying_chars_of_str_subclass",
+   "test_escape_string_does_not_call_overridden_str_on_subclass",
+   "test_escape_string_subclass_without_escapes_returns_plain_str",
+   "test_escape_string_plain_str_unchanged",
+   "test_escape_string_subclass_with_escape_sequences_still_escapes_underlying_chars"
+  ],
+  "kept_failed_on_probe": 3,
+  "hollow_kept": 2,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 3,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 34.7,
+  "cost_usd": 0.061824
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 728,
+  "title": "Reject non-ASCII digits in numbers",
+  "arm": "naive",
+  "ok": true,
+  "generated": 5,
+  "kept": 5,
+  "kept_names": [
+   "test_non_ascii_digits_in_integer_are_rejected",
+   "test_non_ascii_digits_in_float_are_rejected",
+   "test_ascii_numbers_still_parse",
+   "test_mixed_ascii_and_non_ascii_digits_are_rejected",
+   "test_non_ascii_digits_in_string_are_allowed"
+  ],
+  "kept_failed_on_probe": 1,
+  "hollow_kept": 4,
+  "catch_real_bug": true,
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "In->NotIn",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 51.8,
+  "cost_usd": 0.061824
  }
 ]

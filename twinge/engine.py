@@ -21,7 +21,7 @@ from .mutants import generate_mutants, judge_equivalence
 from .repo import Repo, make_probe_tree
 from .step_a import StepAResult, run_step_a
 from .step_b import StepBResult, run_step_b
-from .step_c import SuggestedTest, write_missing_tests
+from .step_c import SuggestedTest, write_diff_directed_tests, write_missing_tests
 from .tests_ast import TestDelta, new_or_modified_tests
 from .verdict import Verdict, compute_verdict
 
@@ -61,6 +61,7 @@ class EngineOptions:
     timeout_suite: int = 180
     timeout_test: int = 90
     step_c_budget_s: float = 300.0
+    diff_tests: int = 3  # change-pinning tests when no PR test distinguishes the change
     timeout_mutant: int = 120
     workers: int = 4
     fast_suite_threshold_s: float = 60.0
@@ -472,9 +473,45 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                 )
                 timing["step_c"] = round(time.perf_counter() - t0, 2)
                 stage("step_c", "done", seconds=timing["step_c"], **stats)
+        # Change-pinning tests: when no test in the pull request distinguishes the change
+        # (hollow or absent tests), write tests that pass on the PR and fail on the old code.
+        diff_stats: dict = {}
+        pr_tests_pin_change = any(t.distinguishes for t in step_a.tests)
+        if env_ok and options.write_tests and options.diff_tests > 0 and not pr_tests_pin_change and len(suggestions) < options.max_suggested:
+            anchor = find_anchor_test_file(head_tree, source_files, [fd.path for fd in test_files])
+            if anchor:
+                stage("step_c_diff", "start")
+                t0 = time.perf_counter()
+                src_paths = [fd.path for fd in source_files]
+                source_diff = repo.git("diff", "--no-color", "-U3", base_sha, head_sha, "--", *src_paths)[:18000] if src_paths else ""
+                diff_tests, diff_stats = asyncio.run(
+                    write_diff_directed_tests(
+                        llm,
+                        python,
+                        head_tree,
+                        probe_tree,
+                        workdir / "copies",
+                        source_diff,
+                        target.title,
+                        target.body,
+                        anchor,
+                        max_tests=min(options.diff_tests, options.max_suggested - len(suggestions)),
+                        timeout=options.timeout_test,
+                        log=log,
+                        added_names=added_names(source_files),
+                        id_start=len(suggestions) + 1,
+                        budget_s=min(240.0, options.step_c_budget_s),
+                    )
+                )
+                timing["step_c_diff"] = round(time.perf_counter() - t0, 2)
+                suggestions = suggestions + diff_tests
+                stage("step_c_diff", "done", seconds=timing["step_c_diff"], **diff_stats)
         report["step_c"] = {
             "ran": bool(suggestions) or (step_b is not None and step_b.survivors and options.write_tests),
             "verified": len(suggestions),
+            "mutant_tests": len([s for s in suggestions if s.basis == "kills-mutant"]),
+            "diff_tests": len([s for s in suggestions if s.basis == "distinguishes-change"]),
+            "diff_stats": diff_stats,
             "suggestions": [s.as_dict() for s in suggestions],
         }
 

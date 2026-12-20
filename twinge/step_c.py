@@ -19,7 +19,7 @@ from pathlib import Path
 from .envs import PytestRun, collection_error_text, run_pytest, tree_pythonpath
 from .llm import LLMClient
 from .mutants import Mutant, apply_mutant_to_text
-from .prompts import REPAIR_SYSTEM, REPAIR_USER, WRITE_TEST_SYSTEM, WRITE_TEST_USER
+from .prompts import REPAIR_DIFF_SYSTEM, REPAIR_DIFF_USER, REPAIR_SYSTEM, REPAIR_USER, WRITE_DIFF_SYSTEM, WRITE_DIFF_USER, WRITE_TEST_SYSTEM, WRITE_TEST_USER
 
 IGNORE = shutil.ignore_patterns(".git", ".venv", "venv", "__pycache__", ".pytest_cache", "node_modules", ".mypy_cache", ".tox")
 
@@ -32,6 +32,7 @@ class SuggestedTest:
     code: str
     test_name: str
     target_mutant: str
+    basis: str = "kills-mutant"  # kills-mutant | distinguishes-change
     passes_head_runs: int = 0
     fails_target_mutant: bool = False
     fails_on_probe: bool | None = None
@@ -296,3 +297,146 @@ async def write_missing_tests(
     if log:
         log(f"step C: {stats['verified']}/{stats['attempted']} verified in {time.perf_counter() - t0:.1f}s")
     return suggestions, stats
+
+
+def _name_of(code: str, fallback: str) -> str:
+    try:
+        tree = ast.parse(code)
+        for n in tree.body:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test"):
+                return n.name
+    except SyntaxError:
+        pass
+    return fallback
+
+
+async def write_diff_directed_tests(
+    llm: LLMClient,
+    python: str,
+    head_dir: str | Path,
+    probe_dir: str | Path | None,
+    copies_dir: str | Path,
+    source_diff: str,
+    title: str,
+    body: str,
+    anchor_file: str,
+    max_tests: int = 3,
+    timeout: int = 90,
+    max_repairs: int = 2,
+    log=None,
+    added_names: set[str] | None = None,
+    id_start: int = 1,
+    budget_s: float = 240.0,
+) -> tuple[list[SuggestedTest], dict]:
+    """Tests that pin the change itself: pass on the PR head and fail on the old code.
+
+    Used when no test in the pull request distinguishes the change (hollow or absent
+    tests). Every kept test is verified by execution on the probe tree.
+    """
+    from .step_a import classify_probe_failure
+
+    t0 = time.perf_counter()
+    head_dir = Path(head_dir)
+    copies_dir = Path(copies_dir)
+    stats = {"attempted": 0, "verified": 0, "llm_calls": 0}
+    out: list[SuggestedTest] = []
+    if probe_dir is None or max_tests <= 0:
+        return out, stats
+    probe_copy = copies_dir / "stepc_probe_diff"
+    if probe_copy.exists():
+        shutil.rmtree(probe_copy, ignore_errors=True)
+    shutil.copytree(Path(probe_dir), probe_copy, ignore=IGNORE)
+    anchor_path = head_dir / anchor_file
+    anchor_text = anchor_path.read_text(encoding="utf-8") if anchor_path.exists() else ""
+    anchor_last_line = anchor_text.splitlines()[-1] if anchor_text.strip() else ""
+    anchor_dir = str(Path(anchor_file).parent).replace("\\", "/")
+    if anchor_dir == ".":
+        anchor_dir = ""
+    existing_excerpt = anchor_text[-3000:]
+
+    user = WRITE_DIFF_USER.format(n=max_tests, title=title[:200], body=(body or "(none)")[:1500], diff=source_diff[:18000], existing_tests=existing_excerpt)
+    payload, res = await llm.complete_json(WRITE_DIFF_SYSTEM, user, purpose="write_diff_test", max_tokens=16000)
+    stats["llm_calls"] += 1
+    tests = []
+    if res.ok and isinstance(payload, dict) and isinstance(payload.get("tests"), list):
+        tests = [t for t in payload["tests"] if isinstance(t, dict) and t.get("code")][:max_tests]
+    for i, t in enumerate(tests):
+        if time.perf_counter() - t0 > budget_s:
+            break
+        stats["attempted"] += 1
+        sid = f"s{id_start + len(out)}"
+        code = _clean_code(str(t["code"]))
+        test_name = str(t.get("test_name") or "").strip() or _name_of(code, f"test_twinge_{sid}")
+        if f"def {test_name}" not in code:
+            test_name = _name_of(code, test_name)
+        rel_file = f"{anchor_dir}/test_twinge_suggested_{sid}.py" if anchor_dir else f"test_twinge_suggested_{sid}.py"
+        repairs = 0
+        verified = False
+        for attempt in range(max_repairs + 1):
+            for d in (head_dir, probe_copy):
+                target = d / rel_file
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(code, encoding="utf-8")
+            nodeid = f"{rel_file}::{test_name}"
+            head_ok = True
+            for _ in range(3):
+                hr = run_pytest(python, head_dir, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(head_dir)})
+                if hr.status_for(nodeid) != "passed":
+                    head_ok = False
+                    out_tail = hr.output_tail
+                    break
+            if not head_ok:
+                head_status, probe_status = "failed", "not run"
+            else:
+                pr = run_pytest(python, probe_copy, targets=[nodeid], timeout=timeout, env={"PYTHONPATH": tree_pythonpath(probe_copy)})
+                pstatus = pr.status_for(nodeid)
+                reason = pr.reasons.get(nodeid) or ""
+                if pstatus is None and pr.collection_errors:
+                    reason = collection_error_text(pr, rel_file) or "collection error"
+                fails_probe = False
+                if pstatus in ("failed", "error") or (pstatus is None and pr.exit_code != 0):
+                    fails_probe = classify_probe_failure(reason, added_names or set()) != "new_api"
+                head_status = "passed"
+                probe_status = ("failed (good)" if fails_probe else "passed (bad: the test passes on the old code too)") if pstatus is not None or pr.exit_code != 0 else "error"
+                out_tail = pr.output_tail
+                if fails_probe:
+                    verified = True
+                    break
+            if attempt >= max_repairs:
+                break
+            repairs += 1
+            rpayload, rres = await llm.complete_json(REPAIR_DIFF_SYSTEM, REPAIR_DIFF_USER.format(code=code, head_status=head_status, probe_status=probe_status, output=out_tail[-2000:]), purpose="repair_diff_test", max_tokens=16000)
+            stats["llm_calls"] += 1
+            if not rres.ok or not isinstance(rpayload, dict) or not rpayload.get("code"):
+                break
+            code = _clean_code(str(rpayload["code"]))
+            new_name = str(rpayload.get("test_name") or test_name).strip() or test_name
+            if f"def {new_name}" not in code:
+                new_name = _name_of(code, test_name)
+            test_name = new_name
+        if verified:
+            stats["verified"] += 1
+            out.append(
+                SuggestedTest(
+                    id=sid,
+                    file=anchor_file,
+                    insert_after_line=len(anchor_text.splitlines()),
+                    code=code,
+                    test_name=test_name,
+                    target_mutant="",
+                    basis="distinguishes-change",
+                    passes_head_runs=3,
+                    fails_target_mutant=False,
+                    fails_on_probe=True,
+                    repair_rounds=repairs,
+                    verified=True,
+                    suggestion_block=format_suggestion_block(anchor_last_line, code),
+                )
+            )
+            if log:
+                log(f"step C: {sid} verified {test_name} pins the change (passes on PR, fails on old code; repairs={repairs})")
+        elif log:
+            log(f"step C: {sid} not verified (diff-directed)")
+    if log:
+        log(f"step C: {stats['verified']}/{stats['attempted']} diff-directed tests verified in {time.perf_counter() - t0:.1f}s")
+    return out, stats
