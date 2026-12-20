@@ -78,5 +78,165 @@
    ]
   },
   "seconds": 181.4
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 763,
+  "title": "stdlib: add support for stacklevel",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 4,
+  "routing": {
+   "calls": 11,
+   "ok": 11,
+   "cost_usd": 0.234246,
+   "latency_s": 208.36,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 9,
+     "cost_usd": 0.104763,
+     "completion_tokens": 67217,
+     "latency_s": 61.04
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.129483,
+     "completion_tokens": 28637,
+     "latency_s": 147.32
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 351.8
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 786,
+  "title": "Add name attribute to BytesLogger",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 3,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 0,
+  "mutants_survived": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.134188,
+   "latency_s": 139.37,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.008463,
+     "completion_tokens": 5001,
+     "latency_s": 6.46
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.125725,
+     "completion_tokens": 28000,
+     "latency_s": 132.91
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "NotIn->In",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 208.2
  }
 ]

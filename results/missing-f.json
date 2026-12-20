@@ -107,5 +107,91 @@
    ]
   },
   "seconds": 182.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 698,
+  "title": "Pass only supported context to custom encoders",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 1,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 2,
+  "routing": {
+   "calls": 15,
+   "ok": 15,
+   "cost_usd": 0.334378,
+   "latency_s": 345.78,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.161183,
+     "completion_tokens": 105067,
+     "latency_s": 104.2
+    },
+    "glm-5p3": {
+     "calls": 4,
+     "cost_usd": 0.168937,
+     "completion_tokens": 37046,
+     "latency_s": 178.94
+    },
+    "glm-5p3-flash": {
+     "calls": 1,
+     "cost_usd": 0.004258,
+     "completion_tokens": 8339,
+     "latency_s": 62.64
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Eq->NotEq",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 482.3
  }
 ]

@@ -38,7 +38,7 @@ def main() -> int:
     res = Path(args.results)
 
     # Missing-test arm (Twinge with the PR's own test changes removed): head-to-head with naive.
-    missing = dedupe(sum((load(res / f"missing-{s}.json") for s in ("a", "b", "c", "d", "e")), []))
+    missing = dedupe(sum((load(res / f"missing-{s}.json") for s in ("a", "b", "c", "d", "e", "f", "g", "h")), []))
     if missing:
         (res / "twinge_missing.json").write_text(json.dumps(missing, indent=1), encoding="utf-8")
         summ = aggregate(missing, "twinge_missing")
@@ -53,7 +53,7 @@ def main() -> int:
         print("naive:", {k: summ[k] for k in ("n", "errors", "caught_real_bug", "catch_rate", "kept_hollow", "kept_tests", "hollow_rate", "heldout_killed", "heldout_mutants", "heldout_kill_rate", "seconds_median", "cost_usd_per_pr")})
 
     # With-tests arm (the product on real pull requests as opened): verdict distribution.
-    wt = dedupe(load(res / "twinge-a.json") + load(res / "twinge-b.json"))
+    wt = dedupe(sum((load(res / f"withtests-{s}.json") for s in ("a", "b", "c", "d", "e", "f")), []) + load(res / "twinge-a.json") + load(res / "twinge-b.json"))
     if wt:
         (res / "twinge_with_tests.json").write_text(json.dumps(wt, indent=1), encoding="utf-8" if False else "utf-8")
         summ = aggregate(wt, "twinge")

@@ -19,9 +19,11 @@ NOTES = [
     "The benchmark is Python / pytest only, on merged pull requests of 10 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).",
     "A generated test 'catches the real bug' when it passes on the PR head and fails on the old code. The human test is removed before any arm runs.",
     "Held-out mutants are rule-based operator mutants on the changed functions (comparison, arithmetic, boolean, constant flips), generated without a language model and limited to 8 per pull request.",
-    "Both arms call the same model setting (Fireworks Nexus Auto, which served open-weight models only during the runs). Latency and cost include the test runs, not just the model.",
-    "Twinge writes at most 6 tests per pull request; the naive arm writes at most 5. The naive arm gets one prompt with the source diff and no existing tests.",
+    "Both arms call the same model setting (Fireworks Nexus Auto). When a routed call truncates or fails, the client retries once on a pinned open model (glm-latest); latency and cost include the test runs, not just the model.",
+    "Twinge writes at most 6 tests per pull request: tests that kill a surviving planted bug, plus (when no test in the pull request distinguishes the change) up to 3 change-pinning tests that fail on the old code. Every kept test was run on the PR three times; the naive arm writes up to 5 tests from one prompt with the source diff and keeps the ones that pass on the head.",
+    "A Twinge suggestion that passes on the old code too is counted as hollow in the table; it is still verified to kill a planted bug in the changed lines, so it pins behaviour of the change rather than the change itself.",
     "Equivalent mutants are labelled by the model but stay in the raw kill rate; the verdict thresholds use the raw rate.",
+    "The naive arm sometimes returns no parseable tests in one shot (counted as errors, excluded from its n).",
 ]
 
 

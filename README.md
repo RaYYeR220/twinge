@@ -38,9 +38,12 @@ pull request ──► fetch diff, build the test environment (base commit only,
    │          a mutant no test fails on → SURVIVED: behaviour nothing pins down
    │
    ├─ Step C  write the missing tests
-   │          one test per survivor; kept only if it passes on the PR 3× in a row
+   │          for each survivor: a test kept only if it passes on the PR 3× in a row
    │          and fails with that mutant applied (at most 2 repair rounds)
-   │          delivered as GitHub suggestion blocks
+   │          when NO test in the PR distinguishes the change (hollow or absent
+   │          tests): up to 3 change-pinning tests, kept only if they pass on the PR
+   │          3× and fail on the old code with a behaviour failure
+   │          everything is delivered as GitHub suggestion blocks
    │
    └─ Verdict  PROVEN / PARTIAL / UNPROVEN / COULD NOT RUN + kill rate + routing ledger
 ```
@@ -123,7 +126,7 @@ Tools: `check_tests` (run on the current branch), `get_report`, `apply_suggested
 | Path | What |
 |---|---|
 | `twinge/engine.py` | pipeline: fetch → env → step A → step B → step C → verdict → report |
-| `twinge/step_a.py`, `step_b.py`, `step_c.py` | the three steps |
+| `twinge/step_a.py`, `step_b.py`, `step_c.py` | the three steps (step C writes mutant-killing tests and change-pinning tests, each verified by running) |
 | `twinge/mutants.py`, `verdict.py`, `prompts.py` | planted bugs, verdict rules, prompts |
 | `twinge/llm.py` | Fireworks Nexus Auto client, routing ledger, budget guard, fallback on truncation |
 | `twinge/envs.py`, `repo.py`, `diffparse.py`, `tests_ast.py` | environments, git trees, diffs, test discovery |

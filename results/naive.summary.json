@@ -1,0 +1,17 @@
+{
+ "arm": "naive",
+ "n": 73,
+ "errors": 11,
+ "caught_real_bug": 54,
+ "catch_rate": 0.7397,
+ "kept_tests": 266,
+ "kept_hollow": 89,
+ "hollow_rate": 0.3346,
+ "heldout_mutants": 356,
+ "heldout_killed": 156,
+ "heldout_kill_rate": 0.4382,
+ "seconds_median": 34.7,
+ "seconds_mean": 41.7,
+ "cost_usd_per_pr": 0.06182,
+ "verdicts": {}
+}
