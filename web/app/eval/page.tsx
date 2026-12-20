@@ -27,6 +27,11 @@ export default function EvalPage() {
     n?: number;
     arms?: Record<string, Arm> & { twinge_with_tests?: WtArm };
     field?: { n?: number; hollow?: number; total?: number; rate?: number };
+    verdict_eval?: {
+      n: number;
+      twinge: { real_proven: number; hollow_proven: number; hollow_unproven: number; tpr: number; tnr: number; balanced_accuracy: number };
+      judge: { real_proven_or_partial: number; hollow_proven_or_partial: number; tpr: number; tnr: number; balanced_accuracy: number };
+    };
     notes?: string[];
   };
   const arms = data.arms || {};
@@ -123,6 +128,41 @@ export default function EvalPage() {
             <p className="muted" style={{ marginTop: 14 }}>
               {wt.n} pull requests, median {wt.seconds_median} s and ${wt.cost_usd_per_pr.toFixed(4)} per pull request. A suggestion is written only when a planted bug survives the pull request&apos;s own tests; each one was run (passes on the PR 3×, fails with its bug applied).
             </p>
+          </div>
+        </section>
+      )}
+
+      {data.verdict_eval && (
+        <section style={{ marginTop: 40 }}>
+          <h2 className="section">Can Twinge tell real tests from hollow ones?</h2>
+          <p className="muted" style={{ maxWidth: 760 }}>
+            {data.verdict_eval.n} pull requests, each run twice: as merged, and as a hollowed twin (every assertion removed from the PR&apos;s new or modified tests, so they pass with or without the change). Twinge should say PROVEN on the real one and not PROVEN on the twin. A one-prompt LLM judge answers proven / partial / unproven on the same pairs.
+          </p>
+          <div className="card" style={{ marginTop: 16, overflowX: "auto" }}>
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>Judge</th>
+                  <th>PROVEN on real PRs</th>
+                  <th>Not PROVEN on hollow twins</th>
+                  <th>Balanced accuracy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Twinge (execution)</td>
+                  <td className="mono">{data.verdict_eval.twinge.real_proven}/{data.verdict_eval.n} · {pct(data.verdict_eval.twinge.tpr)}</td>
+                  <td className="mono">{data.verdict_eval.n - data.verdict_eval.twinge.hollow_proven}/{data.verdict_eval.n} · {pct(data.verdict_eval.twinge.tnr)}</td>
+                  <td className="mono">{pct(data.verdict_eval.twinge.balanced_accuracy)}</td>
+                </tr>
+                <tr>
+                  <td>One-prompt LLM judge (proven or partial counts as yes)</td>
+                  <td className="mono">{data.verdict_eval.judge.real_proven_or_partial}/{data.verdict_eval.n} · {pct(data.verdict_eval.judge.tpr)}</td>
+                  <td className="mono">{data.verdict_eval.n - data.verdict_eval.judge.hollow_proven_or_partial}/{data.verdict_eval.n} · {pct(data.verdict_eval.judge.tnr)}</td>
+                  <td className="mono">{pct(data.verdict_eval.judge.balanced_accuracy)}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
       )}

@@ -46,6 +46,7 @@ def main() -> int:
     twinge = load(res / "twinge.summary.json")
     with_tests = load(res / "twinge_with_tests.summary.json")
     field = load(res / "field.json")
+    verdict_eval = load(res / "verdict.summary.json")
     arms = {}
     if naive:
         arms["naive"] = naive
@@ -59,6 +60,7 @@ def main() -> int:
         "n": n,
         "arms": arms,
         "field": field,
+        "verdict_eval": verdict_eval,
         "notes": NOTES,
     }
     web = Path(args.web)
@@ -79,6 +81,11 @@ def main() -> int:
         lines.append("")
     if with_tests:
         lines.append(f"On {with_tests['n']} pull requests as opened (their own tests present), Twinge's verdicts: " + ", ".join(f"{k} {v}" for k, v in (with_tests.get("verdicts") or {}).items()) + f". It suggested {with_tests['kept_tests']} verified missing tests; those tests killed {with_tests['heldout_killed']} of {with_tests['heldout_mutants']} held-out mutants. Median {with_tests['seconds_median']} s per pull request.")
+        lines.append("")
+    if verdict_eval:
+        tw = verdict_eval.get("twinge", {})
+        jg = verdict_eval.get("judge", {})
+        lines.append(f"Verdict check on {verdict_eval['n']} pull requests, each run as merged and as a hollowed twin (assertions removed from the PR's new tests): Twinge said PROVEN on {tw.get('real_proven')}/{verdict_eval['n']} real pull requests and on {tw.get('hollow_proven')}/{verdict_eval['n']} hollowed twins (balanced accuracy {tw.get('balanced_accuracy', 0) * 100:.0f}%). A one-prompt LLM judge on the same pairs: {jg.get('real_proven_or_partial')}/{verdict_eval['n']} real and {jg.get('hollow_proven_or_partial')}/{verdict_eval['n']} hollowed called proven or partial (balanced accuracy {jg.get('balanced_accuracy', 0) * 100:.0f}%).")
         lines.append("")
     if field:
         lines.append(f"Field finding: **{field['hollow']} of {field['total']} tests added by recent merged pull requests pass on the old code too ({field['rate'] * 100:.0f}%)** — hollow unless the PR is a refactor or only exercises a new API (counted separately).")

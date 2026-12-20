@@ -1,0 +1,156 @@
+[
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 445,
+  "title": "funcutils: forward target-keyword-only args as keywords in wraps invocations",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 7,
+  "routing": {
+   "calls": 12,
+   "ok": 12,
+   "cost_usd": 0.098852,
+   "latency_s": 72.95,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.068606,
+     "completion_tokens": 42443,
+     "latency_s": 44.09
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.030246,
+     "completion_tokens": 6369,
+     "latency_s": 28.86
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "GtE->Gt",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 218.1
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 450,
+  "title": "mathutils: resolve negative Bits indices",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 8,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.017853,
+   "latency_s": 14.23,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 9,
+     "cost_usd": 0.017853,
+     "completion_tokens": 9340,
+     "latency_s": 14.23
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 6,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 157.2
+ }
+]
