@@ -1,0 +1,690 @@
+[
+ {
+  "repo": "andialbrecht_sqlparse",
+  "pr": 332,
+  "title": "Fix get_real_name for names with more than two dotted parts",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 11,
+   "ok": 11,
+   "cost_usd": 0.432385,
+   "latency_s": 399.36,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 4,
+     "cost_usd": 0.053997,
+     "completion_tokens": 35053,
+     "latency_s": 29.41
+    },
+    "glm-5p3": {
+     "calls": 7,
+     "cost_usd": 0.378388,
+     "completion_tokens": 84703,
+     "latency_s": 369.95
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 454.3
+ },
+ {
+  "repo": "arrow-py_arrow",
+  "pr": 1218,
+  "title": "Add week, weeks to timeframes in class ThaiLocale",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.8333,
+  "suggested": 2,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 5,
+   "ok": 5,
+   "cost_usd": 0.019597,
+   "latency_s": 12.29,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.019597,
+     "completion_tokens": 11601,
+     "latency_s": 12.29
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 80.4
+ },
+ {
+  "repo": "arrow-py_arrow",
+  "pr": 1234,
+  "title": "Added weeks to afrikaans locale",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.8,
+  "suggested": 2,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 20,
+  "routing": {
+   "calls": 14,
+   "ok": 14,
+   "cost_usd": 0.291094,
+   "latency_s": 273.06,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.03558,
+     "completion_tokens": 21861,
+     "latency_s": 23.14
+    },
+    "glm-5p3": {
+     "calls": 6,
+     "cost_usd": 0.255514,
+     "completion_tokens": 56773,
+     "latency_s": 249.91
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 371.9
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 675,
+  "title": "Make sure locals_max_{length,string} work as expected in case they are None",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.5,
+  "suggested": 6,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 9,
+   "ok": 9,
+   "cost_usd": 0.017982,
+   "latency_s": 19.48,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.00557,
+     "completion_tokens": 1816,
+     "latency_s": 7.85
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.012412,
+     "completion_tokens": 2300,
+     "latency_s": 11.63
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Lt->LtE",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "And->Or",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 82.6
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 684,
+  "title": "Include notes when logging exceptions",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 0,
+  "distinguishing_pr_tests": 4,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 7,
+   "ok": 7,
+   "cost_usd": 0.077227,
+   "latency_s": 66.63,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 6,
+     "cost_usd": 0.036297,
+     "completion_tokens": 22749,
+     "latency_s": 22.75
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.04093,
+     "completion_tokens": 8797,
+     "latency_s": 43.88
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 108.4
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 720,
+  "title": "tracebacks: Handle ExceptionGroup",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 5,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 7,
+   "ok": 7,
+   "cost_usd": 0.117796,
+   "latency_s": 98.33,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.025053,
+     "completion_tokens": 15710,
+     "latency_s": 18.4
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.092743,
+     "completion_tokens": 20690,
+     "latency_s": 79.93
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "int+1",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 178.8
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 724,
+  "title": "fix ExceptionPrettyPrinter custom formatter support",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 5,
+   "ok": 5,
+   "cost_usd": 0.026559,
+   "latency_s": 15.65,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.026559,
+     "completion_tokens": 16752,
+     "latency_s": 15.65
+    }
+   }
+  },
+  "heldout": {
+   "total": 4,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 64.5
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 728,
+  "title": "Add processors param to capture_logs()",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.147527,
+   "latency_s": 145.34,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.021591,
+     "completion_tokens": 13788,
+     "latency_s": 11.58
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.125936,
+     "completion_tokens": 28000,
+     "latency_s": 133.76
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 186.9
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 741,
+  "title": "refactor: extract styles configuration to separate method",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 1,
+  "distinguishing_pr_tests": 3,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 11,
+   "ok": 11,
+   "cost_usd": 0.219678,
+   "latency_s": 181.01,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 9,
+     "cost_usd": 0.096093,
+     "completion_tokens": 61348,
+     "latency_s": 52.69
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.123584,
+     "completion_tokens": 27684,
+     "latency_s": 128.32
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 284.3
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 747,
+  "title": "MaybeTimeStamper: Fix custom keys always being overwritten",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.6667,
+  "suggested": 4,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 7,
+   "ok": 7,
+   "cost_usd": 0.01459,
+   "latency_s": 12.14,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.01459,
+     "completion_tokens": 8113,
+     "latency_s": 12.14
+    }
+   }
+  },
+  "heldout": {
+   "total": 1,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotIn->In",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 150.3
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 748,
+  "title": "Add support for dict-based interpolation in native loggers",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 4,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.105628,
+   "latency_s": 91.61,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.040133,
+     "completion_tokens": 25015,
+     "latency_s": 21.78
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.065495,
+     "completion_tokens": 14000,
+     "latency_s": 69.83
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 184.8
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 749,
+  "title": "Improve ConsoleRenderer ergonomics",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 4,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 63.5
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 756,
+  "title": "Allow setting sort_keys on current ConsoleRenderer",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 54.6
+ },
+ {
+  "repo": "hynek_structlog",
+  "pr": 757,
+  "title": "dev: allow columns to be got and set",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 53.2
+ }
+]

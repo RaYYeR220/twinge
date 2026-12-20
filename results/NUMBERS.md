@@ -7,6 +7,8 @@ Evaluation: **84 real merged bug-fix pull requests**, Python / pytest.
 | Naive: one prompt, same model | 73 | 54/73 (74%) | 89/266 (33%) | 156/356 (44%) | 34.7 | $0.0618 |
 | Twinge: planted bugs + verified tests | 84 | 74/84 (88%) | 85/389 (22%) | 193/472 (41%) | 213.1 | $0.2001 |
 
+On 67 pull requests as opened (their own tests present; 17 more were excluded because the model provider's usage cap refused their calls), Twinge's verdicts: PARTIAL 36, PROVEN 31. It suggested 119 verified missing tests; those tests killed 75 of 226 held-out mutants. Median 140.1 s per pull request.
+
 Limits:
 - The benchmark is Python / pytest only, on merged pull requests of 6 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).
 - A generated test 'catches the real bug' when it passes on the PR head and fails on the old code. The human test is removed before any arm runs.

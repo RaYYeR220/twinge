@@ -1,0 +1,677 @@
+[
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 695,
+  "title": "Fix integral results when rounding Float without digits",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 3,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.109379,
+   "latency_s": 110.56,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.021843,
+     "completion_tokens": 14059,
+     "latency_s": 12.42
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.087537,
+     "completion_tokens": 19213,
+     "latency_s": 98.15
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 159.3
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 697,
+  "title": "Preserve split arrays of tables in document values",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 3,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 6,
+   "ok": 6,
+   "cost_usd": 0.015238,
+   "latency_s": 11.67,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 6,
+     "cost_usd": 0.015238,
+     "completion_tokens": 8538,
+     "latency_s": 11.67
+    }
+   }
+  },
+  "heldout": {
+   "total": 6,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "In->NotIn",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "And->Or",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 82.3
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 698,
+  "title": "Pass only supported context to custom encoders",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 6,
+  "hollow_pr_tests": 3,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.102658,
+   "latency_s": 83.75,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.038084,
+     "completion_tokens": 23956,
+     "latency_s": 21.3
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.064574,
+     "completion_tokens": 14000,
+     "latency_s": 62.45
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 144.3
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 699,
+  "title": "Track new keys in out-of-order table proxies",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 0,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 13,
+   "ok": 13,
+   "cost_usd": 0.375553,
+   "latency_s": 326.4,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.111444,
+     "completion_tokens": 72426,
+     "latency_s": 64.25
+    },
+    "glm-5p3": {
+     "calls": 6,
+     "cost_usd": 0.264109,
+     "completion_tokens": 57795,
+     "latency_s": 262.15
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 370.3
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 701,
+  "title": "Write datetimes with sub-minute UTC offsets as valid TOML",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 3,
+   "ok": 3,
+   "cost_usd": 0.085913,
+   "latency_s": 64.72,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.022139,
+     "completion_tokens": 14083,
+     "latency_s": 12.0
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.063774,
+     "completion_tokens": 14000,
+     "latency_s": 52.72
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 88.5
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 702,
+  "title": "Fix out-of-order super-table ordering when separated by AoT",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 3,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 8,
+   "ok": 8,
+   "cost_usd": 0.11517,
+   "latency_s": 103.35,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.043676,
+     "completion_tokens": 27797,
+     "latency_s": 25.72
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.071493,
+     "completion_tokens": 15524,
+     "latency_s": 77.63
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "IsNot->Is",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "IsNot->Is",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 233.3
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 704,
+  "title": "Speed up key lookups and replacements in tables",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 3,
+   "ok": 3,
+   "cost_usd": 0.086545,
+   "latency_s": 74.62,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.022298,
+     "completion_tokens": 14097,
+     "latency_s": 12.24
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.064247,
+     "completion_tokens": 14000,
+     "latency_s": 62.38
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 96.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 705,
+  "title": "Reject forbidden control characters in generated comments",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 2,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.169347,
+   "latency_s": 169.5,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 1,
+     "cost_usd": 0.000525,
+     "completion_tokens": 123,
+     "latency_s": 0.88
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.168821,
+     "completion_tokens": 37228,
+     "latency_s": 168.63
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 217.8
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 710,
+  "title": "Allow table setdefault calls without an explicit default",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.65,
+  "suggested": 6,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 4,
+  "catch_real_bug": true,
+  "mutants_valid": 20,
+  "routing": {
+   "calls": 12,
+   "ok": 12,
+   "cost_usd": 0.135353,
+   "latency_s": 105.83,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 11,
+     "cost_usd": 0.077562,
+     "completion_tokens": 48476,
+     "latency_s": 47.74
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.057792,
+     "completion_tokens": 12788,
+     "latency_s": 58.09
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 234.7
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 712,
+  "title": "Reject non-table array-of-tables assignments before mutation",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.102128,
+   "latency_s": 91.14,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.039334,
+     "completion_tokens": 25630,
+     "latency_s": 24.66
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.062794,
+     "completion_tokens": 14000,
+     "latency_s": 66.48
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 164.5
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 716,
+  "title": "fix: implement __deepcopy__ on Container and Table to avoid RecursionError (#714)",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.4167,
+  "suggested": 4,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 13,
+   "ok": 10,
+   "cost_usd": 0.142787,
+   "latency_s": 149.54,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.064738,
+     "completion_tokens": 41020,
+     "latency_s": 39.27
+    },
+    "glm-5p3-flash": {
+     "calls": 1,
+     "cost_usd": 0.003158,
+     "completion_tokens": 5780,
+     "latency_s": 31.5
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.074891,
+     "completion_tokens": 16257,
+     "latency_s": 78.78
+    },
+    "auto": {
+     "calls": 3,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "NotEq->Eq",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 462.0
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 717,
+  "title": "fix: support out-of-order table header after dotted keys (#632)",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 69.7
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 726,
+  "title": "fix: write the underlying characters of str subclasses in dumps()",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 3,
+  "hollow_pr_tests": 2,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 67.4
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 728,
+  "title": "Reject non-ASCII digits in numbers",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 60.4
+ }
+]

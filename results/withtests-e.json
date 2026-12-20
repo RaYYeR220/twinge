@@ -1,0 +1,639 @@
+[
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 599,
+  "title": "Fix Array.__delitem__ corrupting rendered output on slice deletion",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.093873,
+   "latency_s": 81.92,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.031218,
+     "completion_tokens": 20250,
+     "latency_s": 17.08
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.062655,
+     "completion_tokens": 14000,
+     "latency_s": 64.84
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 127.3
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 617,
+  "title": "Sort parsed documents recursively with sort_keys",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 3,
+   "ok": 3,
+   "cost_usd": 0.087645,
+   "latency_s": 64.14,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.022551,
+     "completion_tokens": 14071,
+     "latency_s": 11.8
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.065095,
+     "completion_tokens": 14000,
+     "latency_s": 52.33
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 88.8
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 626,
+  "title": "Keep fold when unwrapping a datetime or time.",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 3,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 6,
+   "ok": 6,
+   "cost_usd": 0.020091,
+   "latency_s": 13.82,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 6,
+     "cost_usd": 0.020091,
+     "completion_tokens": 11919,
+     "latency_s": 13.82
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 86.8
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 627,
+  "title": "Preserve literal quotes when replacing table strings",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 2,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 3,
+  "suggested_fail_probe": 2,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 10,
+   "ok": 10,
+   "cost_usd": 0.301719,
+   "latency_s": 293.7,
+   "by_model": {
+    "glm-5p3": {
+     "calls": 7,
+     "cost_usd": 0.280269,
+     "completion_tokens": 61665,
+     "latency_s": 281.7
+    },
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.02145,
+     "completion_tokens": 13380,
+     "latency_s": 12.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Eq->NotEq",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "In->NotIn",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Is->IsNot",
+     "killed": true
+    },
+    {
+     "id": "r1",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 381.7
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 628,
+  "title": "Reject non-lowercase special float literals",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.102271,
+   "latency_s": 86.5,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.039172,
+     "completion_tokens": 25411,
+     "latency_s": 23.83
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.063099,
+     "completion_tokens": 14000,
+     "latency_s": 62.66
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 117.9
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 631,
+  "title": "Fix array-of-tables slice assignment serialization",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.75,
+  "suggested": 0,
+  "distinguishing_pr_tests": 5,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 15,
+   "ok": 15,
+   "cost_usd": 0.222942,
+   "latency_s": 156.79,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 12,
+     "cost_usd": 0.136528,
+     "completion_tokens": 88094,
+     "latency_s": 77.76
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.086413,
+     "completion_tokens": 18830,
+     "latency_s": 79.03
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 214.8
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 642,
+  "title": "fix: report the right line and column for CRLF and mixed line endings",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.6667,
+  "suggested": 4,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 12,
+   "ok": 12,
+   "cost_usd": 0.070593,
+   "latency_s": 58.23,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.059202,
+     "completion_tokens": 37208,
+     "latency_s": 35.0
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.011392,
+     "completion_tokens": 2073,
+     "latency_s": 23.23
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 8,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "bool-flip",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Gt->GtE",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "Add->Sub",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 152.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 644,
+  "title": "Keep sorted TOML arrays in sync with serialized values",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.025605,
+   "latency_s": 15.35,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 4,
+     "cost_usd": 0.025605,
+     "completion_tokens": 16318,
+     "latency_s": 15.35
+    }
+   }
+  },
+  "heldout": {
+   "total": 2,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "bool-flip",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 91.6
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 651,
+  "title": "Use local timezone by default in DateTime.astimezone",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.5833,
+  "suggested": 5,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 10,
+   "ok": 10,
+   "cost_usd": 0.078826,
+   "latency_s": 45.57,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.078826,
+     "completion_tokens": 49876,
+     "latency_s": 45.57
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 151.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 660,
+  "title": "Compare Bool items by value",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 1.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.094231,
+   "latency_s": 88.23,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.031833,
+     "completion_tokens": 20840,
+     "latency_s": 19.14
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.062398,
+     "completion_tokens": 14000,
+     "latency_s": 69.09
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 128.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 664,
+  "title": "Keep an emptied dotted key inside an inline table",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.95,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 20,
+  "routing": {
+   "calls": 7,
+   "ok": 7,
+   "cost_usd": 0.17911,
+   "latency_s": 165.3,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.056832,
+     "completion_tokens": 36790,
+     "latency_s": 31.5
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.122277,
+     "completion_tokens": 27228,
+     "latency_s": 133.8
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 229.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 666,
+  "title": "Speed up array appends",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.8333,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 11,
+   "ok": 11,
+   "cost_usd": 0.243395,
+   "latency_s": 206.19,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.100847,
+     "completion_tokens": 65551,
+     "latency_s": 56.83
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.142548,
+     "completion_tokens": 32086,
+     "latency_s": 149.36
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 338.4
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 673,
+  "title": "Reject datetime strings in date factory",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 72.1
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 677,
+  "title": "fix: preserve siblings when updating out-of-order tables",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 73.4
+ }
+]

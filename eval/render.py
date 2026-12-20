@@ -82,7 +82,7 @@ def main() -> int:
                 )
         lines.append("")
     if with_tests:
-        lines.append(f"On {with_tests['n']} pull requests as opened (their own tests present), Twinge's verdicts: " + ", ".join(f"{k} {v}" for k, v in (with_tests.get("verdicts") or {}).items()) + f". It suggested {with_tests['kept_tests']} verified missing tests; those tests killed {with_tests['heldout_killed']} of {with_tests['heldout_mutants']} held-out mutants. Median {with_tests['seconds_median']} s per pull request.")
+        lines.append(f"On {with_tests['n']} pull requests as opened (their own tests present; {with_tests.get('excluded_capped', 0)} more were excluded because the model provider's usage cap refused their calls), Twinge's verdicts: " + ", ".join(f"{k} {v}" for k, v in (with_tests.get("verdicts") or {}).items()) + f". It suggested {with_tests['kept_tests']} verified missing tests; those tests killed {with_tests['heldout_killed']} of {with_tests['heldout_mutants']} held-out mutants. Median {with_tests['seconds_median']} s per pull request.")
         lines.append("")
     if verdict_eval:
         tw = verdict_eval.get("twinge", {})

@@ -1,0 +1,951 @@
+[
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 445,
+  "title": "funcutils: forward target-keyword-only args as keywords in wraps invocations",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 2,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 3,
+   "ok": 3,
+   "cost_usd": 0.086027,
+   "latency_s": 85.53,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 2,
+     "cost_usd": 0.022117,
+     "completion_tokens": 14063,
+     "latency_s": 12.28
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.06391,
+     "completion_tokens": 14000,
+     "latency_s": 73.25
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 111.3
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 450,
+  "title": "mathutils: resolve negative Bits indices",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.008944,
+   "latency_s": 7.96,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 4,
+     "cost_usd": 0.008944,
+     "completion_tokens": 5290,
+     "latency_s": 7.96
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 58.6
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 451,
+  "title": "iterutils: correct inclusive GUIDerator size message",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.6,
+  "suggested": 5,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 20,
+  "routing": {
+   "calls": 18,
+   "ok": 18,
+   "cost_usd": 0.345416,
+   "latency_s": 292.86,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.120554,
+     "completion_tokens": 77192,
+     "latency_s": 67.57
+    },
+    "glm-5p3": {
+     "calls": 8,
+     "cost_usd": 0.224862,
+     "completion_tokens": 49386,
+     "latency_s": 225.3
+    }
+   }
+  },
+  "heldout": {
+   "total": 7,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Gt->GtE",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "Lt->LtE",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 406.1
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 454,
+  "title": "Use the sep argument in args2sh and args2cmd",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 5,
+   "ok": 5,
+   "cost_usd": 0.049273,
+   "latency_s": 36.14,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 4,
+     "cost_usd": 0.035769,
+     "completion_tokens": 23083,
+     "latency_s": 21.88
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.013504,
+     "completion_tokens": 2858,
+     "latency_s": 14.25
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "In->NotIn",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 103.2
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 455,
+  "title": "urlutils: honor parse_qsl encoding",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.6667,
+  "suggested": 4,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 7,
+   "ok": 7,
+   "cost_usd": 0.010935,
+   "latency_s": 9.68,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.010935,
+     "completion_tokens": 5374,
+     "latency_s": 9.68
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 5,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 77.2
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 458,
+  "title": "dictutils: preserve iterator values in addlist",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.4167,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 16,
+   "ok": 16,
+   "cost_usd": 0.41557,
+   "latency_s": 336.02,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 12,
+     "cost_usd": 0.136663,
+     "completion_tokens": 88664,
+     "latency_s": 75.38
+    },
+    "glm-5p3": {
+     "calls": 4,
+     "cost_usd": 0.278907,
+     "completion_tokens": 62861,
+     "latency_s": 260.64
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 407.8
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 461,
+  "title": "ecoutils: skip identifying lookups when scrubbing",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.8333,
+  "suggested": 2,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 5,
+   "ok": 5,
+   "cost_usd": 0.020627,
+   "latency_s": 12.69,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.020627,
+     "completion_tokens": 12785,
+     "latency_s": 12.69
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 121.1
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 462,
+  "title": "namedutils: reject empty type and field names",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.5833,
+  "suggested": 5,
+  "distinguishing_pr_tests": 2,
+  "hollow_pr_tests": 2,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 8,
+   "ok": 8,
+   "cost_usd": 0.021419,
+   "latency_s": 15.99,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.021419,
+     "completion_tokens": 11964,
+     "latency_s": 15.99
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Or->And",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 94.9
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 464,
+  "title": "jsonutils: align binary streams to binary newlines",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 1,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 4,
+   "ok": 4,
+   "cost_usd": 0.050642,
+   "latency_s": 41.79,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.019101,
+     "completion_tokens": 12195,
+     "latency_s": 11.45
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.031541,
+     "completion_tokens": 6963,
+     "latency_s": 30.33
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "NotIn->In",
+     "killed": true
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Add->Sub",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 104.1
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 465,
+  "title": "jsonutils: accept explicit end-of-file relative seek",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.5,
+  "suggested": 6,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 11,
+   "ok": 11,
+   "cost_usd": 0.048128,
+   "latency_s": 38.38,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.025337,
+     "completion_tokens": 14906,
+     "latency_s": 17.39
+    },
+    "glm-5p3": {
+     "calls": 3,
+     "cost_usd": 0.022791,
+     "completion_tokens": 4242,
+     "latency_s": 21.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "bool-flip",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 132.6
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 467,
+  "title": "statsutils: handle zero interquartile range in histograms",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.5833,
+  "suggested": 4,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 4,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 10,
+   "ok": 10,
+   "cost_usd": 0.079862,
+   "latency_s": 53.82,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 8,
+     "cost_usd": 0.061936,
+     "completion_tokens": 39835,
+     "latency_s": 34.96
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.017927,
+     "completion_tokens": 3574,
+     "latency_s": 18.85
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Mult->FloorDiv",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Sub->Add",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Sub->Add",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Mult->FloorDiv",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Add->Sub",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 198.6
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 468,
+  "title": "mathutils: preserve empty Bits through conversions",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.8333,
+  "suggested": 2,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 5,
+   "ok": 5,
+   "cost_usd": 0.013278,
+   "latency_s": 9.7,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.013278,
+     "completion_tokens": 7749,
+     "latency_s": 9.7
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "FloorDiv->Mult",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Eq->NotEq",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 139.4
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 469,
+  "title": "timeutils: match timezone for default relative time",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PROVEN",
+  "raw_kill_rate": 0.9167,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "routing": {
+   "calls": 7,
+   "ok": 5,
+   "cost_usd": 0.112012,
+   "latency_s": 103.91,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 3,
+     "cost_usd": 0.026476,
+     "completion_tokens": 17001,
+     "latency_s": 15.63
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.085537,
+     "completion_tokens": 18832,
+     "latency_s": 88.28
+    },
+    "auto": {
+     "calls": 2,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 205.7
+ },
+ {
+  "repo": "mahmoud_boltons",
+  "pr": 471,
+  "title": "listutils: normalize forward and reverse slice bounds",
+  "arm": "twinge",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "raw_kill_rate": 0.0,
+  "suggested": 0,
+  "distinguishing_pr_tests": 1,
+  "hollow_pr_tests": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 0,
+  "routing": {
+   "calls": 4,
+   "ok": 0,
+   "cost_usd": 0.0,
+   "latency_s": 0.0,
+   "by_model": {
+    "auto": {
+     "calls": 4,
+     "cost_usd": 0.0,
+     "completion_tokens": 0,
+     "latency_s": 0.0
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 54.5
+ }
+]

@@ -53,11 +53,16 @@ def main() -> int:
         print("naive:", {k: summ[k] for k in ("n", "errors", "caught_real_bug", "catch_rate", "kept_hollow", "kept_tests", "hollow_rate", "heldout_killed", "heldout_mutants", "heldout_kill_rate", "seconds_median", "cost_usd_per_pr")})
 
     # With-tests arm (the product on real pull requests as opened): verdict distribution.
-    wt = dedupe(sum((load(res / f"withtests-{s}.json") for s in ("a", "b", "c", "d", "e", "f")), []) + load(res / "twinge-a.json") + load(res / "twinge-b.json"))
+    wt = dedupe(sum((load(res / f"withtests-{s}.json") for s in ("a", "b", "c", "d", "e", "f")), []))
+    # Runs whose model calls were refused by the provider's usage cap are not evidence about
+    # Twinge; they are excluded and counted.
+    capped = [x for x in wt if (x.get("routing") or {}).get("ok", 0) < (x.get("routing") or {}).get("calls", 0)]
+    wt = [x for x in wt if x not in capped]
     if wt:
         (res / "twinge_with_tests.json").write_text(json.dumps(wt, indent=1), encoding="utf-8" if False else "utf-8")
         summ = aggregate(wt, "twinge")
         summ["arm"] = "twinge_with_tests"
+        summ["excluded_capped"] = len(capped)
         (res / "twinge_with_tests.summary.json").write_text(json.dumps(summ, indent=1), encoding="utf-8")
         print("twinge (with PR tests):", {k: summ[k] for k in ("n", "verdicts", "caught_real_bug", "kept_tests", "kept_hollow", "heldout_killed", "heldout_mutants", "heldout_kill_rate", "seconds_median", "cost_usd_per_pr")})
     return 0

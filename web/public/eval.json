@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T20:14:24+00:00",
+ "generated_at": "2026-12-20T20:58:16+00:00",
  "n": 84,
  "arms": {
   "naive": {
@@ -38,6 +38,27 @@
     "PARTIAL": 26,
     "UNPROVEN": 58
    }
+  },
+  "twinge_with_tests": {
+   "arm": "twinge_with_tests",
+   "n": 67,
+   "errors": 0,
+   "caught_real_bug": 29,
+   "catch_rate": 0.4328,
+   "kept_tests": 119,
+   "kept_hollow": 52,
+   "hollow_rate": 0.437,
+   "heldout_mutants": 226,
+   "heldout_killed": 75,
+   "heldout_kill_rate": 0.3319,
+   "seconds_median": 140.1,
+   "seconds_mean": 173.8,
+   "cost_usd_per_pr": 0.11392,
+   "verdicts": {
+    "PARTIAL": 36,
+    "PROVEN": 31
+   },
+   "excluded_capped": 17
   }
  },
  "field": null,
