@@ -565,5 +565,289 @@
    "details": []
   },
   "seconds": 163.8
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 660,
+  "title": "Compare Bool items by value",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 4,
+  "suggested_fail_probe": 4,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 7,
+  "routing": {
+   "calls": 26,
+   "ok": 26,
+   "cost_usd": 0.420034,
+   "latency_s": 324.62,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 21,
+     "cost_usd": 0.211393,
+     "completion_tokens": 136130,
+     "latency_s": 121.35
+    },
+    "glm-5p3": {
+     "calls": 5,
+     "cost_usd": 0.208641,
+     "completion_tokens": 46517,
+     "latency_s": 203.27
+    }
+   }
+  },
+  "heldout": {
+   "total": 1,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Eq->NotEq",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 458.9
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 664,
+  "title": "Keep an emptied dotted key inside an inline table",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 1,
+  "suggested_fail_probe": 1,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 10,
+  "routing": {
+   "calls": 14,
+   "ok": 14,
+   "cost_usd": 0.524561,
+   "latency_s": 481.98,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.050898,
+     "completion_tokens": 32887,
+     "latency_s": 31.19
+    },
+    "glm-5p3": {
+     "calls": 9,
+     "cost_usd": 0.473664,
+     "completion_tokens": 105633,
+     "latency_s": 450.79
+    }
+   }
+  },
+  "heldout": {
+   "total": 5,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "Is->IsNot",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 540.1
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 666,
+  "title": "Speed up array appends",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 3,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 10,
+  "routing": {
+   "calls": 17,
+   "ok": 17,
+   "cost_usd": 0.372189,
+   "latency_s": 296.88,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 12,
+     "cost_usd": 0.17255,
+     "completion_tokens": 112220,
+     "latency_s": 97.85
+    },
+    "glm-5p3": {
+     "calls": 5,
+     "cost_usd": 0.199639,
+     "completion_tokens": 44079,
+     "latency_s": 199.03
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 1,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Is->IsNot",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Lt->LtE",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "IsNot->Is",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 382.1
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 673,
+  "title": "Reject datetime strings in date factory",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 6,
+  "suggested_fail_probe": 5,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 3,
+  "routing": {
+   "calls": 8,
+   "ok": 8,
+   "cost_usd": 0.091514,
+   "latency_s": 76.98,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.043626,
+     "completion_tokens": 27374,
+     "latency_s": 27.89
+    },
+    "glm-5p3": {
+     "calls": 1,
+     "cost_usd": 0.047888,
+     "completion_tokens": 10800,
+     "latency_s": 49.09
+    }
+   }
+  },
+  "heldout": {
+   "total": 3,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "Or->And",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 139.2
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 677,
+  "title": "fix: preserve siblings when updating out-of-order tables",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 0,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "mutants_survived": 6,
+  "routing": {
+   "calls": 20,
+   "ok": 20,
+   "cost_usd": 0.754918,
+   "latency_s": 693.1,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 7,
+     "cost_usd": 0.108337,
+     "completion_tokens": 70873,
+     "latency_s": 67.53
+    },
+    "glm-5p3": {
+     "calls": 13,
+     "cost_usd": 0.646581,
+     "completion_tokens": 144057,
+     "latency_s": 625.57
+    }
+   }
+  },
+  "heldout": {
+   "total": 0,
+   "killed": 0,
+   "details": []
+  },
+  "seconds": 748.1
  }
 ]

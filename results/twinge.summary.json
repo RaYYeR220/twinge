@@ -2,19 +2,19 @@
  "arm": "twinge",
  "n": 84,
  "errors": 0,
- "caught_real_bug": 62,
- "catch_rate": 0.7381,
- "kept_tests": 325,
- "kept_hollow": 78,
- "hollow_rate": 0.24,
- "heldout_mutants": 395,
- "heldout_killed": 168,
- "heldout_kill_rate": 0.4253,
- "seconds_median": 175.1,
- "seconds_mean": 229.6,
- "cost_usd_per_pr": 0.13054,
+ "caught_real_bug": 74,
+ "catch_rate": 0.881,
+ "kept_tests": 389,
+ "kept_hollow": 85,
+ "hollow_rate": 0.2185,
+ "heldout_mutants": 472,
+ "heldout_killed": 193,
+ "heldout_kill_rate": 0.4089,
+ "seconds_median": 213.1,
+ "seconds_mean": 295.0,
+ "cost_usd_per_pr": 0.20008,
  "verdicts": {
-  "PARTIAL": 20,
-  "UNPROVEN": 64
+  "PARTIAL": 26,
+  "UNPROVEN": 58
  }
 }

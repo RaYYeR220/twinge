@@ -1,0 +1,27 @@
+{
+ "arm": "twinge_missing",
+ "n": 14,
+ "errors": 0,
+ "caught_real_bug": 12,
+ "catch_rate": 0.8571,
+ "kept_tests": 81,
+ "kept_hollow": 31,
+ "hollow_rate": 0.3827,
+ "heldout_mutants": 105,
+ "heldout_killed": 48,
+ "heldout_kill_rate": 0.4571,
+ "seconds_median": 154.8,
+ "seconds_mean": 210.2,
+ "cost_usd_per_pr": 0.10262,
+ "verdicts": {
+  "UNPROVEN": 12,
+  "PARTIAL": 2
+ },
+ "routing": {
+  "calls": 0,
+  "ok": 0,
+  "cost_usd": 0.0,
+  "latency_s": 0.0,
+  "by_model": {}
+ }
+}

@@ -1,1 +1,71 @@
-{"generated_at":null,"n":0,"arms":{}}
+{
+ "generated_at": "2026-12-20T14:47:50+00:00",
+ "n": 84,
+ "arms": {
+  "naive": {
+   "arm": "naive",
+   "n": 73,
+   "errors": 11,
+   "caught_real_bug": 54,
+   "catch_rate": 0.7397,
+   "kept_tests": 266,
+   "kept_hollow": 89,
+   "hollow_rate": 0.3346,
+   "heldout_mutants": 356,
+   "heldout_killed": 156,
+   "heldout_kill_rate": 0.4382,
+   "seconds_median": 34.7,
+   "seconds_mean": 41.7,
+   "cost_usd_per_pr": 0.06182,
+   "verdicts": {}
+  },
+  "twinge": {
+   "arm": "twinge",
+   "n": 84,
+   "errors": 0,
+   "caught_real_bug": 74,
+   "catch_rate": 0.881,
+   "kept_tests": 389,
+   "kept_hollow": 85,
+   "hollow_rate": 0.2185,
+   "heldout_mutants": 472,
+   "heldout_killed": 193,
+   "heldout_kill_rate": 0.4089,
+   "seconds_median": 213.1,
+   "seconds_mean": 295.0,
+   "cost_usd_per_pr": 0.20008,
+   "verdicts": {
+    "PARTIAL": 26,
+    "UNPROVEN": 58
+   }
+  }
+ },
+ "field": null,
+ "verdict_eval": {
+  "n": 30,
+  "twinge": {
+   "real_pinned": 30,
+   "hollow_pinned": 14,
+   "tpr": 1.0,
+   "tnr": 0.5333,
+   "balanced_accuracy": 0.7667
+  },
+  "judge": {
+   "real_proven_or_partial": 30,
+   "hollow_proven_or_partial": 7,
+   "tpr": 1.0,
+   "tnr": 0.7667,
+   "balanced_accuracy": 0.8833
+  }
+ },
+ "notes": [
+  "The benchmark is Python / pytest only, on merged pull requests of 10 public repositories whose own test fails on the old code and passes on the PR (selected by running them, not by label).",
+  "A generated test 'catches the real bug' when it passes on the PR head and fails on the old code. The human test is removed before any arm runs.",
+  "Held-out mutants are rule-based operator mutants on the changed functions (comparison, arithmetic, boolean, constant flips), generated without a language model and limited to 8 per pull request.",
+  "Both arms call the same model setting (Fireworks Nexus Auto). When a routed call truncates or fails, the client retries once on a pinned open model (glm-latest); latency and cost include the test runs, not just the model.",
+  "Twinge writes at most 6 tests per pull request: tests that kill a surviving planted bug, plus (when no test in the pull request distinguishes the change) up to 3 change-pinning tests that fail on the old code. Every kept test was run on the PR three times; the naive arm writes up to 5 tests from one prompt with the source diff and keeps the ones that pass on the head.",
+  "A Twinge suggestion that passes on the old code too is counted as hollow in the table; it is still verified to kill a planted bug in the changed lines, so it pins behaviour of the change rather than the change itself.",
+  "Equivalent mutants are labelled by the model but stay in the raw kill rate; the verdict thresholds use the raw rate.",
+  "The naive arm sometimes returns no parseable tests in one shot (counted as errors, excluded from its n)."
+ ]
+}

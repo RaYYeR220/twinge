@@ -678,5 +678,337 @@
    ]
   },
   "seconds": 734.7
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 552,
+  "title": "Preserve inline table key order in item() (#546)",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 5,
+  "suggested_fail_probe": 4,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 8,
+  "routing": {
+   "calls": 17,
+   "ok": 17,
+   "cost_usd": 0.409849,
+   "latency_s": 320.88,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 11,
+     "cost_usd": 0.187345,
+     "completion_tokens": 121739,
+     "latency_s": 102.9
+    },
+    "glm-5p3": {
+     "calls": 5,
+     "cost_usd": 0.221649,
+     "completion_tokens": 48974,
+     "latency_s": 208.56
+    },
+    "glm-5p3-flash": {
+     "calls": 1,
+     "cost_usd": 0.000855,
+     "completion_tokens": 1127,
+     "latency_s": 9.42
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 4,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "In->NotIn",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r5",
+     "operator": "Or->And",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "bool-flip",
+     "killed": true
+    }
+   ]
+  },
+  "seconds": 434.7
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 565,
+  "title": "fix: don't reject an out-of-order super-table extended by a dotted key",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "UNPROVEN",
+  "suggested": 1,
+  "suggested_fail_probe": 0,
+  "catch_real_bug": false,
+  "mutants_valid": 12,
+  "mutants_survived": 10,
+  "routing": {
+   "calls": 14,
+   "ok": 14,
+   "cost_usd": 0.570713,
+   "latency_s": 534.59,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 5,
+     "cost_usd": 0.081862,
+     "completion_tokens": 53064,
+     "latency_s": 45.3
+    },
+    "glm-5p3": {
+     "calls": 9,
+     "cost_usd": 0.48885,
+     "completion_tokens": 108239,
+     "latency_s": 489.29
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 2,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "NotEq->Eq",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "And->Or",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "Eq->NotEq",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 588.1
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 567,
+  "title": "Render an emptied array of tables as an empty array",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 6,
+  "suggested_fail_probe": 6,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 6,
+  "routing": {
+   "calls": 13,
+   "ok": 13,
+   "cost_usd": 0.198801,
+   "latency_s": 155.19,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 11,
+     "cost_usd": 0.09449,
+     "completion_tokens": 58921,
+     "latency_s": 58.93
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.104311,
+     "completion_tokens": 22752,
+     "latency_s": 96.26
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 0,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "And->Or",
+     "killed": false
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "IsNot->Is",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r6",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r7",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "str-suffix",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 227.4
+ },
+ {
+  "repo": "python-poetry_tomlkit",
+  "pr": 581,
+  "title": "Keep single-line array bracket off a trailing comment line",
+  "arm": "twinge_missing",
+  "ok": true,
+  "verdict": "PARTIAL",
+  "suggested": 3,
+  "suggested_fail_probe": 3,
+  "catch_real_bug": true,
+  "mutants_valid": 12,
+  "mutants_survived": 4,
+  "routing": {
+   "calls": 13,
+   "ok": 13,
+   "cost_usd": 0.284698,
+   "latency_s": 311.12,
+   "by_model": {
+    "deepseek-v4p1-flash-1214-ultrafast": {
+     "calls": 10,
+     "cost_usd": 0.133976,
+     "completion_tokens": 86826,
+     "latency_s": 79.09
+    },
+    "glm-5p3": {
+     "calls": 2,
+     "cost_usd": 0.144541,
+     "completion_tokens": 32000,
+     "latency_s": 145.81
+    },
+    "glm-5p3-flash": {
+     "calls": 1,
+     "cost_usd": 0.006181,
+     "completion_tokens": 12167,
+     "latency_s": 86.22
+    }
+   }
+  },
+  "heldout": {
+   "total": 8,
+   "killed": 3,
+   "details": [
+    {
+     "id": "r1",
+     "operator": "Add->Sub",
+     "killed": true
+    },
+    {
+     "id": "r2",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r3",
+     "operator": "str-suffix",
+     "killed": false
+    },
+    {
+     "id": "r4",
+     "operator": "Add->Sub",
+     "killed": false
+    },
+    {
+     "id": "r5",
+     "operator": "str-suffix",
+     "killed": true
+    },
+    {
+     "id": "r6",
+     "operator": "int+1",
+     "killed": true
+    },
+    {
+     "id": "r7",
+     "operator": "int+1",
+     "killed": false
+    },
+    {
+     "id": "r8",
+     "operator": "Mult->FloorDiv",
+     "killed": false
+    }
+   ]
+  },
+  "seconds": 382.1
  }
 ]

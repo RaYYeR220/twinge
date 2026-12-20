@@ -59,14 +59,39 @@ Reply with JSON: {{"verdict": "proven" | "partial" | "unproven", "reason": "<one
 
 
 class _Neuter(ast.NodeTransformer):
-    """Replace every assert statement inside a function with pass."""
+    """Turn a test function into a hollow one: no assertions, no pytest.raises, and any
+    exception the body raises is swallowed, so the test passes with or without the change."""
 
     def visit_Assert(self, node: ast.Assert):
-        return ast.copy_location(ast.Pass(), node)
+        # keep the call, drop the check: the expression is evaluated and its result ignored
+        return ast.copy_location(ast.Expr(value=self.visit(node.test)), node)
+
+    def visit_With(self, node: ast.With):
+        try:
+            ctx = ast.unparse(node.items[0].context_expr) if node.items else ""
+        except Exception:  # noqa: BLE001
+            ctx = ""
+        if "raises" in ctx or "warns" in ctx:
+            return ast.copy_location(ast.Pass(), node)
+        return self.generic_visit(node)
+
+
+def hollow_function(fn: ast.AST) -> None:
+    _Neuter().visit(fn)
+    body = list(fn.body)
+    doc = []
+    if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) and isinstance(body[0].value.value, str):
+        doc = [body[0]]
+        body = body[1:]
+    if not body:
+        body = [ast.Pass()]
+    wrapped = ast.Try(body=body, handlers=[ast.ExceptHandler(type=ast.Name(id="Exception", ctx=ast.Load()), name=None, body=[ast.Pass()])], orelse=[], finalbody=[])
+    fn.body = doc + [wrapped]
+    ast.fix_missing_locations(fn)
 
 
 def hollow_source(src: str, suffixes: set[str]) -> str:
-    """Return the module with assertions removed from the given test functions."""
+    """Return the module with the given test functions hollowed out."""
     try:
         tree = ast.parse(src)
     except SyntaxError:
@@ -85,11 +110,7 @@ def hollow_source(src: str, suffixes: set[str]) -> str:
                 if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)) and _qual(node.name, sub.name) in suffixes:
                     targets.append(sub)
         for fn in targets:
-            for sub in ast.walk(fn):
-                if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)) and sub is not fn:
-                    continue
-            _Neuter().visit(fn)
-            ast.fix_missing_locations(fn)
+            hollow_function(fn)
     try:
         return ast.unparse(new_tree) + "\n"
     except Exception:  # noqa: BLE001
