@@ -423,7 +423,8 @@ def main() -> int:
     env_root = Path(args.env_root)
     budget = Budget(cap_usd=args.budget, ledger_path=args.ledger)
     llm = LLMClient(model=args.model, budget=budget, concurrency=8)
-    options = EngineOptions(model=args.model, budget_usd=args.budget, ledger_path=args.ledger, mutants=args.mutants, max_suggested=args.max_suggested, workers=args.workers, timeout_test=args.timeout)
+    # reserve_diff_slots=False keeps the configuration identical across every evaluated pull request.
+    options = EngineOptions(model=args.model, budget_usd=args.budget, ledger_path=args.ledger, mutants=args.mutants, max_suggested=args.max_suggested, workers=args.workers, timeout_test=args.timeout, reserve_diff_slots=False)
     for i, item in enumerate(dataset):
         key = f"{item['repo']}#{item['number']}"
         if key in done:

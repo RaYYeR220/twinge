@@ -62,6 +62,7 @@ class EngineOptions:
     timeout_test: int = 90
     step_c_budget_s: float = 300.0
     diff_tests: int = 3  # change-pinning tests when no PR test distinguishes the change
+    reserve_diff_slots: bool = True  # keep room for change-pinning tests when the PR's tests are hollow
     timeout_mutant: int = 120
     workers: int = 4
     fast_suite_threshold_s: float = 60.0
@@ -455,6 +456,8 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
             if anchor:
                 stage("step_c", "start")
                 t0 = time.perf_counter()
+                pins = any(t.distinguishes for t in step_a.tests)
+                reserve = options.diff_tests if (options.reserve_diff_slots and not pins) else 0
                 suggestions, stats = asyncio.run(
                     write_missing_tests(
                         llm,
@@ -464,7 +467,7 @@ def run(target: Target, options: EngineOptions | None = None, on_event: EventFn 
                         workdir / "copies",
                         step_b.survivors,
                         [anchor],
-                        max_tests=options.max_suggested,
+                        max_tests=max(0, options.max_suggested - reserve),
                         timeout=options.timeout_test,
                         log=log,
                         added_names=added_names(source_files),
